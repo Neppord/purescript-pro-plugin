@@ -1,4 +1,4 @@
-package com.github.neppord.purescriptproplugin
+package se.peopleandcode.purescriptpro
 
 import com.intellij.DynamicBundle
 import org.jetbrains.annotations.NonNls

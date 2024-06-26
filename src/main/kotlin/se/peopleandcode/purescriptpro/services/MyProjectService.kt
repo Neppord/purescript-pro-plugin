@@ -1,9 +1,9 @@
-package com.github.neppord.purescriptproplugin.services
+package se.peopleandcode.purescriptpro.services
 
 import com.intellij.openapi.components.Service
 import com.intellij.openapi.diagnostic.thisLogger
 import com.intellij.openapi.project.Project
-import com.github.neppord.purescriptproplugin.MyBundle
+import se.peopleandcode.purescriptpro.MyBundle
 
 @Service(Service.Level.PROJECT)
 class MyProjectService(project: Project) {
