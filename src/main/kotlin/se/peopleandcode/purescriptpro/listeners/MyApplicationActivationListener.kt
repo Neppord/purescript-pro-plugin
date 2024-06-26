@@ -1,4 +1,4 @@
-package com.github.neppord.purescriptproplugin.listeners
+package se.peopleandcode.purescriptpro.listeners
 
 import com.intellij.openapi.application.ApplicationActivationListener
 import com.intellij.openapi.diagnostic.thisLogger

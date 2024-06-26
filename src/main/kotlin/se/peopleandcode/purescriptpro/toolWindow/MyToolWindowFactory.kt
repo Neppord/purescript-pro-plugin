@@ -1,4 +1,4 @@
-package com.github.neppord.purescriptproplugin.toolWindow
+package se.peopleandcode.purescriptpro.toolWindow
 
 import com.intellij.openapi.components.service
 import com.intellij.openapi.diagnostic.thisLogger
@@ -8,8 +8,8 @@ import com.intellij.openapi.wm.ToolWindowFactory
 import com.intellij.ui.components.JBLabel
 import com.intellij.ui.components.JBPanel
 import com.intellij.ui.content.ContentFactory
-import com.github.neppord.purescriptproplugin.MyBundle
-import com.github.neppord.purescriptproplugin.services.MyProjectService
+import se.peopleandcode.purescriptpro.MyBundle
+import se.peopleandcode.purescriptpro.services.MyProjectService
 import javax.swing.JButton
 
 
