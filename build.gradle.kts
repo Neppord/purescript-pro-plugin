@@ -11,6 +11,7 @@ plugins {
     alias(libs.plugins.changelog) // Gradle Changelog Plugin
     alias(libs.plugins.qodana) // Gradle Qodana Plugin
     alias(libs.plugins.kover) // Gradle Kover Plugin
+    alias(libs.plugins.grammarkit) // Gradle Grammar Kit Plugin
 }
 
 group = properties("pluginGroup").get()
@@ -117,5 +118,35 @@ tasks {
         // Specify pre-release label to publish the plugin in a custom Release Channel automatically. Read more:
         // https://plugins.jetbrains.com/docs/intellij/deployment.html#specifying-a-release-channel
         channels = properties("pluginVersion").map { listOf(it.substringAfter('-', "").substringBefore('.').ifEmpty { "default" }) }
+    }
+
+    generateLexer.configure {
+        sourceFile.set(file("src/main/flex/_PurescriptLexer.flex"))
+        targetOutputDir.set(file("src/main/gen/se/peopleandcode/purescriptpro/gen"))
+        purgeOldFiles.set(true)
+    }
+
+    generateParser.configure {
+        sourceFile.set(file("src/main/bnf/purescript.bnf"))
+        pathToParser.set("parser")
+        pathToPsiRoot.set("psi")
+        targetRootOutputDir.set(file("src/main/gen"))
+        purgeOldFiles.set(true)
+    }
+
+    val generateLexer by getting
+    val generateParser by getting
+
+    // Ensure that these tasks are executed before compiling the tests
+    compileKotlin {
+        dependsOn(generateLexer, generateParser)
+    }
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir("src/main/gen")
+        }
     }
 }

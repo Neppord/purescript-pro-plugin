@@ -12,10 +12,21 @@
     <resource-bundle>messages.MyBundle</resource-bundle>
 
     <extensions defaultExtensionNs="com.intellij">
+        <fileType
+                name="Purescript"
+                language="Purescript"
+                implementationClass="se.peopleandcode.purescriptpro.PurescriptFileType"
+                extensions="purs"
+        />
+        <lang.syntaxHighlighter
+                language="Purescript"
+                implementationClass="se.peopleandcode.purescriptpro.PurescriptSyntaxHighlighter"
+        />
         <toolWindow factoryClass="se.peopleandcode.purescriptpro.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
     </extensions>
 
     <applicationListeners>
-        <listener class="se.peopleandcode.purescriptpro.listeners.MyApplicationActivationListener" topic="com.intellij.openapi.application.ApplicationActivationListener"/>
+        <listener class="se.peopleandcode.purescriptpro.listeners.MyApplicationActivationListener"
+                  topic="com.intellij.openapi.application.ApplicationActivationListener"/>
     </applicationListeners>
 </idea-plugin>
