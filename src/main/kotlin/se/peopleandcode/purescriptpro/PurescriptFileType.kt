@@ -7,7 +7,7 @@ class PurescriptFileType: LanguageFileType(PurescriptLanguage) {
     override fun getName(): String = "Purescript"
     override fun getDescription(): String = "Purescript file"
     override fun getDefaultExtension(): String = "purs"
-    override fun getIcon(): Icon? = null
+    override fun getIcon(): Icon? = Icons.FILE
 }
 
 val purescriptFileType = PurescriptFileType()

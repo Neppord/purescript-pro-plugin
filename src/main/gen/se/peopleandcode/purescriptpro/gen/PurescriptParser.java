@@ -36,9 +36,36 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // "module"
+  // "module" module_name "where"
+  public static boolean module_header(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "module_header")) return false;
+    if (!nextTokenIs(builder_, TOKEN_LOWER_MODULE)) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = consumeToken(builder_, TOKEN_LOWER_MODULE);
+    result_ = result_ && module_name(builder_, level_ + 1);
+    result_ = result_ && consumeToken(builder_, TOKEN_LOWER_WHERE);
+    exit_section_(builder_, marker_, MODULE_HEADER, result_);
+    return result_;
+  }
+
+  /* ********************************************************** */
+  // UPPER | QUAL_UPPER
+  public static boolean module_name(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "module_name")) return false;
+    if (!nextTokenIs(builder_, "<module name>", QUAL_UPPER, UPPER)) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_, level_, _NONE_, MODULE_NAME, "<module name>");
+    result_ = consumeToken(builder_, UPPER);
+    if (!result_) result_ = consumeToken(builder_, QUAL_UPPER);
+    exit_section_(builder_, level_, marker_, result_, false, null);
+    return result_;
+  }
+
+  /* ********************************************************** */
+  // module_header
   static boolean purescript_file(PsiBuilder builder_, int level_) {
-    return consumeToken(builder_, TOKEN_LOWER_MODULE);
+    return module_header(builder_, level_ + 1);
   }
 
 }

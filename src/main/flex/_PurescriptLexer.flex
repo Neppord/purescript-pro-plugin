@@ -22,9 +22,11 @@ import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
 %type IElementType
 %unicode
 
+EOL=\R
 WHITE_SPACE=\s+
 
 TOKEN_OPERATOR_LEFT_FAT_ARROW=<=
+TOKEN_BACKSLASH=\\
 TOKEN_SYMBOL_ARR=\\(->\\)
 TOKEN_SYMBOL_DOT_DOT=\\(\\.\\.\\)
 LOWER=[a-z][a-zA-Z0-9_]*
@@ -36,7 +38,7 @@ QUAL_SYMBOL=[!#$%&*+./<=>?@\\\^|-~]+(\\.[!#$%&*+./<=>?@\\\^|-~]+)*
 OPERATOR=[:!#$%&*+./<=>?@\\\^|-~]+
 LIT_CHAR='([^'\\n\\\\]|\\\\.)*'
 LIT_STRING=\"([^\"\\n\\\\]|\\\\.)*\"
-LIT_RAW_STRING=\"\"\"[^\"\"\"\\n]*\"\"\"
+LIT_RAW_STRING=\"\"\"([^\"]|\"[^\"]|\"\"[^\"])*\"\"\"
 LIT_INT=[0-9]+
 LIT_NUMBER=[0-9]+(\\.[0-9]+)?([eE][+-]?[0-9]+)?
 
@@ -61,7 +63,6 @@ LIT_NUMBER=[0-9]+(\\.[0-9]+)?([eE][+-]?[0-9]+)?
   "."                                   { return TOKEN_DOT; }
   ","                                   { return TOKEN_COMMA; }
   "_"                                   { return TOKEN_UNDERSCORE; }
-  "\\\\\\\\"                            { return TOKEN_BACKSLASH; }
   "-"                                   { return TOKEN_OPERATOR_MINUS; }
   "@"                                   { return TOKEN_OPERATOR_AT; }
   "ado"                                 { return TOKEN_LOWER_ADO; }
@@ -98,6 +99,7 @@ LIT_NUMBER=[0-9]+(\\.[0-9]+)?([eE][+-]?[0-9]+)?
   "where"                               { return TOKEN_LOWER_WHERE; }
 
   {TOKEN_OPERATOR_LEFT_FAT_ARROW}       { return TOKEN_OPERATOR_LEFT_FAT_ARROW; }
+  {TOKEN_BACKSLASH}                     { return TOKEN_BACKSLASH; }
   {TOKEN_SYMBOL_ARR}                    { return TOKEN_SYMBOL_ARR; }
   {TOKEN_SYMBOL_DOT_DOT}                { return TOKEN_SYMBOL_DOT_DOT; }
   {LOWER}                               { return LOWER; }

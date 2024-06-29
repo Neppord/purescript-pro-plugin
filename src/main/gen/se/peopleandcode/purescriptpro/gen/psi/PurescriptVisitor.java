@@ -7,6 +7,14 @@ import com.intellij.psi.PsiElement;
 
 public class PurescriptVisitor extends PsiElementVisitor {
 
+  public void visitModuleHeader(@NotNull PurescriptModuleHeader o) {
+    visitPsiElement(o);
+  }
+
+  public void visitModuleName(@NotNull PurescriptModuleName o) {
+    visitPsiElement(o);
+  }
+
   public void visitPsiElement(@NotNull PsiElement o) {
     visitElement(o);
   }

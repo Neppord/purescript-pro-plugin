@@ -4,10 +4,14 @@ package se.peopleandcode.purescriptpro.gen;
 import com.intellij.psi.tree.IElementType;
 import com.intellij.psi.PsiElement;
 import com.intellij.lang.ASTNode;
+import se.peopleandcode.purescriptpro.PurescriptElementType;
 import se.peopleandcode.purescriptpro.PurescriptTokenType;
+import se.peopleandcode.purescriptpro.gen.impl.*;
 
 public interface PurescriptTokens {
 
+  IElementType MODULE_HEADER = new PurescriptElementType("MODULE_HEADER");
+  IElementType MODULE_NAME = new PurescriptElementType("MODULE_NAME");
 
   IElementType LIT_CHAR = new PurescriptTokenType("LIT_CHAR");
   IElementType LIT_INT = new PurescriptTokenType("LIT_INT");
@@ -20,7 +24,7 @@ public interface PurescriptTokens {
   IElementType QUAL_SYMBOL = new PurescriptTokenType("QUAL_SYMBOL");
   IElementType QUAL_UPPER = new PurescriptTokenType("QUAL_UPPER");
   IElementType SYMBOL = new PurescriptTokenType("SYMBOL");
-  IElementType TOKEN_BACKSLASH = new PurescriptTokenType("\\\\\\\\");
+  IElementType TOKEN_BACKSLASH = new PurescriptTokenType("TOKEN_BACKSLASH");
   IElementType TOKEN_COLON = new PurescriptTokenType(":");
   IElementType TOKEN_COMMA = new PurescriptTokenType(",");
   IElementType TOKEN_DOT = new PurescriptTokenType(".");
@@ -78,5 +82,15 @@ public interface PurescriptTokens {
   IElementType UPPER = new PurescriptTokenType("UPPER");
 
   class Factory {
+    public static PsiElement createElement(ASTNode node) {
+      IElementType type = node.getElementType();
+      if (type == MODULE_HEADER) {
+        return new PurescriptModuleHeaderImpl(node);
+      }
+      else if (type == MODULE_NAME) {
+        return new PurescriptModuleNameImpl(node);
+      }
+      throw new AssertionError("Unknown element type: " + type);
+    }
   }
 }
