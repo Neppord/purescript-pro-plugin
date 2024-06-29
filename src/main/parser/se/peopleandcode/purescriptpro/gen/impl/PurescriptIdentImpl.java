@@ -11,14 +11,14 @@ import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
 import com.intellij.extapi.psi.ASTWrapperPsiElement;
 import se.peopleandcode.purescriptpro.gen.psi.*;
 
-public class PurescriptModuleHeaderImpl extends ASTWrapperPsiElement implements PurescriptModuleHeader {
+public class PurescriptIdentImpl extends ASTWrapperPsiElement implements PurescriptIdent {
 
-  public PurescriptModuleHeaderImpl(@NotNull ASTNode node) {
+  public PurescriptIdentImpl(@NotNull ASTNode node) {
     super(node);
   }
 
   public void accept(@NotNull PurescriptVisitor visitor) {
-    visitor.visitModuleHeader(this);
+    visitor.visitIdent(this);
   }
 
   @Override
@@ -28,9 +28,9 @@ public class PurescriptModuleHeaderImpl extends ASTWrapperPsiElement implements 
   }
 
   @Override
-  @NotNull
-  public PurescriptModuleName getModuleName() {
-    return findNotNullChildByClass(PurescriptModuleName.class);
+  @Nullable
+  public PsiElement getLower() {
+    return findChildByType(LOWER);
   }
 
 }

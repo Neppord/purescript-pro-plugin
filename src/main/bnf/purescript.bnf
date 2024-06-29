@@ -68,11 +68,8 @@
              TOKEN_SYMBOL_ARR="regexp:\\(->\\)"
              TOKEN_SYMBOL_DOT_DOT="regexp:\\(\\.\\.\\)"
              LOWER="regexp:[a-z][a-zA-Z0-9_]*"
-             QUAL_LOWER="regexp:[a-z][a-zA-Z0-9_]*(\\.[a-z][a-zA-Z0-9_]*)*"
              UPPER="regexp:[A-Z][a-zA-Z0-9_]*"
-             QUAL_UPPER="regexp:[A-Z][a-zA-Z0-9_]*(\\.[A-Z][a-zA-Z0-9_]*)*"
              SYMBOL="regexp:[!#$%&*+./<=>?@\\\^|-~]+"
-             QUAL_SYMBOL="regexp:[!#$%&*+./<=>?@\\\^|-~]+(\\.[!#$%&*+./<=>?@\\\^|-~]+)*"
              OPERATOR="regexp:[:!#$%&*+./<=>?@\\\^|-~]+"
              LIT_CHAR="regexp:'([^'\\n\\\\]|\\\\.)*'"
              LIT_STRING="regexp:\"([^\"\\n\\\\]|\\\\.)*\""
@@ -83,7 +80,34 @@
 }
 
 purescript_file ::= module_header ;
-module_header ::= "module" module_name "where";
-module_name ::= UPPER | QUAL_UPPER;
+module_header ::= "module" module_name exports "where" import_decl*;
+import_decl ::= "import" module_name "hiding"? ("(" import ("," import)* ")")* ("as" module_name)? ;
+import ::= ident
+     | symbol
+     | proper_name data_members?
+     | "type" symbol
+     | "class" proper_name
+     ;
+private exports ::= ("(" export ("," export)* ")")?;
+
+export ::= ident
+  | symbol
+  | proper_name data_members?
+  | "type" symbol
+  | "class" proper_name
+  | "module" module_name
+  ;
+
+data_members
+    ::= "(..)"
+    | "(" ")"
+    | "(" proper_name ("," proper_name )* ")"
+    ;
+
+ident ::= LOWER | "as" | "hiding" | "role" | "nominal" | "representational" | "phantom" ;
+private symbol ::= SYMBOL | "(..)" ;
+proper_name ::= UPPER ;
+module_name ::= UPPER ("." UPPER)*;
+
 
 

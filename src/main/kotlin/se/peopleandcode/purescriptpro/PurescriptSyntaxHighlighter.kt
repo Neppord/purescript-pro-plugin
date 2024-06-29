@@ -63,7 +63,6 @@ private val brackets = TokenSet.create(
     PurescriptTokens.TOKEN_RIGHT_SQUARE
 )
 private val operationSigns = TokenSet.create(
-    PurescriptTokens.QUAL_SYMBOL,
     PurescriptTokens.SYMBOL,
     PurescriptTokens.TOKEN_COLON,
     PurescriptTokens.TOKEN_DOUBLE_COLON,
@@ -92,8 +91,7 @@ class PurescriptSyntaxHighlighter: SyntaxHighlighterBase() {
 
     override fun getTokenHighlights(tokenType: IElementType?): Array<TextAttributesKey> = when {
         tokenType == PurescriptTokens.LOWER -> arrayOf(Default.IDENTIFIER)
-        tokenType == PurescriptTokens.QUAL_LOWER -> arrayOf(Default.IDENTIFIER)
-        tokenType == PurescriptTokens.QUAL_LOWER -> arrayOf(Default.CLASS_NAME)
+        tokenType == PurescriptTokens.UPPER -> arrayOf(Default.CLASS_NAME)
         tokenType == PurescriptTokens.TOKEN_DOT -> arrayOf(Default.DOT)
         tokenType == PurescriptTokens.TOKEN_COMMA -> arrayOf(Default.COMMA)
         keywords.contains(tokenType) -> arrayOf(Default.KEYWORD)

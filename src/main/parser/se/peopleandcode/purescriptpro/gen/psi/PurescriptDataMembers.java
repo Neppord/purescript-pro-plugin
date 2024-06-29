@@ -5,12 +5,9 @@ import java.util.List;
 import org.jetbrains.annotations.*;
 import com.intellij.psi.PsiElement;
 
-public interface PurescriptModuleName extends PsiElement {
+public interface PurescriptDataMembers extends PsiElement {
 
-  @Nullable
-  PsiElement getQualUpper();
-
-  @Nullable
-  PsiElement getUpper();
+  @NotNull
+  List<PurescriptProperName> getProperNameList();
 
 }

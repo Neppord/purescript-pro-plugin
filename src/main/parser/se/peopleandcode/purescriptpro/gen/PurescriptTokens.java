@@ -10,8 +10,14 @@ import se.peopleandcode.purescriptpro.gen.impl.*;
 
 public interface PurescriptTokens {
 
+  IElementType DATA_MEMBERS = new PurescriptElementType("DATA_MEMBERS");
+  IElementType EXPORT = new PurescriptElementType("EXPORT");
+  IElementType IDENT = new PurescriptElementType("IDENT");
+  IElementType IMPORT = new PurescriptElementType("IMPORT");
+  IElementType IMPORT_DECL = new PurescriptElementType("IMPORT_DECL");
   IElementType MODULE_HEADER = new PurescriptElementType("MODULE_HEADER");
   IElementType MODULE_NAME = new PurescriptElementType("MODULE_NAME");
+  IElementType PROPER_NAME = new PurescriptElementType("PROPER_NAME");
 
   IElementType LIT_CHAR = new PurescriptTokenType("LIT_CHAR");
   IElementType LIT_INT = new PurescriptTokenType("LIT_INT");
@@ -20,9 +26,6 @@ public interface PurescriptTokens {
   IElementType LIT_STRING = new PurescriptTokenType("LIT_STRING");
   IElementType LOWER = new PurescriptTokenType("LOWER");
   IElementType OPERATOR = new PurescriptTokenType("OPERATOR");
-  IElementType QUAL_LOWER = new PurescriptTokenType("QUAL_LOWER");
-  IElementType QUAL_SYMBOL = new PurescriptTokenType("QUAL_SYMBOL");
-  IElementType QUAL_UPPER = new PurescriptTokenType("QUAL_UPPER");
   IElementType SYMBOL = new PurescriptTokenType("SYMBOL");
   IElementType TOKEN_BACKSLASH = new PurescriptTokenType("TOKEN_BACKSLASH");
   IElementType TOKEN_COLON = new PurescriptTokenType(":");
@@ -84,11 +87,29 @@ public interface PurescriptTokens {
   class Factory {
     public static PsiElement createElement(ASTNode node) {
       IElementType type = node.getElementType();
-      if (type == MODULE_HEADER) {
+      if (type == DATA_MEMBERS) {
+        return new PurescriptDataMembersImpl(node);
+      }
+      else if (type == EXPORT) {
+        return new PurescriptExportImpl(node);
+      }
+      else if (type == IDENT) {
+        return new PurescriptIdentImpl(node);
+      }
+      else if (type == IMPORT) {
+        return new PurescriptImportImpl(node);
+      }
+      else if (type == IMPORT_DECL) {
+        return new PurescriptImportDeclImpl(node);
+      }
+      else if (type == MODULE_HEADER) {
         return new PurescriptModuleHeaderImpl(node);
       }
       else if (type == MODULE_NAME) {
         return new PurescriptModuleNameImpl(node);
+      }
+      else if (type == PROPER_NAME) {
+        return new PurescriptProperNameImpl(node);
       }
       throw new AssertionError("Unknown element type: " + type);
     }

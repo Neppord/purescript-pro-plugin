@@ -22,6 +22,10 @@
                 language="Purescript"
                 implementationClass="se.peopleandcode.purescriptpro.PurescriptSyntaxHighlighter"
         />
+        <lang.parserDefinition
+                language="Purescript"
+                implementationClass="se.peopleandcode.purescriptpro.PurescriptParserDefinition"
+        />
         <toolWindow factoryClass="se.peopleandcode.purescriptpro.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
     </extensions>
 

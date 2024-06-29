@@ -30,11 +30,8 @@ TOKEN_BACKSLASH=\\
 TOKEN_SYMBOL_ARR=\\(->\\)
 TOKEN_SYMBOL_DOT_DOT=\\(\\.\\.\\)
 LOWER=[a-z][a-zA-Z0-9_]*
-QUAL_LOWER=[a-z][a-zA-Z0-9_]*(\\.[a-z][a-zA-Z0-9_]*)*
 UPPER=[A-Z][a-zA-Z0-9_]*
-QUAL_UPPER=[A-Z][a-zA-Z0-9_]*(\\.[A-Z][a-zA-Z0-9_]*)*
 SYMBOL=[!#$%&*+./<=>?@\\\^|-~]+
-QUAL_SYMBOL=[!#$%&*+./<=>?@\\\^|-~]+(\\.[!#$%&*+./<=>?@\\\^|-~]+)*
 OPERATOR=[:!#$%&*+./<=>?@\\\^|-~]+
 LIT_CHAR='([^'\\n\\\\]|\\\\.)*'
 LIT_STRING=\"([^\"\\n\\\\]|\\\\.)*\"
@@ -103,11 +100,8 @@ LIT_NUMBER=[0-9]+(\\.[0-9]+)?([eE][+-]?[0-9]+)?
   {TOKEN_SYMBOL_ARR}                    { return TOKEN_SYMBOL_ARR; }
   {TOKEN_SYMBOL_DOT_DOT}                { return TOKEN_SYMBOL_DOT_DOT; }
   {LOWER}                               { return LOWER; }
-  {QUAL_LOWER}                          { return QUAL_LOWER; }
   {UPPER}                               { return UPPER; }
-  {QUAL_UPPER}                          { return QUAL_UPPER; }
   {SYMBOL}                              { return SYMBOL; }
-  {QUAL_SYMBOL}                         { return QUAL_SYMBOL; }
   {OPERATOR}                            { return OPERATOR; }
   {LIT_CHAR}                            { return LIT_CHAR; }
   {LIT_STRING}                          { return LIT_STRING; }

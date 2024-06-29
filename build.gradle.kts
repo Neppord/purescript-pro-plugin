@@ -122,31 +122,32 @@ tasks {
 
     generateLexer.configure {
         sourceFile.set(file("src/main/flex/_PurescriptLexer.flex"))
-        targetOutputDir.set(file("src/main/gen/se/peopleandcode/purescriptpro/gen"))
-        purgeOldFiles.set(true)
-    }
-
-    generateParser.configure {
-        sourceFile.set(file("src/main/bnf/purescript.bnf"))
-        pathToParser.set("parser")
-        pathToPsiRoot.set("psi")
-        targetRootOutputDir.set(file("src/main/gen"))
+        targetOutputDir.set(file("src/main/lexer/se/peopleandcode/purescriptpro"))
         purgeOldFiles.set(true)
     }
 
     val generateLexer by getting
+    generateParser.configure {
+        sourceFile.set(file("src/main/bnf/purescript.bnf"))
+        pathToParser.set("parser")
+        pathToPsiRoot.set("psi")
+        targetRootOutputDir.set(file("src/main/parser"))
+        purgeOldFiles.set(true)
+    }
+
     val generateParser by getting
 
     // Ensure that these tasks are executed before compiling the tests
     compileKotlin {
-        dependsOn(generateLexer, generateParser)
+        dependsOn(generateParser, generateLexer)
     }
 }
 
 sourceSets {
     main {
         java {
-            srcDir("src/main/gen")
+            srcDir("src/main/lexer")
+            srcDir("src/main/parser")
         }
     }
 }
