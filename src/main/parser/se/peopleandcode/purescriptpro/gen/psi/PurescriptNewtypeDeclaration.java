@@ -7,31 +7,34 @@ import com.intellij.psi.PsiElement;
 
 public interface PurescriptNewtypeDeclaration extends PsiElement {
 
+  @Nullable
+  PurescriptHole getHole();
+
   @NotNull
-  List<PurescriptIdent> getIdentList();
+  List<PurescriptIdentifier> getIdentifierList();
+
+  @Nullable
+  PurescriptInt getInt();
 
   @NotNull
   List<PurescriptProperName> getProperNameList();
 
   @NotNull
-  List<PurescriptQualOp> getQualOpList();
+  List<PurescriptQualifiedOperator> getQualifiedOperatorList();
 
   @Nullable
-  PurescriptQualProperName getQualProperName();
+  PurescriptQualifiedProperName getQualifiedProperName();
 
   @Nullable
-  PurescriptQualSymbol getQualSymbol();
+  PurescriptQualifiedSymbol getQualifiedSymbol();
+
+  @Nullable
+  PurescriptString getString();
 
   @NotNull
   List<PurescriptValueSignature> getValueSignatureList();
 
   @Nullable
-  PsiElement getLitInt();
-
-  @Nullable
-  PsiElement getLitRawString();
-
-  @Nullable
-  PsiElement getLitString();
+  PurescriptWildcard getWildcard();
 
 }

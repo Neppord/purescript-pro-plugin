@@ -5,12 +5,6 @@ import java.util.List;
 import org.jetbrains.annotations.*;
 import com.intellij.psi.PsiElement;
 
-public interface PurescriptInstanceBinding extends PsiElement {
-
-  @Nullable
-  PurescriptValueDeclaration getValueDeclaration();
-
-  @Nullable
-  PurescriptValueSignature getValueSignature();
+public interface PurescriptBoolean extends PsiElement {
 
 }

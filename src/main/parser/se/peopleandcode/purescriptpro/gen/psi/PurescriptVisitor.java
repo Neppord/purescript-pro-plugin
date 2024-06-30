@@ -7,6 +7,42 @@ import com.intellij.psi.PsiElement;
 
 public class PurescriptVisitor extends PsiElementVisitor {
 
+  public void visitArrayBinder(@NotNull PurescriptArrayBinder o) {
+    visitPsiElement(o);
+  }
+
+  public void visitBinder(@NotNull PurescriptBinder o) {
+    visitPsiElement(o);
+  }
+
+  public void visitBoolean(@NotNull PurescriptBoolean o) {
+    visitPsiElement(o);
+  }
+
+  public void visitCaseBody(@NotNull PurescriptCaseBody o) {
+    visitPsiElement(o);
+  }
+
+  public void visitCaseBranch(@NotNull PurescriptCaseBranch o) {
+    visitPsiElement(o);
+  }
+
+  public void visitCaseBranchBody(@NotNull PurescriptCaseBranchBody o) {
+    visitPsiElement(o);
+  }
+
+  public void visitCaseExpression(@NotNull PurescriptCaseExpression o) {
+    visitPsiElement(o);
+  }
+
+  public void visitCaseHead(@NotNull PurescriptCaseHead o) {
+    visitPsiElement(o);
+  }
+
+  public void visitChar(@NotNull PurescriptChar o) {
+    visitPsiElement(o);
+  }
+
   public void visitClassDeclaration(@NotNull PurescriptClassDeclaration o) {
     visitPsiElement(o);
   }
@@ -31,7 +67,23 @@ public class PurescriptVisitor extends PsiElementVisitor {
     visitPsiElement(o);
   }
 
-  public void visitIdent(@NotNull PurescriptIdent o) {
+  public void visitExpression(@NotNull PurescriptExpression o) {
+    visitPsiElement(o);
+  }
+
+  public void visitGuard(@NotNull PurescriptGuard o) {
+    visitPsiElement(o);
+  }
+
+  public void visitHole(@NotNull PurescriptHole o) {
+    visitPsiElement(o);
+  }
+
+  public void visitIdentifier(@NotNull PurescriptIdentifier o) {
+    visitPsiElement(o);
+  }
+
+  public void visitIfExpression(@NotNull PurescriptIfExpression o) {
     visitPsiElement(o);
   }
 
@@ -44,10 +96,6 @@ public class PurescriptVisitor extends PsiElementVisitor {
   }
 
   public void visitInstanceArguments(@NotNull PurescriptInstanceArguments o) {
-    visitPsiElement(o);
-  }
-
-  public void visitInstanceBinding(@NotNull PurescriptInstanceBinding o) {
     visitPsiElement(o);
   }
 
@@ -67,6 +115,10 @@ public class PurescriptVisitor extends PsiElementVisitor {
     visitPsiElement(o);
   }
 
+  public void visitInt(@NotNull PurescriptInt o) {
+    visitPsiElement(o);
+  }
+
   public void visitModuleBody(@NotNull PurescriptModuleBody o) {
     visitPsiElement(o);
   }
@@ -83,6 +135,10 @@ public class PurescriptVisitor extends PsiElementVisitor {
     visitPsiElement(o);
   }
 
+  public void visitNumber(@NotNull PurescriptNumber o) {
+    visitPsiElement(o);
+  }
+
   public void visitOp(@NotNull PurescriptOp o) {
     visitPsiElement(o);
   }
@@ -91,19 +147,27 @@ public class PurescriptVisitor extends PsiElementVisitor {
     visitPsiElement(o);
   }
 
-  public void visitQualIdent(@NotNull PurescriptQualIdent o) {
+  public void visitQualifiedIdentifier(@NotNull PurescriptQualifiedIdentifier o) {
     visitPsiElement(o);
   }
 
-  public void visitQualOp(@NotNull PurescriptQualOp o) {
+  public void visitQualifiedOperator(@NotNull PurescriptQualifiedOperator o) {
     visitPsiElement(o);
   }
 
-  public void visitQualProperName(@NotNull PurescriptQualProperName o) {
+  public void visitQualifiedProperName(@NotNull PurescriptQualifiedProperName o) {
     visitPsiElement(o);
   }
 
-  public void visitQualSymbol(@NotNull PurescriptQualSymbol o) {
+  public void visitQualifiedSymbol(@NotNull PurescriptQualifiedSymbol o) {
+    visitPsiElement(o);
+  }
+
+  public void visitRecordBinder(@NotNull PurescriptRecordBinder o) {
+    visitPsiElement(o);
+  }
+
+  public void visitString(@NotNull PurescriptString o) {
     visitPsiElement(o);
   }
 
@@ -116,6 +180,14 @@ public class PurescriptVisitor extends PsiElementVisitor {
   }
 
   public void visitValueSignature(@NotNull PurescriptValueSignature o) {
+    visitPsiElement(o);
+  }
+
+  public void visitWhereBody(@NotNull PurescriptWhereBody o) {
+    visitPsiElement(o);
+  }
+
+  public void visitWildcard(@NotNull PurescriptWildcard o) {
     visitPsiElement(o);
   }
 

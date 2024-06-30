@@ -5,9 +5,9 @@ import java.util.List;
 import org.jetbrains.annotations.*;
 import com.intellij.psi.PsiElement;
 
-public interface PurescriptQualOp extends PsiElement {
+public interface PurescriptCaseBody extends PsiElement {
 
   @NotNull
-  PurescriptOp getOp();
+  List<PurescriptCaseBranch> getCaseBranchList();
 
 }

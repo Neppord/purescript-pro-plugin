@@ -29,8 +29,8 @@ public class PurescriptClassDeclarationImpl extends ASTWrapperPsiElement impleme
 
   @Override
   @NotNull
-  public List<PurescriptIdent> getIdentList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptIdent.class);
+  public List<PurescriptIdentifier> getIdentifierList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptIdentifier.class);
   }
 
   @Override

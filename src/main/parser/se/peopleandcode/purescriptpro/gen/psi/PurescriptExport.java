@@ -11,7 +11,7 @@ public interface PurescriptExport extends PsiElement {
   PurescriptDataMembers getDataMembers();
 
   @Nullable
-  PurescriptIdent getIdent();
+  PurescriptIdentifier getIdentifier();
 
   @Nullable
   PurescriptModuleName getModuleName();

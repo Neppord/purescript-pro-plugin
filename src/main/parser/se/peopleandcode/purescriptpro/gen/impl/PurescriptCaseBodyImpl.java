@@ -11,14 +11,14 @@ import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
 import com.intellij.extapi.psi.ASTWrapperPsiElement;
 import se.peopleandcode.purescriptpro.gen.psi.*;
 
-public class PurescriptInstanceBindingImpl extends ASTWrapperPsiElement implements PurescriptInstanceBinding {
+public class PurescriptCaseBodyImpl extends ASTWrapperPsiElement implements PurescriptCaseBody {
 
-  public PurescriptInstanceBindingImpl(@NotNull ASTNode node) {
+  public PurescriptCaseBodyImpl(@NotNull ASTNode node) {
     super(node);
   }
 
   public void accept(@NotNull PurescriptVisitor visitor) {
-    visitor.visitInstanceBinding(this);
+    visitor.visitCaseBody(this);
   }
 
   @Override
@@ -28,15 +28,9 @@ public class PurescriptInstanceBindingImpl extends ASTWrapperPsiElement implemen
   }
 
   @Override
-  @Nullable
-  public PurescriptValueDeclaration getValueDeclaration() {
-    return findChildByClass(PurescriptValueDeclaration.class);
-  }
-
-  @Override
-  @Nullable
-  public PurescriptValueSignature getValueSignature() {
-    return findChildByClass(PurescriptValueSignature.class);
+  @NotNull
+  public List<PurescriptCaseBranch> getCaseBranchList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptCaseBranch.class);
   }
 
 }

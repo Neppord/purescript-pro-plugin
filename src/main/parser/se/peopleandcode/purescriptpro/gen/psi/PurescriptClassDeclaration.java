@@ -8,7 +8,7 @@ import com.intellij.psi.PsiElement;
 public interface PurescriptClassDeclaration extends PsiElement {
 
   @NotNull
-  List<PurescriptIdent> getIdentList();
+  List<PurescriptIdentifier> getIdentifierList();
 
   @Nullable
   PurescriptProperName getProperName();

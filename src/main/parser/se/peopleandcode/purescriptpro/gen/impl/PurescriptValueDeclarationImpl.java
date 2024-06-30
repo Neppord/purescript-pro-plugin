@@ -29,32 +29,104 @@ public class PurescriptValueDeclarationImpl extends ASTWrapperPsiElement impleme
 
   @Override
   @NotNull
-  public List<PurescriptIdent> getIdentList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptIdent.class);
+  public List<PurescriptArrayBinder> getArrayBinderList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptArrayBinder.class);
   }
 
   @Override
   @NotNull
-  public List<PurescriptQualIdent> getQualIdentList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptQualIdent.class);
+  public List<PurescriptBinder> getBinderList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptBinder.class);
   }
 
   @Override
   @NotNull
-  public List<PurescriptQualOp> getQualOpList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptQualOp.class);
+  public List<PurescriptBoolean> getBooleanList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptBoolean.class);
   }
 
   @Override
   @NotNull
-  public List<PurescriptQualProperName> getQualProperNameList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptQualProperName.class);
+  public List<PurescriptChar> getCharList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptChar.class);
   }
 
   @Override
   @NotNull
-  public List<PurescriptQualSymbol> getQualSymbolList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptQualSymbol.class);
+  public List<PurescriptExpression> getExpressionList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptExpression.class);
+  }
+
+  @Override
+  @NotNull
+  public List<PurescriptGuard> getGuardList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptGuard.class);
+  }
+
+  @Override
+  @NotNull
+  public List<PurescriptHole> getHoleList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptHole.class);
+  }
+
+  @Override
+  @NotNull
+  public List<PurescriptIdentifier> getIdentifierList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptIdentifier.class);
+  }
+
+  @Override
+  @NotNull
+  public List<PurescriptInt> getIntList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptInt.class);
+  }
+
+  @Override
+  @NotNull
+  public List<PurescriptNumber> getNumberList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptNumber.class);
+  }
+
+  @Override
+  @NotNull
+  public List<PurescriptQualifiedOperator> getQualifiedOperatorList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptQualifiedOperator.class);
+  }
+
+  @Override
+  @NotNull
+  public List<PurescriptQualifiedProperName> getQualifiedProperNameList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptQualifiedProperName.class);
+  }
+
+  @Override
+  @NotNull
+  public List<PurescriptQualifiedSymbol> getQualifiedSymbolList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptQualifiedSymbol.class);
+  }
+
+  @Override
+  @NotNull
+  public List<PurescriptRecordBinder> getRecordBinderList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptRecordBinder.class);
+  }
+
+  @Override
+  @NotNull
+  public List<PurescriptString> getStringList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptString.class);
+  }
+
+  @Override
+  @NotNull
+  public List<PurescriptWhereBody> getWhereBodyList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptWhereBody.class);
+  }
+
+  @Override
+  @NotNull
+  public List<PurescriptWildcard> getWildcardList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptWildcard.class);
   }
 
 }

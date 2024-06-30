@@ -20,10 +20,16 @@ public interface PurescriptModuleBody extends PsiElement {
   List<PurescriptDeriveNewTypeDeclaration> getDeriveNewTypeDeclarationList();
 
   @NotNull
-  List<PurescriptIdent> getIdentList();
+  List<PurescriptHole> getHoleList();
+
+  @NotNull
+  List<PurescriptIdentifier> getIdentifierList();
 
   @NotNull
   List<PurescriptInstanceDeclaration> getInstanceDeclarationList();
+
+  @NotNull
+  List<PurescriptInt> getIntList();
 
   @NotNull
   List<PurescriptNewtypeDeclaration> getNewtypeDeclarationList();
@@ -32,13 +38,16 @@ public interface PurescriptModuleBody extends PsiElement {
   List<PurescriptProperName> getProperNameList();
 
   @NotNull
-  List<PurescriptQualOp> getQualOpList();
+  List<PurescriptQualifiedOperator> getQualifiedOperatorList();
 
   @NotNull
-  List<PurescriptQualProperName> getQualProperNameList();
+  List<PurescriptQualifiedProperName> getQualifiedProperNameList();
 
   @NotNull
-  List<PurescriptQualSymbol> getQualSymbolList();
+  List<PurescriptQualifiedSymbol> getQualifiedSymbolList();
+
+  @NotNull
+  List<PurescriptString> getStringList();
 
   @NotNull
   List<PurescriptTypeDeclaration> getTypeDeclarationList();
@@ -48,5 +57,8 @@ public interface PurescriptModuleBody extends PsiElement {
 
   @NotNull
   List<PurescriptValueSignature> getValueSignatureList();
+
+  @NotNull
+  List<PurescriptWildcard> getWildcardList();
 
 }

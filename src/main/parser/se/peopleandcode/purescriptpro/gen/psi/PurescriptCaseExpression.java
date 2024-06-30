@@ -5,9 +5,12 @@ import java.util.List;
 import org.jetbrains.annotations.*;
 import com.intellij.psi.PsiElement;
 
-public interface PurescriptQualProperName extends PsiElement {
+public interface PurescriptCaseExpression extends PsiElement {
+
+  @Nullable
+  PurescriptCaseBody getCaseBody();
 
   @NotNull
-  PurescriptProperName getProperName();
+  PurescriptCaseHead getCaseHead();
 
 }

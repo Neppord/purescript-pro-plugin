@@ -53,14 +53,26 @@ public class PurescriptModuleBodyImpl extends ASTWrapperPsiElement implements Pu
 
   @Override
   @NotNull
-  public List<PurescriptIdent> getIdentList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptIdent.class);
+  public List<PurescriptHole> getHoleList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptHole.class);
+  }
+
+  @Override
+  @NotNull
+  public List<PurescriptIdentifier> getIdentifierList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptIdentifier.class);
   }
 
   @Override
   @NotNull
   public List<PurescriptInstanceDeclaration> getInstanceDeclarationList() {
     return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptInstanceDeclaration.class);
+  }
+
+  @Override
+  @NotNull
+  public List<PurescriptInt> getIntList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptInt.class);
   }
 
   @Override
@@ -77,20 +89,26 @@ public class PurescriptModuleBodyImpl extends ASTWrapperPsiElement implements Pu
 
   @Override
   @NotNull
-  public List<PurescriptQualOp> getQualOpList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptQualOp.class);
+  public List<PurescriptQualifiedOperator> getQualifiedOperatorList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptQualifiedOperator.class);
   }
 
   @Override
   @NotNull
-  public List<PurescriptQualProperName> getQualProperNameList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptQualProperName.class);
+  public List<PurescriptQualifiedProperName> getQualifiedProperNameList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptQualifiedProperName.class);
   }
 
   @Override
   @NotNull
-  public List<PurescriptQualSymbol> getQualSymbolList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptQualSymbol.class);
+  public List<PurescriptQualifiedSymbol> getQualifiedSymbolList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptQualifiedSymbol.class);
+  }
+
+  @Override
+  @NotNull
+  public List<PurescriptString> getStringList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptString.class);
   }
 
   @Override
@@ -109,6 +127,12 @@ public class PurescriptModuleBodyImpl extends ASTWrapperPsiElement implements Pu
   @NotNull
   public List<PurescriptValueSignature> getValueSignatureList() {
     return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptValueSignature.class);
+  }
+
+  @Override
+  @NotNull
+  public List<PurescriptWildcard> getWildcardList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptWildcard.class);
   }
 
 }

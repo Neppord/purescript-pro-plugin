@@ -8,18 +8,54 @@ import com.intellij.psi.PsiElement;
 public interface PurescriptValueDeclaration extends PsiElement {
 
   @NotNull
-  List<PurescriptIdent> getIdentList();
+  List<PurescriptArrayBinder> getArrayBinderList();
 
   @NotNull
-  List<PurescriptQualIdent> getQualIdentList();
+  List<PurescriptBinder> getBinderList();
 
   @NotNull
-  List<PurescriptQualOp> getQualOpList();
+  List<PurescriptBoolean> getBooleanList();
 
   @NotNull
-  List<PurescriptQualProperName> getQualProperNameList();
+  List<PurescriptChar> getCharList();
 
   @NotNull
-  List<PurescriptQualSymbol> getQualSymbolList();
+  List<PurescriptExpression> getExpressionList();
+
+  @NotNull
+  List<PurescriptGuard> getGuardList();
+
+  @NotNull
+  List<PurescriptHole> getHoleList();
+
+  @NotNull
+  List<PurescriptIdentifier> getIdentifierList();
+
+  @NotNull
+  List<PurescriptInt> getIntList();
+
+  @NotNull
+  List<PurescriptNumber> getNumberList();
+
+  @NotNull
+  List<PurescriptQualifiedOperator> getQualifiedOperatorList();
+
+  @NotNull
+  List<PurescriptQualifiedProperName> getQualifiedProperNameList();
+
+  @NotNull
+  List<PurescriptQualifiedSymbol> getQualifiedSymbolList();
+
+  @NotNull
+  List<PurescriptRecordBinder> getRecordBinderList();
+
+  @NotNull
+  List<PurescriptString> getStringList();
+
+  @NotNull
+  List<PurescriptWhereBody> getWhereBodyList();
+
+  @NotNull
+  List<PurescriptWildcard> getWildcardList();
 
 }

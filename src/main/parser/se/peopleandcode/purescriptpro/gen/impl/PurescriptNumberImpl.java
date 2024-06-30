@@ -11,14 +11,14 @@ import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
 import com.intellij.extapi.psi.ASTWrapperPsiElement;
 import se.peopleandcode.purescriptpro.gen.psi.*;
 
-public class PurescriptQualSymbolImpl extends ASTWrapperPsiElement implements PurescriptQualSymbol {
+public class PurescriptNumberImpl extends ASTWrapperPsiElement implements PurescriptNumber {
 
-  public PurescriptQualSymbolImpl(@NotNull ASTNode node) {
+  public PurescriptNumberImpl(@NotNull ASTNode node) {
     super(node);
   }
 
   public void accept(@NotNull PurescriptVisitor visitor) {
-    visitor.visitQualSymbol(this);
+    visitor.visitNumber(this);
   }
 
   @Override
@@ -29,8 +29,14 @@ public class PurescriptQualSymbolImpl extends ASTWrapperPsiElement implements Pu
 
   @Override
   @Nullable
-  public PsiElement getSymbol() {
-    return findChildByType(SYMBOL);
+  public PsiElement getLitInt() {
+    return findChildByType(LIT_INT);
+  }
+
+  @Override
+  @Nullable
+  public PsiElement getLitNumber() {
+    return findChildByType(LIT_NUMBER);
   }
 
 }

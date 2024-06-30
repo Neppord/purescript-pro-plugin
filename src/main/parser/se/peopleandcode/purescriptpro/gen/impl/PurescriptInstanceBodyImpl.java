@@ -29,8 +29,14 @@ public class PurescriptInstanceBodyImpl extends ASTWrapperPsiElement implements 
 
   @Override
   @NotNull
-  public List<PurescriptInstanceBinding> getInstanceBindingList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptInstanceBinding.class);
+  public List<PurescriptValueDeclaration> getValueDeclarationList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptValueDeclaration.class);
+  }
+
+  @Override
+  @NotNull
+  public List<PurescriptValueSignature> getValueSignatureList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptValueSignature.class);
   }
 
 }

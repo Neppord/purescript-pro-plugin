@@ -29,26 +29,50 @@ public class PurescriptInstanceArgumentsImpl extends ASTWrapperPsiElement implem
 
   @Override
   @NotNull
-  public List<PurescriptIdent> getIdentList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptIdent.class);
+  public List<PurescriptHole> getHoleList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptHole.class);
   }
 
   @Override
   @NotNull
-  public List<PurescriptQualOp> getQualOpList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptQualOp.class);
+  public List<PurescriptIdentifier> getIdentifierList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptIdentifier.class);
   }
 
   @Override
   @NotNull
-  public List<PurescriptQualProperName> getQualProperNameList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptQualProperName.class);
+  public List<PurescriptInt> getIntList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptInt.class);
   }
 
   @Override
   @NotNull
-  public List<PurescriptQualSymbol> getQualSymbolList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptQualSymbol.class);
+  public List<PurescriptQualifiedOperator> getQualifiedOperatorList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptQualifiedOperator.class);
+  }
+
+  @Override
+  @NotNull
+  public List<PurescriptQualifiedProperName> getQualifiedProperNameList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptQualifiedProperName.class);
+  }
+
+  @Override
+  @NotNull
+  public List<PurescriptQualifiedSymbol> getQualifiedSymbolList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptQualifiedSymbol.class);
+  }
+
+  @Override
+  @NotNull
+  public List<PurescriptString> getStringList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptString.class);
+  }
+
+  @Override
+  @NotNull
+  public List<PurescriptWildcard> getWildcardList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptWildcard.class);
   }
 
 }

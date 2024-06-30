@@ -8,6 +8,6 @@ import com.intellij.psi.PsiElement;
 public interface PurescriptInstanceName extends PsiElement {
 
   @NotNull
-  PurescriptQualProperName getQualProperName();
+  PurescriptQualifiedProperName getQualifiedProperName();
 
 }

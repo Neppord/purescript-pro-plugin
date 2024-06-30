@@ -35,8 +35,8 @@ public class PurescriptExportImpl extends ASTWrapperPsiElement implements Puresc
 
   @Override
   @Nullable
-  public PurescriptIdent getIdent() {
-    return findChildByClass(PurescriptIdent.class);
+  public PurescriptIdentifier getIdentifier() {
+    return findChildByClass(PurescriptIdentifier.class);
   }
 
   @Override

@@ -83,7 +83,7 @@ purescript_file ::= module_header module_body ;
 
 module_header ::= "module" module_name exports "where" import_decl*;
 import_decl ::= "import" module_name ["hiding"] ("(" import ("," import)* ")")* ("as" module_name)? ;
-import ::= ident
+import ::= identifier
      | symbol
      | proper_name [data_members]
      | "type" symbol
@@ -91,7 +91,7 @@ import ::= ident
      ;
 private exports ::= ["(" export ("," export)* ")"];
 
-export ::= ident
+export ::= identifier
   | symbol
   | proper_name [data_members]
   | "type" symbol
@@ -134,8 +134,8 @@ private newtype_body ::= "=" proper_name type_atom {pin=1};
 
 
 
-value_signature ::= ident type_hint;
-value_declaration ::= ident binder_atom* guarded_decl;
+value_signature ::= identifier type_hint;
+value_declaration ::= identifier binder_atom* guarded_decl;
 
 
 derive_new_type_declaration ::= "derive" "newtype" instance_head;
@@ -159,47 +159,56 @@ type_declaration ::=
 private role ::= 'nominal' | 'representational' | 'phantom' ;
 private guarded_decl ::= no_guard | guarded_decl_expr+ ;
 private no_guard ::= '=' expr_where { pin=1 };
-private guarded_decl_expr ::= guard '=' expr_where;
+private guarded_decl_expr ::= guard '=' expr_where {pin=2};
 
-private expr_where ::= expr ["where" let_binding+];
-private let_binding
-    ::= ident '::' type
-    | ident guarded_decl
-    | ident binder_atom+ guarded_decl
-    | binder1 '=' expr_where
-    ;
+private expr_where ::= expression [where_body];
+where_body ::= "where" let_binding+ {pin=1};
 
+private let_binding ::= value_signature | value_declaration | naked_binder ;
+private naked_binder ::= binder '=' expr_where {pin=2};
+
+
+private possibly_typed_binder ::= binder [type_hint];
+binder ::= binder2 (binder_operator_tail)*;
+private binder_operator_tail ::= qualified_operator binder2 {pin=1};
+private binder2 ::= binder_atom+ | "-" number
 private binder_atom
-     ::= '_'
-     |   ident ['@' binder_atom]
-     |   qual_proper_name
+     ::= wildcard
+     |   identifier ["@" binder_atom]
+     |   qualified_proper_name
      |   boolean
      |   char
      |   string
      |   number
-     |   '[' (binder ',')*  ']'
-     |   '{' (record_binder ',')* '}'
-     |   '(' binder ')'
+     |   array_binder
+     |   record_binder
+     |   "(" possibly_typed_binder ")"
      ;
 
-private record_binder ::= label [('=' | ':') binder] ;
+record_binder ::= "{" record_item_binder ("," record_item_binder)* "}";
+array_binder ::= "[" possibly_typed_binder ("," possibly_typed_binder)*  "]";
+
+wildcard ::= "_";
+
+
+private record_item_binder ::= label [('=' | ':') possibly_typed_binder] ;
 
 instance_declaration ::= instance_head [instance_body];
-instance_head ::= "instance" [ident "::"] [constraints "=>"] instance_name instance_arguments  { pin=1 };
-instance_name ::= qual_proper_name;
+instance_head ::= "instance" [identifier "::"] [constraints "=>"] instance_name instance_arguments  { pin=1 };
+instance_name ::= qualified_proper_name;
 instance_arguments ::= type_atom*;
 instance_body ::= "where" instance_binding+ { pin=1 };
-instance_binding ::= value_signature | value_declaration;
+private instance_binding ::= value_signature | value_declaration;
 private class_member ::= value_signature;
 private class_name_and_fun_deps ::= proper_name type_var_binding_plain ["|" fundep ( "," fundep)*];
-private fundep ::= ident* "->" ident+
+private fundep ::= identifier* "->" identifier+
 
 private data_ctor ::= proper_name type_atom*;
 private type_atom
-  ::= "_"
-  | ident
-  | qual_proper_name
-  | qual_symbol
+  ::= wildcard
+  | identifier
+  | qualified_proper_name
+  | qualified_symbol
   | string
   | int
   | hole
@@ -208,102 +217,111 @@ private type_atom
   | "(" [row | type1 | type_kinded_atom type_hint] ")" ;
 private type_kinded_atom
     ::= '_'
-    | qual_proper_name
-    | qual_symbol
+    | qualified_proper_name
+    | qualified_symbol
     | int
     | hole
     | '{' row '}'
     | '(' row ')'
     | '(' type1 ')'
-    | '(' type_kinded_atom '::' type ')'
+    | '(' type_kinded_atom type_hint ')'
     ;
-private type_var_binding_plain ::= ident | "(" value_signature")" ;
+private type_var_binding_plain ::= identifier | "(" value_signature")" ;
 private forall ::= "forall" | "∀" ;
 private type ::= type1 [type_hint]
 private type1 ::= (forall type_var_binding+ ".")* type2
-private type2 ::= (type4 qual_op)* type4 [("->" |  "=>") type1];
+private type2 ::= (type4 qualified_operator)* type4 [("->" |  "=>") type1];
 private type4 ::= '-' int | type_atom+ ;
 private type_var_binding
-    ::= ident
-    | '@' ident
-    | '(' ident '::' type ')'
-    | '(' '@' ident '::' type ')'
+    ::= identifier
+    | '@' identifier
+    | '(' identifier type_hint ')'
+    | '(' '@' identifier type_hint ')'
     ;
-private expr ::= expr1 [type_hint] ;
+expression ::= expr1 [type_hint] ;
 private type_hint ::= "::" type { pin=1 };
 
-private expr1 ::= expr2 (qual_op expr2)* ;
+private expr1 ::= expr2 (qualified_operator expr2)* ;
 private expr2 ::= expr3 ("`" expr_backtick "`" expr3)* ;
-private expr_backtick ::= expr3 (qual_op expr3)*;
+private expr_backtick ::= expr3 (qualified_operator expr3)*;
 private expr3 ::= "-"* expr4;
 private expr4 ::= expr5+ ("@" type_atom)*;
 private expr5
     ::= expr6
-      | 'if' expr 'then' expr 'else' expr
-      | do_block
-      | ado_block 'in' expr
-      | '\\' binder_atom+ '->' expr
-      | 'let' let_binding* 'in' expr
-      | 'case' expr (',' expr)* 'of' case_branch*
-      | 'case' expr (',' expr)* 'of' binder1 (',' binder1)* '->' expr_where
-      | 'case' expr (',' expr)* 'of' binder1 (',' binder1)* guarded_case
-    ;
-private case_branch ::= binder1 ("," binder1)* guarded_case;
-private guarded_case ::= "->" expr_where | guarded_case_expr+;
-private guarded_case_expr ::= guard "->" expr_where;
-private guard ::= "|" expr1 ("," expr1)* ;
+    | if_expression
+    | do_block
+    | ado_block 'in' expression
+    | '\\' binder_atom+ '->' expression
+    | 'let' let_binding* 'in' expression
+    | case_expression ;
+if_expression ::= 'if' expression then else {pin=1};
+private else ::= 'else' expression {pin=1};
+private then ::= 'then' expression {pin=1};
+
+
+case_expression ::= case_head case_body { pin=1 };
+case_head ::= 'case' expression (expression_tail)* {pin=1};
+private expression_tail ::= ',' expression {pin=1};
+
+case_body ::= 'of' case_branch+ {pin=1};
+case_branch ::= binder (binder_tail)* (case_branch_body | (guard case_branch_body)+);
+private binder_tail ::= "," binder {pin=1};
+case_branch_body ::= "->" expr_where {pin=1};
+guard ::= "|" expr1 ("," expr1)* {pin=1} ;
 
 
 private do_block ::= "do" do_statement*;
 private do_statement
   ::= "let" let_binding*
-  | binder "<-" expr
-  | expr
+  | possibly_typed_binder "<-" expression
+  | expression
   ;
 
 private ado_block ::= "ado" do_statement*;
 
 private expr6 ::= expr7  ["{" record_update_or_lable ("," record_update_or_lable)* "}"];
 private record_update_or_lable ::= label
-  [ (":" | "=") expr
+  [ (":" | "=") expression
   | "{" record_update ("," record_update)* "}"
   ];
-private record_update ::= label ("=" expr | "{" record_update ("," record_update)* "}");
+private record_update ::= label ("=" expression | "{" record_update ("," record_update)* "}");
 
 
 private expr7 ::= expr_atom ("." label)*;
 private expr_atom
   ::='_'
     | hole
-    | qual_ident
-    | qual_proper_name
-    | qual_symbol
+    | qualified_identifier
+    | qualified_proper_name
+    | qualified_symbol
     | boolean
     | char
     | string
     | number
-    | '[' (expr ',')* ']'
+    | '[' (expression ',')* ']'
     | '{' (record_label ',')* '}'
-    | '(' expr ')'
+    | '(' expression ')'
   ;
-private record_label ::= label [("=" | ":") expr];
+private record_label ::= label [("=" | ":") expression];
 
 
 
-ident ::= LOWER | "as" | "hiding" | "role" | "nominal" | "representational" | "phantom" ;
-qual_ident ::= (UPPER ".")* ident
+identifier ::= LOWER | "as" | "hiding" | "role" | "nominal" | "representational" | "phantom" ;
+qualified_identifier ::= (qualifier)* identifier
+private qualifier ::= UPPER "." {pin=2};
 private symbol ::= SYMBOL | "(..)" ;
 proper_name ::= UPPER ;
-qual_proper_name ::=  (UPPER ".")* proper_name ;
-qual_symbol ::=  (UPPER "." )* symbol ;
-qual_op ::= (UPPER "." )* op ;
+qualified_proper_name ::=  (qualifier)* proper_name ;
+qualified_symbol ::=  (qualifier )* symbol ;
+qualified_operator ::= (qualifier )* op ;
 op ::= OPERATOR | '<=' | '-' | ':' ;
 module_name ::= UPPER ("." UPPER)*;
-private string ::= LIT_RAW_STRING | LIT_STRING;
-private char ::= LIT_CHAR;
-private int ::= LIT_INT;
-private boolean ::= "true" | "false";
-private hole ::= ident "?";
+string ::= LIT_RAW_STRING | LIT_STRING;
+char ::= LIT_CHAR;
+int ::= LIT_INT;
+number ::= LIT_INT | LIT_NUMBER;
+boolean ::= "true" | "false";
+hole ::= identifier "?";
 private row ::= row_label (',' row_label)* ['|' type] ;
 private row_label ::= label type_hint ;
 private label

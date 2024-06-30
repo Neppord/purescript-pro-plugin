@@ -11,14 +11,14 @@ import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
 import com.intellij.extapi.psi.ASTWrapperPsiElement;
 import se.peopleandcode.purescriptpro.gen.psi.*;
 
-public class PurescriptQualProperNameImpl extends ASTWrapperPsiElement implements PurescriptQualProperName {
+public class PurescriptIfExpressionImpl extends ASTWrapperPsiElement implements PurescriptIfExpression {
 
-  public PurescriptQualProperNameImpl(@NotNull ASTNode node) {
+  public PurescriptIfExpressionImpl(@NotNull ASTNode node) {
     super(node);
   }
 
   public void accept(@NotNull PurescriptVisitor visitor) {
-    visitor.visitQualProperName(this);
+    visitor.visitIfExpression(this);
   }
 
   @Override
@@ -29,8 +29,8 @@ public class PurescriptQualProperNameImpl extends ASTWrapperPsiElement implement
 
   @Override
   @NotNull
-  public PurescriptProperName getProperName() {
-    return findNotNullChildByClass(PurescriptProperName.class);
+  public List<PurescriptExpression> getExpressionList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptExpression.class);
   }
 
 }

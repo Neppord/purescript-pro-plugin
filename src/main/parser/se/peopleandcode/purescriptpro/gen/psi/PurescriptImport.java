@@ -11,7 +11,7 @@ public interface PurescriptImport extends PsiElement {
   PurescriptDataMembers getDataMembers();
 
   @Nullable
-  PurescriptIdent getIdent();
+  PurescriptIdentifier getIdentifier();
 
   @Nullable
   PurescriptProperName getProperName();

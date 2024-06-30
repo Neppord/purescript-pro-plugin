@@ -28,9 +28,21 @@ public class PurescriptNewtypeDeclarationImpl extends ASTWrapperPsiElement imple
   }
 
   @Override
+  @Nullable
+  public PurescriptHole getHole() {
+    return findChildByClass(PurescriptHole.class);
+  }
+
+  @Override
   @NotNull
-  public List<PurescriptIdent> getIdentList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptIdent.class);
+  public List<PurescriptIdentifier> getIdentifierList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptIdentifier.class);
+  }
+
+  @Override
+  @Nullable
+  public PurescriptInt getInt() {
+    return findChildByClass(PurescriptInt.class);
   }
 
   @Override
@@ -41,20 +53,26 @@ public class PurescriptNewtypeDeclarationImpl extends ASTWrapperPsiElement imple
 
   @Override
   @NotNull
-  public List<PurescriptQualOp> getQualOpList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptQualOp.class);
+  public List<PurescriptQualifiedOperator> getQualifiedOperatorList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptQualifiedOperator.class);
   }
 
   @Override
   @Nullable
-  public PurescriptQualProperName getQualProperName() {
-    return findChildByClass(PurescriptQualProperName.class);
+  public PurescriptQualifiedProperName getQualifiedProperName() {
+    return findChildByClass(PurescriptQualifiedProperName.class);
   }
 
   @Override
   @Nullable
-  public PurescriptQualSymbol getQualSymbol() {
-    return findChildByClass(PurescriptQualSymbol.class);
+  public PurescriptQualifiedSymbol getQualifiedSymbol() {
+    return findChildByClass(PurescriptQualifiedSymbol.class);
+  }
+
+  @Override
+  @Nullable
+  public PurescriptString getString() {
+    return findChildByClass(PurescriptString.class);
   }
 
   @Override
@@ -65,20 +83,8 @@ public class PurescriptNewtypeDeclarationImpl extends ASTWrapperPsiElement imple
 
   @Override
   @Nullable
-  public PsiElement getLitInt() {
-    return findChildByType(LIT_INT);
-  }
-
-  @Override
-  @Nullable
-  public PsiElement getLitRawString() {
-    return findChildByType(LIT_RAW_STRING);
-  }
-
-  @Override
-  @Nullable
-  public PsiElement getLitString() {
-    return findChildByType(LIT_STRING);
+  public PurescriptWildcard getWildcard() {
+    return findChildByClass(PurescriptWildcard.class);
   }
 
 }
