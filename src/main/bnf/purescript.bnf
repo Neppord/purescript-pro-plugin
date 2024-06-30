@@ -43,7 +43,7 @@
              TOKEN_LOWER_ELSE="else"
              TOKEN_LOWER_FALSE="false"
              TOKEN_FORALL="forall"
-             TOKEN_FORALLU="forallu"
+             TOKEN_FORALLU="∀"
              TOKEN_LOWER_FOREIGN="foreign"
              TOKEN_LOWER_HIDING="hiding"
              TOKEN_LOWER_IMPORT="import"
@@ -69,30 +69,31 @@
              TOKEN_SYMBOL_DOT_DOT="regexp:\\(\\.\\.\\)"
              LOWER="regexp:[a-z][a-zA-Z0-9_]*"
              UPPER="regexp:[A-Z][a-zA-Z0-9_]*"
-             SYMBOL="regexp:[!#$%&*+./<=>?@\\\^|-~]+"
-             OPERATOR="regexp:[:!#$%&*+./<=>?@\\\^|-~]+"
-             LIT_CHAR="regexp:'([^'\\n\\\\]|\\\\.)*'"
-             LIT_STRING="regexp:\"([^\"\\n\\\\]|\\\\.)*\""
+             SYMBOL="regexp:[!#$%&*+./<=>?@\\^|-~]+"
+             OPERATOR="regexp:[:!#$%&*+./<=>?@\\^|-~]+"
+             LIT_CHAR="regexp:'([^'\\\n]|\\.)*'"
+             LIT_STRING="regexp:\"([^\"\\\n]|\\.)*\""
              LIT_RAW_STRING="regexp:\"\"\"([^\"]|\"[^\"]|\"\"[^\"])*\"\"\""
              LIT_INT="regexp:[0-9]+"
              LIT_NUMBER="regexp:[0-9]+(\\.[0-9]+)?([eE][+-]?[0-9]+)?"
            ]
 }
 
-purescript_file ::= module_header ;
+purescript_file ::= module_header module_body ;
+
 module_header ::= "module" module_name exports "where" import_decl*;
-import_decl ::= "import" module_name "hiding"? ("(" import ("," import)* ")")* ("as" module_name)? ;
+import_decl ::= "import" module_name ["hiding"] ("(" import ("," import)* ")")* ("as" module_name)? ;
 import ::= ident
      | symbol
-     | proper_name data_members?
+     | proper_name [data_members]
      | "type" symbol
      | "class" proper_name
      ;
-private exports ::= ("(" export ("," export)* ")")?;
+private exports ::= ["(" export ("," export)* ")"];
 
 export ::= ident
   | symbol
-  | proper_name data_members?
+  | proper_name [data_members]
   | "type" symbol
   | "class" proper_name
   | "module" module_name
@@ -104,10 +105,240 @@ data_members
     | "(" proper_name ("," proper_name )* ")"
     ;
 
+
+module_body ::= (decl ["else"])*;
+private decl
+    ::= data_declaration
+    | type_declaration
+    | class_declaration
+    | instance_declaration
+    | newtype_declaration
+    | "data" proper_name type_hint
+    | "newtype" proper_name type_hint
+    | "type" proper_name type_hint
+    | derive_declaration
+    | derive_new_type_declaration
+    | value_signature
+    | value_declaration
+    | fixity
+    | "foreign" "import" value_signature
+    | "foreign" "import" "data" proper_name type_hint
+    | "type" "role" proper_name role+
+    ;
+
+newtype_declaration
+  ::= "newtype" proper_name type_var_binding_plain* newtype_body
+  {pin=1 }
+  ;
+private newtype_body ::= "=" proper_name type_atom {pin=1};
+
+
+
+value_signature ::= ident type_hint;
+value_declaration ::= ident binder_atom* guarded_decl;
+
+
+derive_new_type_declaration ::= "derive" "newtype" instance_head;
+derive_declaration ::= "derive" instance_head;
+
+class_declaration ::=
+  "class" (constrints "<=")* class_name_and_fun_deps ["where" class_member+]
+  {pin=1}
+  ;
+
+
+data_declaration ::=
+  'data' proper_name type_var_binding_plain* ["=" data_ctor ("|" data_ctor )*]
+  {pin=1}
+  ;
+type_declaration ::=
+  "type" proper_name type_var_binding_plain* "=" (type | proper_name type_atom)
+  {pin=1}
+  ;
+
+private role ::= 'nominal' | 'representational' | 'phantom' ;
+private guarded_decl ::= no_guard | guarded_decl_expr+ ;
+private no_guard ::= '=' expr_where { pin=1 };
+private guarded_decl_expr ::= guard '=' expr_where;
+
+private expr_where ::= expr ["where" let_binding+];
+private let_binding
+    ::= ident '::' type
+    | ident guarded_decl
+    | ident binder_atom+ guarded_decl
+    | binder1 '=' expr_where
+    ;
+
+private binder_atom
+     ::= '_'
+     |   ident ['@' binder_atom]
+     |   qual_proper_name
+     |   boolean
+     |   char
+     |   string
+     |   number
+     |   '[' (binder ',')*  ']'
+     |   '{' (record_binder ',')* '}'
+     |   '(' binder ')'
+     ;
+
+private record_binder ::= label [('=' | ':') binder] ;
+
+instance_declaration ::= instance_head [instance_body];
+instance_head ::= "instance" [ident "::"] [constraints "=>"] instance_name instance_arguments  { pin=1 };
+instance_name ::= qual_proper_name;
+instance_arguments ::= type_atom*;
+instance_body ::= "where" instance_binding+ { pin=1 };
+instance_binding ::= value_signature | value_declaration;
+private class_member ::= value_signature;
+private class_name_and_fun_deps ::= proper_name type_var_binding_plain ["|" fundep ( "," fundep)*];
+private fundep ::= ident* "->" ident+
+
+private data_ctor ::= proper_name type_atom*;
+private type_atom
+  ::= "_"
+  | ident
+  | qual_proper_name
+  | qual_symbol
+  | string
+  | int
+  | hole
+  | "(->)"
+  | "{" [row] "}"
+  | "(" [row | type1 | type_kinded_atom type_hint] ")" ;
+private type_kinded_atom
+    ::= '_'
+    | qual_proper_name
+    | qual_symbol
+    | int
+    | hole
+    | '{' row '}'
+    | '(' row ')'
+    | '(' type1 ')'
+    | '(' type_kinded_atom '::' type ')'
+    ;
+private type_var_binding_plain ::= ident | "(" value_signature")" ;
+private forall ::= "forall" | "∀" ;
+private type ::= type1 [type_hint]
+private type1 ::= (forall type_var_binding+ ".")* type2
+private type2 ::= (type4 qual_op)* type4 [("->" |  "=>") type1];
+private type4 ::= '-' int | type_atom+ ;
+private type_var_binding
+    ::= ident
+    | '@' ident
+    | '(' ident '::' type ')'
+    | '(' '@' ident '::' type ')'
+    ;
+private expr ::= expr1 [type_hint] ;
+private type_hint ::= "::" type { pin=1 };
+
+private expr1 ::= expr2 (qual_op expr2)* ;
+private expr2 ::= expr3 ("`" expr_backtick "`" expr3)* ;
+private expr_backtick ::= expr3 (qual_op expr3)*;
+private expr3 ::= "-"* expr4;
+private expr4 ::= expr5+ ("@" type_atom)*;
+private expr5
+    ::= expr6
+      | 'if' expr 'then' expr 'else' expr
+      | do_block
+      | ado_block 'in' expr
+      | '\\' binder_atom+ '->' expr
+      | 'let' let_binding* 'in' expr
+      | 'case' expr (',' expr)* 'of' case_branch*
+      | 'case' expr (',' expr)* 'of' binder1 (',' binder1)* '->' expr_where
+      | 'case' expr (',' expr)* 'of' binder1 (',' binder1)* guarded_case
+    ;
+private case_branch ::= binder1 ("," binder1)* guarded_case;
+private guarded_case ::= "->" expr_where | guarded_case_expr+;
+private guarded_case_expr ::= guard "->" expr_where;
+private guard ::= "|" expr1 ("," expr1)* ;
+
+
+private do_block ::= "do" do_statement*;
+private do_statement
+  ::= "let" let_binding*
+  | binder "<-" expr
+  | expr
+  ;
+
+private ado_block ::= "ado" do_statement*;
+
+private expr6 ::= expr7  ["{" record_update_or_lable ("," record_update_or_lable)* "}"];
+private record_update_or_lable ::= label
+  [ (":" | "=") expr
+  | "{" record_update ("," record_update)* "}"
+  ];
+private record_update ::= label ("=" expr | "{" record_update ("," record_update)* "}");
+
+
+private expr7 ::= expr_atom ("." label)*;
+private expr_atom
+  ::='_'
+    | hole
+    | qual_ident
+    | qual_proper_name
+    | qual_symbol
+    | boolean
+    | char
+    | string
+    | number
+    | '[' (expr ',')* ']'
+    | '{' (record_label ',')* '}'
+    | '(' expr ')'
+  ;
+private record_label ::= label [("=" | ":") expr];
+
+
+
 ident ::= LOWER | "as" | "hiding" | "role" | "nominal" | "representational" | "phantom" ;
+qual_ident ::= (UPPER ".")* ident
 private symbol ::= SYMBOL | "(..)" ;
 proper_name ::= UPPER ;
+qual_proper_name ::=  (UPPER ".")* proper_name ;
+qual_symbol ::=  (UPPER "." )* symbol ;
+qual_op ::= (UPPER "." )* op ;
+op ::= OPERATOR | '<=' | '-' | ':' ;
 module_name ::= UPPER ("." UPPER)*;
-
-
-
+private string ::= LIT_RAW_STRING | LIT_STRING;
+private char ::= LIT_CHAR;
+private int ::= LIT_INT;
+private boolean ::= "true" | "false";
+private hole ::= ident "?";
+private row ::= row_label (',' row_label)* ['|' type] ;
+private row_label ::= label type_hint ;
+private label
+    ::= LOWER
+    | LIT_STRING
+    | LIT_RAW_STRING
+    | 'ado'
+    | 'as'
+    | 'case'
+    | 'class'
+    | 'data'
+    | 'derive'
+    | 'do'
+    | 'else'
+    | 'false'
+    | 'forall'
+    | 'foreign'
+    | 'hiding'
+    | 'import'
+    | 'if'
+    | 'in'
+    | 'infix'
+    | 'infixl'
+    | 'infixr'
+    | 'instance'
+    | 'let'
+    | 'module'
+    | 'newtype'
+    | 'nominal'
+    | 'of'
+    | 'phantom'
+    | 'representational'
+    | 'role'
+    | 'then'
+    | 'true'
+    | 'type'
+    | 'where'
+    ;

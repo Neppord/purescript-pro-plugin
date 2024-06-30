@@ -10,21 +10,47 @@ import se.peopleandcode.purescriptpro.gen.impl.*;
 
 public interface PurescriptTokens {
 
+  IElementType CLASS_DECLARATION = new PurescriptElementType("CLASS_DECLARATION");
+  IElementType DATA_DECLARATION = new PurescriptElementType("DATA_DECLARATION");
   IElementType DATA_MEMBERS = new PurescriptElementType("DATA_MEMBERS");
+  IElementType DERIVE_DECLARATION = new PurescriptElementType("DERIVE_DECLARATION");
+  IElementType DERIVE_NEW_TYPE_DECLARATION = new PurescriptElementType("DERIVE_NEW_TYPE_DECLARATION");
   IElementType EXPORT = new PurescriptElementType("EXPORT");
   IElementType IDENT = new PurescriptElementType("IDENT");
   IElementType IMPORT = new PurescriptElementType("IMPORT");
   IElementType IMPORT_DECL = new PurescriptElementType("IMPORT_DECL");
+  IElementType INSTANCE_ARGUMENTS = new PurescriptElementType("INSTANCE_ARGUMENTS");
+  IElementType INSTANCE_BINDING = new PurescriptElementType("INSTANCE_BINDING");
+  IElementType INSTANCE_BODY = new PurescriptElementType("INSTANCE_BODY");
+  IElementType INSTANCE_DECLARATION = new PurescriptElementType("INSTANCE_DECLARATION");
+  IElementType INSTANCE_HEAD = new PurescriptElementType("INSTANCE_HEAD");
+  IElementType INSTANCE_NAME = new PurescriptElementType("INSTANCE_NAME");
+  IElementType MODULE_BODY = new PurescriptElementType("MODULE_BODY");
   IElementType MODULE_HEADER = new PurescriptElementType("MODULE_HEADER");
   IElementType MODULE_NAME = new PurescriptElementType("MODULE_NAME");
+  IElementType NEWTYPE_DECLARATION = new PurescriptElementType("NEWTYPE_DECLARATION");
+  IElementType OP = new PurescriptElementType("OP");
   IElementType PROPER_NAME = new PurescriptElementType("PROPER_NAME");
+  IElementType QUAL_IDENT = new PurescriptElementType("QUAL_IDENT");
+  IElementType QUAL_OP = new PurescriptElementType("QUAL_OP");
+  IElementType QUAL_PROPER_NAME = new PurescriptElementType("QUAL_PROPER_NAME");
+  IElementType QUAL_SYMBOL = new PurescriptElementType("QUAL_SYMBOL");
+  IElementType TYPE_DECLARATION = new PurescriptElementType("TYPE_DECLARATION");
+  IElementType VALUE_DECLARATION = new PurescriptElementType("VALUE_DECLARATION");
+  IElementType VALUE_SIGNATURE = new PurescriptElementType("VALUE_SIGNATURE");
 
+  IElementType BINDER = new PurescriptTokenType("binder");
+  IElementType BINDER1 = new PurescriptTokenType("binder1");
+  IElementType CONSTRAINTS = new PurescriptTokenType("constraints");
+  IElementType CONSTRINTS = new PurescriptTokenType("constrints");
+  IElementType FIXITY = new PurescriptTokenType("fixity");
   IElementType LIT_CHAR = new PurescriptTokenType("LIT_CHAR");
   IElementType LIT_INT = new PurescriptTokenType("LIT_INT");
   IElementType LIT_NUMBER = new PurescriptTokenType("LIT_NUMBER");
   IElementType LIT_RAW_STRING = new PurescriptTokenType("LIT_RAW_STRING");
   IElementType LIT_STRING = new PurescriptTokenType("LIT_STRING");
   IElementType LOWER = new PurescriptTokenType("LOWER");
+  IElementType NUMBER = new PurescriptTokenType("number");
   IElementType OPERATOR = new PurescriptTokenType("OPERATOR");
   IElementType SYMBOL = new PurescriptTokenType("SYMBOL");
   IElementType TOKEN_BACKSLASH = new PurescriptTokenType("TOKEN_BACKSLASH");
@@ -34,7 +60,7 @@ public interface PurescriptTokens {
   IElementType TOKEN_DOUBLE_COLON = new PurescriptTokenType("::");
   IElementType TOKEN_EQUALS = new PurescriptTokenType("=");
   IElementType TOKEN_FORALL = new PurescriptTokenType("forall");
-  IElementType TOKEN_FORALLU = new PurescriptTokenType("forallu");
+  IElementType TOKEN_FORALLU = new PurescriptTokenType("∀");
   IElementType TOKEN_LEFT_ARROW = new PurescriptTokenType("<-");
   IElementType TOKEN_LEFT_BRACE = new PurescriptTokenType("{");
   IElementType TOKEN_LEFT_PAREN = new PurescriptTokenType("(");
@@ -87,8 +113,20 @@ public interface PurescriptTokens {
   class Factory {
     public static PsiElement createElement(ASTNode node) {
       IElementType type = node.getElementType();
-      if (type == DATA_MEMBERS) {
+      if (type == CLASS_DECLARATION) {
+        return new PurescriptClassDeclarationImpl(node);
+      }
+      else if (type == DATA_DECLARATION) {
+        return new PurescriptDataDeclarationImpl(node);
+      }
+      else if (type == DATA_MEMBERS) {
         return new PurescriptDataMembersImpl(node);
+      }
+      else if (type == DERIVE_DECLARATION) {
+        return new PurescriptDeriveDeclarationImpl(node);
+      }
+      else if (type == DERIVE_NEW_TYPE_DECLARATION) {
+        return new PurescriptDeriveNewTypeDeclarationImpl(node);
       }
       else if (type == EXPORT) {
         return new PurescriptExportImpl(node);
@@ -102,14 +140,62 @@ public interface PurescriptTokens {
       else if (type == IMPORT_DECL) {
         return new PurescriptImportDeclImpl(node);
       }
+      else if (type == INSTANCE_ARGUMENTS) {
+        return new PurescriptInstanceArgumentsImpl(node);
+      }
+      else if (type == INSTANCE_BINDING) {
+        return new PurescriptInstanceBindingImpl(node);
+      }
+      else if (type == INSTANCE_BODY) {
+        return new PurescriptInstanceBodyImpl(node);
+      }
+      else if (type == INSTANCE_DECLARATION) {
+        return new PurescriptInstanceDeclarationImpl(node);
+      }
+      else if (type == INSTANCE_HEAD) {
+        return new PurescriptInstanceHeadImpl(node);
+      }
+      else if (type == INSTANCE_NAME) {
+        return new PurescriptInstanceNameImpl(node);
+      }
+      else if (type == MODULE_BODY) {
+        return new PurescriptModuleBodyImpl(node);
+      }
       else if (type == MODULE_HEADER) {
         return new PurescriptModuleHeaderImpl(node);
       }
       else if (type == MODULE_NAME) {
         return new PurescriptModuleNameImpl(node);
       }
+      else if (type == NEWTYPE_DECLARATION) {
+        return new PurescriptNewtypeDeclarationImpl(node);
+      }
+      else if (type == OP) {
+        return new PurescriptOpImpl(node);
+      }
       else if (type == PROPER_NAME) {
         return new PurescriptProperNameImpl(node);
+      }
+      else if (type == QUAL_IDENT) {
+        return new PurescriptQualIdentImpl(node);
+      }
+      else if (type == QUAL_OP) {
+        return new PurescriptQualOpImpl(node);
+      }
+      else if (type == QUAL_PROPER_NAME) {
+        return new PurescriptQualProperNameImpl(node);
+      }
+      else if (type == QUAL_SYMBOL) {
+        return new PurescriptQualSymbolImpl(node);
+      }
+      else if (type == TYPE_DECLARATION) {
+        return new PurescriptTypeDeclarationImpl(node);
+      }
+      else if (type == VALUE_DECLARATION) {
+        return new PurescriptValueDeclarationImpl(node);
+      }
+      else if (type == VALUE_SIGNATURE) {
+        return new PurescriptValueSignatureImpl(node);
       }
       throw new AssertionError("Unknown element type: " + type);
     }
