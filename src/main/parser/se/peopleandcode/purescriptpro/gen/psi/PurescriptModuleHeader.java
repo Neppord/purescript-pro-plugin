@@ -11,9 +11,6 @@ public interface PurescriptModuleHeader extends PsiElement {
   List<PurescriptExport> getExportList();
 
   @NotNull
-  PurescriptImports getImports();
-
-  @NotNull
   PurescriptModuleName getModuleName();
 
   @Nullable

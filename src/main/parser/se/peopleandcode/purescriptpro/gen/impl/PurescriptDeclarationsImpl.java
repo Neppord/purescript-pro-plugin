@@ -11,14 +11,14 @@ import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
 import com.intellij.extapi.psi.ASTWrapperPsiElement;
 import se.peopleandcode.purescriptpro.gen.psi.*;
 
-public class PurescriptModuleBodyImpl extends ASTWrapperPsiElement implements PurescriptModuleBody {
+public class PurescriptDeclarationsImpl extends ASTWrapperPsiElement implements PurescriptDeclarations {
 
-  public PurescriptModuleBodyImpl(@NotNull ASTNode node) {
+  public PurescriptDeclarationsImpl(@NotNull ASTNode node) {
     super(node);
   }
 
   public void accept(@NotNull PurescriptVisitor visitor) {
-    visitor.visitModuleBody(this);
+    visitor.visitDeclarations(this);
   }
 
   @Override

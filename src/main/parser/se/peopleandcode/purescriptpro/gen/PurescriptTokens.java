@@ -22,6 +22,7 @@ public interface PurescriptTokens {
   IElementType CLASS_DECLARATION = new PurescriptElementType("CLASS_DECLARATION");
   IElementType DATA_DECLARATION = new PurescriptElementType("DATA_DECLARATION");
   IElementType DATA_MEMBERS = new PurescriptElementType("DATA_MEMBERS");
+  IElementType DECLARATIONS = new PurescriptElementType("DECLARATIONS");
   IElementType DERIVE_DECLARATION = new PurescriptElementType("DERIVE_DECLARATION");
   IElementType DERIVE_NEW_TYPE_DECLARATION = new PurescriptElementType("DERIVE_NEW_TYPE_DECLARATION");
   IElementType EXPORT = new PurescriptElementType("EXPORT");
@@ -39,7 +40,6 @@ public interface PurescriptTokens {
   IElementType INSTANCE_HEAD = new PurescriptElementType("INSTANCE_HEAD");
   IElementType INSTANCE_NAME = new PurescriptElementType("INSTANCE_NAME");
   IElementType INT = new PurescriptElementType("INT");
-  IElementType MODULE_BODY = new PurescriptElementType("MODULE_BODY");
   IElementType MODULE_HEADER = new PurescriptElementType("MODULE_HEADER");
   IElementType MODULE_NAME = new PurescriptElementType("MODULE_NAME");
   IElementType NEWTYPE_DECLARATION = new PurescriptElementType("NEWTYPE_DECLARATION");
@@ -166,6 +166,9 @@ public interface PurescriptTokens {
       else if (type == DATA_MEMBERS) {
         return new PurescriptDataMembersImpl(node);
       }
+      else if (type == DECLARATIONS) {
+        return new PurescriptDeclarationsImpl(node);
+      }
       else if (type == DERIVE_DECLARATION) {
         return new PurescriptDeriveDeclarationImpl(node);
       }
@@ -216,9 +219,6 @@ public interface PurescriptTokens {
       }
       else if (type == INT) {
         return new PurescriptIntImpl(node);
-      }
-      else if (type == MODULE_BODY) {
-        return new PurescriptModuleBodyImpl(node);
       }
       else if (type == MODULE_HEADER) {
         return new PurescriptModuleHeaderImpl(node);

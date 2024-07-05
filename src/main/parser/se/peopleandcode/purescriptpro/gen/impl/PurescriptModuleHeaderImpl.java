@@ -35,12 +35,6 @@ public class PurescriptModuleHeaderImpl extends ASTWrapperPsiElement implements 
 
   @Override
   @NotNull
-  public PurescriptImports getImports() {
-    return findNotNullChildByClass(PurescriptImports.class);
-  }
-
-  @Override
-  @NotNull
   public PurescriptModuleName getModuleName() {
     return findNotNullChildByClass(PurescriptModuleName.class);
   }
