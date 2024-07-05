@@ -31,6 +31,7 @@ public interface PurescriptTokens {
   IElementType IDENTIFIER = new PurescriptElementType("IDENTIFIER");
   IElementType IF_EXPRESSION = new PurescriptElementType("IF_EXPRESSION");
   IElementType IMPORT = new PurescriptElementType("IMPORT");
+  IElementType IMPORTS = new PurescriptElementType("IMPORTS");
   IElementType IMPORT_DECL = new PurescriptElementType("IMPORT_DECL");
   IElementType INSTANCE_ARGUMENTS = new PurescriptElementType("INSTANCE_ARGUMENTS");
   IElementType INSTANCE_BODY = new PurescriptElementType("INSTANCE_BODY");
@@ -59,6 +60,7 @@ public interface PurescriptTokens {
 
   IElementType CONSTRAINTS = new PurescriptTokenType("constraints");
   IElementType CONSTRINTS = new PurescriptTokenType("constrints");
+  IElementType END = new PurescriptTokenType("END");
   IElementType FIXITY = new PurescriptTokenType("fixity");
   IElementType LIT_CHAR = new PurescriptTokenType("LIT_CHAR");
   IElementType LIT_INT = new PurescriptTokenType("LIT_INT");
@@ -190,6 +192,9 @@ public interface PurescriptTokens {
       }
       else if (type == IMPORT) {
         return new PurescriptImportImpl(node);
+      }
+      else if (type == IMPORTS) {
+        return new PurescriptImportsImpl(node);
       }
       else if (type == IMPORT_DECL) {
         return new PurescriptImportDeclImpl(node);

@@ -7,5 +7,7 @@ import se.peopleandcode.purescriptpro.PurescriptParserDefinition
 @TestDataPath("\$CONTENT_ROOT/src/test/testData")
 class LayoutTest : ParsingTestCase("layout", "purs", PurescriptParserDefinition()) {
     fun testValueDeclarationSimple() = doTest(true, true)
+    fun testValueDeclarationsSimple() = doTest(true, true)
+    fun testValueDeclarationOnNewLine() = doTest(true, true)
     override fun getTestDataPath() = "src/test/testData"
 }

@@ -27,21 +27,21 @@ WHITE_SPACE=\s+
 
 TOKEN_OPERATOR_LEFT_FAT_ARROW=<=
 TOKEN_BACKSLASH=\\
-TOKEN_SYMBOL_ARR=\\(->\\)
-TOKEN_SYMBOL_DOT_DOT=\\(\\.\\.\\)
+TOKEN_SYMBOL_ARR=\(->\)
+TOKEN_SYMBOL_DOT_DOT=\(\.\.\)
 LOWER=[a-z][a-zA-Z0-9_]*
 UPPER=[A-Z][a-zA-Z0-9_]*
-SYMBOL=[!#$%&*+./<=>?@\\\^|-~]+
-OPERATOR=[:!#$%&*+./<=>?@\\\^|-~]+
-LIT_CHAR='([^'\\n\\\\]|\\\\.)*'
-LIT_STRING=\"([^\"\\n\\\\]|\\\\.)*\"
+SYMBOL=[!#$%&*+./<=>?@\^|-~]+
+OPERATOR=[:!#$%&*+./<=>?@\^|-~]+
+LIT_CHAR='([^'\\\n]|\.)*'
+LIT_STRING=\"([^\"\\\n]|\.)*\"
 LIT_RAW_STRING=\"\"\"([^\"]|\"[^\"]|\"\"[^\"])*\"\"\"
 LIT_INT=[0-9]+
-LIT_NUMBER=[0-9]+(\\.[0-9]+)?([eE][+-]?[0-9]+)?
+LIT_NUMBER=[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?
+END=\n[\t ]*
 
 %%
 <YYINITIAL> {
-  {WHITE_SPACE}                         { return WHITE_SPACE; }
 
   "("                                   { return TOKEN_LEFT_PAREN; }
   ")"                                   { return TOKEN_RIGHT_PAREN; }
@@ -72,7 +72,7 @@ LIT_NUMBER=[0-9]+(\\.[0-9]+)?([eE][+-]?[0-9]+)?
   "else"                                { return TOKEN_LOWER_ELSE; }
   "false"                               { return TOKEN_LOWER_FALSE; }
   "forall"                              { return TOKEN_FORALL; }
-  "forallu"                             { return TOKEN_FORALLU; }
+  "∀"                                   { return TOKEN_FORALLU; }
   "foreign"                             { return TOKEN_LOWER_FOREIGN; }
   "hiding"                              { return TOKEN_LOWER_HIDING; }
   "import"                              { return TOKEN_LOWER_IMPORT; }
@@ -94,6 +94,9 @@ LIT_NUMBER=[0-9]+(\\.[0-9]+)?([eE][+-]?[0-9]+)?
   "true"                                { return TOKEN_LOWER_TRUE; }
   "type"                                { return TOKEN_LOWER_TYPE; }
   "where"                               { return TOKEN_LOWER_WHERE; }
+  "fixity"                              { return FIXITY; }
+  "constrints"                          { return CONSTRINTS; }
+  "constraints"                         { return CONSTRAINTS; }
 
   {TOKEN_OPERATOR_LEFT_FAT_ARROW}       { return TOKEN_OPERATOR_LEFT_FAT_ARROW; }
   {TOKEN_BACKSLASH}                     { return TOKEN_BACKSLASH; }
@@ -108,7 +111,8 @@ LIT_NUMBER=[0-9]+(\\.[0-9]+)?([eE][+-]?[0-9]+)?
   {LIT_RAW_STRING}                      { return LIT_RAW_STRING; }
   {LIT_INT}                             { return LIT_INT; }
   {LIT_NUMBER}                          { return LIT_NUMBER; }
-
+  {END}/!\n                             { return END; }
+  {WHITE_SPACE}                         { return WHITE_SPACE; }
 }
 
 [^] { return BAD_CHARACTER; }

@@ -26,6 +26,7 @@
              TOKEN_PIPE="|"
              TOKEN_TICK="`"
              TOKEN_DOT="."
+             TOKEN_DOT="."
              TOKEN_COMMA=","
              TOKEN_UNDERSCORE="_"
              TOKEN_BACKSLASH="regexp:\\"
@@ -63,23 +64,25 @@
              TOKEN_LOWER_TRUE="true"
              TOKEN_LOWER_TYPE="type"
              TOKEN_LOWER_WHERE="where"
-             TOKEN_SYMBOL_ARR="regexp:\\(->\\)"
-             TOKEN_SYMBOL_DOT_DOT="regexp:\\(\\.\\.\\)"
+             TOKEN_SYMBOL_ARR="regexp:\(->\)"
+             TOKEN_SYMBOL_DOT_DOT="regexp:\(\.\.\)"
              LOWER="regexp:[a-z][a-zA-Z0-9_]*"
              UPPER="regexp:[A-Z][a-zA-Z0-9_]*"
-             SYMBOL="regexp:[!#$%&*+./<=>?@\\^|-~]+"
-             OPERATOR="regexp:[:!#$%&*+./<=>?@\\^|-~]+"
-             LIT_CHAR="regexp:'([^'\\\n]|\\.)*'"
-             LIT_STRING="regexp:\"([^\"\\\n]|\\.)*\""
+             SYMBOL="regexp:[!#$%&*+./<=>?@\^|-~]+"
+             OPERATOR="regexp:[:!#$%&*+./<=>?@\^|-~]+"
+             LIT_CHAR="regexp:'([^'\\\n]|\.)*'"
+             LIT_STRING="regexp:\"([^\"\\\n]|\.)*\""
              LIT_RAW_STRING="regexp:\"\"\"([^\"]|\"[^\"]|\"\"[^\"])*\"\"\""
              LIT_INT="regexp:[0-9]+"
-             LIT_NUMBER="regexp:[0-9]+(\\.[0-9]+)?([eE][+-]?[0-9]+)?"
+             LIT_NUMBER="regexp:[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?"
+             END="regexp:\n[\t ]*"
            ]
 }
 
-purescript_file ::= module_header module_body ;
+purescript_file ::= <<init>> module_header module_body [END] ;
+module_header ::= "module" module_name exports "where" [END] imports;
+imports ::= (import_decl END)*;
 
-module_header ::= "module" module_name exports "where" import_decl*;
 import_decl ::= "import" module_name ["hiding"] ("(" import ("," import)* ")")* ("as" module_name)? ;
 import ::= identifier
      | symbol
@@ -104,7 +107,7 @@ data_members
     ;
 
 
-module_body ::= [decl ["else"]] (sep decl ["else"])*;
+module_body ::= [END? decl ["else"]] (END decl ["else"])*;
 private decl
     ::= data_declaration
     | type_declaration
@@ -133,7 +136,7 @@ private newtype_body ::= "=" proper_name type_atom {pin=1};
 
 
 value_signature ::= identifier type_hint;
-value_declaration ::= identifier (expr_sep binder_atom)* guarded_decl;
+value_declaration ::= identifier binder_atom* guarded_decl;
 
 
 derive_new_type_declaration ::= "derive" "newtype" instance_head;
@@ -243,7 +246,7 @@ private expr1 ::= expr2 (qualified_operator expr2)* ;
 private expr2 ::= expr3 ("`" expr_backtick "`" expr3)* ;
 private expr_backtick ::= expr3 (qualified_operator expr3)*;
 private expr3 ::= "-"* expr4;
-private expr4 ::= expr5 (expr_sep expr5)* ("@" type_atom)*;
+private expr4 ::= expr5+ ("@" type_atom)*;
 private expr5
     ::= expr6
     | if_expression
@@ -358,5 +361,3 @@ private label
     | 'type'
     | 'where'
     ;
-external sep ::= sep
-external expr_sep ::= expr_sep

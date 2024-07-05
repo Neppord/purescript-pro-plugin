@@ -6,8 +6,11 @@ PurescriptIFileElement
       PsiElement(UPPER)('ValueDeclarationSimple')
     PsiWhiteSpace(' ')
     PsiElement(where)('where')
-  PsiWhiteSpace('\n\n')
+    PsiElement(END)('\n')
+    PurescriptImportsImpl(IMPORTS)
+      <empty list>
   PurescriptModuleBodyImpl(MODULE_BODY)
+    PsiElement(END)('\n')
     PurescriptValueDeclarationImpl(VALUE_DECLARATION)
       PurescriptIdentifierImpl(IDENTIFIER)
         PsiElement(LOWER)('x')
