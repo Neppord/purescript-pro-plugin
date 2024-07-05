@@ -81,7 +81,7 @@
 
 purescript_file ::= <<init>> module_header imports declarations [END] ;
 module_header ::= "module" module_name exports "where" [END];
-imports ::= (import_decl END)*;
+imports ::= [import_decl (END import_decl)*];
 
 import_decl ::= "import" module_name ["hiding"] ("(" import ("," import)* ")")* ("as" module_name)? ;
 import ::= identifier
@@ -107,7 +107,7 @@ data_members
     ;
 
 
-declarations ::= [END? decl ["else"]] (END decl ["else"])*;
+declarations ::= [decl ["else"] (END decl ["else"])*];
 private decl
     ::= data_declaration
     | type_declaration

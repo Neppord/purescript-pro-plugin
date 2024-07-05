@@ -16,7 +16,7 @@ import se.peopleandcode.purescriptpro.gen.PurescriptTokens
 class PurescriptParserDefinition: ParserDefinition {
     override fun createLexer(project: Project?): Lexer = PurescriptLexer()
     override fun createParser(project: Project?): PsiParser = PurescriptParser()
-    override fun getFileNodeType(): IFileElementType = PurescriptIFileElementType
+    override fun getFileNodeType(): IFileElementType = PurescriptIFileElement
     override fun getCommentTokens(): TokenSet = TokenSet.EMPTY
     override fun getStringLiteralElements(): TokenSet = TokenSet.EMPTY
     override fun createElement(node: ASTNode?): PsiElement = PurescriptTokens.Factory.createElement(node)

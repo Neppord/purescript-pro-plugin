@@ -23,7 +23,8 @@ import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
 %unicode
 
 EOL=\R
-WHITE_SPACE=\s+
+WHITE_SPACE=[\t ]*\n?
+END=\n[\t ]*
 
 TOKEN_OPERATOR_LEFT_FAT_ARROW=<=
 TOKEN_BACKSLASH=\\
@@ -38,7 +39,7 @@ LIT_STRING=\"([^\"\\\n]|\.)*\"
 LIT_RAW_STRING=\"\"\"([^\"]|\"[^\"]|\"\"[^\"])*\"\"\"
 LIT_INT=[0-9]+
 LIT_NUMBER=[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?
-END=\n[\t ]*
+
 
 %%
 <YYINITIAL> {
@@ -111,7 +112,7 @@ END=\n[\t ]*
   {LIT_RAW_STRING}                      { return LIT_RAW_STRING; }
   {LIT_INT}                             { return LIT_INT; }
   {LIT_NUMBER}                          { return LIT_NUMBER; }
-  {END}/!\n                             { return END; }
+  {END}/[^\n]                           { return END; }
   {WHITE_SPACE}                         { return WHITE_SPACE; }
 }
 

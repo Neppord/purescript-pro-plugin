@@ -26,6 +26,10 @@
                 language="Purescript"
                 implementationClass="se.peopleandcode.purescriptpro.PurescriptParserDefinition"
         />
+        <lang.foldingBuilder
+                language="Purescript"
+                implementationClass="se.peopleandcode.purescriptpro.PurescriptFoldingBuilder"
+        />
         <toolWindow factoryClass="se.peopleandcode.purescriptpro.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
     </extensions>
 
