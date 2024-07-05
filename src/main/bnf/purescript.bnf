@@ -1,5 +1,6 @@
 {
     parserClass="se.peopleandcode.purescriptpro.gen.PurescriptParser"
+    parserUtilClass="se.peopleandcode.purescriptpro.parser.ParserUtil"
     extends="com.intellij.extapi.psi.ASTWrapperPsiElement"
     psiClassPrefix="Purescript"
     psiImplClassSuffix="Impl"
@@ -15,9 +16,6 @@
              TOKEN_RIGHT_BRACE="}"
              TOKEN_LEFT_SQUARE="["
              TOKEN_RIGHT_SQUARE="]"
-             // TOKEN_LAYOUT_START="regexp:\\\\{"
-             // TOKEN_LAYOUT_END="regexp:\\\\}"
-             // TOKEN_LAYOUT_SEP="regexp:\\\\;"
              TOKEN_LEFT_ARROW="<-"
              TOKEN_RIGHT_ARROW="->"
              TOKEN_OPERATOR_LEFT_FAT_ARROW="regexp:<="
@@ -106,7 +104,7 @@ data_members
     ;
 
 
-module_body ::= (decl ["else"])*;
+module_body ::= (decl ["else"] sep)*;
 private decl
     ::= data_declaration
     | type_declaration
@@ -135,7 +133,7 @@ private newtype_body ::= "=" proper_name type_atom {pin=1};
 
 
 value_signature ::= identifier type_hint;
-value_declaration ::= identifier binder_atom* guarded_decl;
+value_declaration ::= identifier (expr_sep binder_atom)* guarded_decl;
 
 
 derive_new_type_declaration ::= "derive" "newtype" instance_head;
@@ -245,7 +243,7 @@ private expr1 ::= expr2 (qualified_operator expr2)* ;
 private expr2 ::= expr3 ("`" expr_backtick "`" expr3)* ;
 private expr_backtick ::= expr3 (qualified_operator expr3)*;
 private expr3 ::= "-"* expr4;
-private expr4 ::= expr5+ ("@" type_atom)*;
+private expr4 ::= expr5 (expr_sep expr5)* ("@" type_atom)*;
 private expr5
     ::= expr6
     | if_expression
@@ -360,3 +358,5 @@ private label
     | 'type'
     | 'where'
     ;
+external sep ::= sep
+external expr_sep ::= expr_sep
