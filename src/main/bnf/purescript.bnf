@@ -104,7 +104,7 @@ data_members
     ;
 
 
-module_body ::= (decl ["else"] sep)*;
+module_body ::= [decl ["else"]] (sep decl ["else"])*;
 private decl
     ::= data_declaration
     | type_declaration
