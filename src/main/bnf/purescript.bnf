@@ -79,7 +79,7 @@
            ]
 }
 
-purescript_file ::= <<init>> "module" module_name [exports] "where" END? imports declarations END? ;
+purescript_file ::= "module" module_name [exports] "where" END? imports declarations END? ;
 imports ::= [import_decl (END import_decl)*];
 
 import_decl ::= "import" module_name ["hiding"] ("(" import ("," import)* ")")* ("as" module_name)? ;
@@ -89,15 +89,15 @@ import ::= identifier
      | "type" symbol
      | "class" proper_name
      ;
-exports ::= "(" export ("," export)* ")";
+exports ::= <<lexem "(">> export (<<lexem ",">> export)*<<lexem ")">>;
 
-export ::= identifier
+export ::=<<lexem (identifier
   | symbol
   | proper_name [data_members]
   | "type" symbol
   | "class" proper_name
   | "module" module_name
-  ;
+  )>> ;
 
 data_members
     ::= "(..)"
@@ -270,14 +270,15 @@ case_branch_body ::= "->" expr_where {pin=1};
 guard ::= "|" expr1 ("," expr1)* {pin=1} ;
 
 
-private do_block ::= "do" do_statement*;
-private do_statement
-  ::= "let" let_binding*
-  | possibly_typed_binder "<-" expression
-  | expression
-  ;
+do_block ::= "do" <<block do_statements >>;
+do_statements ::= do_statement | (indent do_statement)+;
 
-private ado_block ::= "ado" do_statement*;
+do_statement ::= let_statement | binder_statement | expression ;
+let_statement ::= "let" let_binding*;
+binder_statement ::= possibly_typed_binder "<-" expression;
+
+
+private ado_block ::= "ado" do_statements;
 
 private expr6 ::= expr7  ["{" record_update_or_lable ("," record_update_or_lable)* "}"];
 private record_update_or_lable ::= label
@@ -306,26 +307,26 @@ private record_label ::= label [("=" | ":") expression];
 
 
 
-identifier ::= LOWER | "as" | "hiding" | "role" | "nominal" | "representational" | "phantom" ;
+identifier ::= <<lexem (LOWER | "as" | "hiding" | "role" | "nominal" | "representational" | "phantom")>> ;
 qualified_identifier ::= (qualifier)* identifier
 private qualifier ::= UPPER "." {pin=2};
 private symbol ::= SYMBOL | "(..)" ;
-proper_name ::= UPPER ;
+proper_name ::= <<lexem UPPER>> ;
 qualified_proper_name ::=  (qualifier)* proper_name ;
 qualified_symbol ::=  (qualifier )* symbol ;
 qualified_operator ::= (qualifier )* op ;
-op ::= OPERATOR | '<=' | '-' | ':' ;
-module_name ::= UPPER ("." UPPER)*;
-string ::= LIT_RAW_STRING | LIT_STRING;
-char ::= LIT_CHAR;
-int ::= LIT_INT;
-number ::= LIT_INT | LIT_NUMBER;
-boolean ::= "true" | "false";
+op ::= <<lexem (OPERATOR | '<=' | '-' | ':')>> ;
+module_name ::= <<lexem UPPER>> (<<lexem".">> <<lexem UPPER>>)*;
+string ::= <<lexem (LIT_RAW_STRING | LIT_STRING)>>;
+char ::= <<lexem LIT_CHAR>>;
+int ::= <<lexem LIT_INT>>;
+number ::= <<lexem (LIT_INT | LIT_NUMBER)>>;
+boolean ::= <<lexem ("true" | "false")>>;
 hole ::= identifier "?";
 private row ::= row_label (',' row_label)* ['|' type] ;
 private row_label ::= label type_hint ;
 private label
-    ::= LOWER
+    ::= <<lexem (LOWER
     | LIT_STRING
     | LIT_RAW_STRING
     | 'ado'
@@ -358,5 +359,8 @@ private label
     | 'then'
     | 'true'
     | 'type'
-    | 'where'
+    | 'where')>>
     ;
+
+private meta lexem ::= <<larger_indent END>> <<p>> ;
+private indent ::= <<equal_indent END>>

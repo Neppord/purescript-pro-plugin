@@ -15,6 +15,10 @@ public class PurescriptVisitor extends PsiElementVisitor {
     visitPsiElement(o);
   }
 
+  public void visitBinderStatement(@NotNull PurescriptBinderStatement o) {
+    visitPsiElement(o);
+  }
+
   public void visitBoolean(@NotNull PurescriptBoolean o) {
     visitPsiElement(o);
   }
@@ -64,6 +68,18 @@ public class PurescriptVisitor extends PsiElementVisitor {
   }
 
   public void visitDeriveNewTypeDeclaration(@NotNull PurescriptDeriveNewTypeDeclaration o) {
+    visitPsiElement(o);
+  }
+
+  public void visitDoBlock(@NotNull PurescriptDoBlock o) {
+    visitPsiElement(o);
+  }
+
+  public void visitDoStatement(@NotNull PurescriptDoStatement o) {
+    visitPsiElement(o);
+  }
+
+  public void visitDoStatements(@NotNull PurescriptDoStatements o) {
     visitPsiElement(o);
   }
 
@@ -128,6 +144,10 @@ public class PurescriptVisitor extends PsiElementVisitor {
   }
 
   public void visitInt(@NotNull PurescriptInt o) {
+    visitPsiElement(o);
+  }
+
+  public void visitLetStatement(@NotNull PurescriptLetStatement o) {
     visitPsiElement(o);
   }
 

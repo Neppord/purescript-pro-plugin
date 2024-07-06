@@ -3,49 +3,48 @@ package se.peopleandcode.purescriptpro.parser
 import com.intellij.lang.PsiBuilder
 import com.intellij.lang.parser.GeneratedParserUtilBase
 import com.intellij.openapi.util.Key
-import com.intellij.psi.TokenType.WHITE_SPACE
 import se.peopleandcode.purescriptpro.gen.PurescriptTokens.END
 
+@Suppress("FunctionName")
 class ParserUtil : GeneratedParserUtilBase() {
 
     @Suppress("UNUSED_PARAMETER")
     companion object {
+
         @JvmStatic
-        fun init(builder: PsiBuilder, level: Int): Boolean {
-            builder.setTokenTypeRemapper { source, start, end, text ->
-                when {
-                    source == END && end - (start + 1) > getBlockIndentation(builder) -> WHITE_SPACE
-                    else -> source
+        fun equal_indent(builder: PsiBuilder, level: Int, end: Parser): Boolean = when (builder.tokenType) {
+            END -> (builder.indentation == builder.blockIndentation)
+                .also { end.parse(builder, level + 1) }
+
+            else -> false
+        }
+
+        @JvmStatic
+        fun larger_indent(builder: PsiBuilder, level: Int, end: Parser): Boolean = when (builder.tokenType) {
+            END -> (builder.indentation > builder.blockIndentation)
+                .also { end.parse(builder, level + 1) }
+
+            else -> true
+        }
+
+
+        @JvmStatic
+        fun block(builder: PsiBuilder, level: Int, parser: Parser): Boolean =
+            when (builder.tokenType) {
+                END -> with(builder) {
+                    blockIndentation = indentation
+                    val result = parser.parse(this, level + 1)
+                    blockIndentation = blockIndentation
+                    result
                 }
+
+                else -> parser.parse(builder, level + 1)
             }
-            return true
-        }
-
-
-        @JvmStatic
-        fun sep(builder: PsiBuilder, level: Int): Boolean {
-            return getIndentation(builder) == getBlockIndentation(builder)
-        }
-
-
-        @JvmStatic
-        fun block(builder: PsiBuilder, level: Int, parser:Parser): Boolean {
-            val previousIndentation = getBlockIndentation(builder)
-            putBlockIndentation(builder, getIndentation(builder))
-            parser.parse(builder, level + 1)
-            putBlockIndentation(builder, previousIndentation)
-            return true
-        }
-
-        private fun getIndentation(builder: PsiBuilder): Int = when (builder.rawLookup(-1)) {
-            END -> (builder.rawTokenTypeStart(-1) + 1) - builder.currentOffset
-            else -> 0
-        }
-
-        private fun getBlockIndentation(builder: PsiBuilder): Int =
-            builder.getUserData(indentation) ?: 0
-        private fun putBlockIndentation(builder: PsiBuilder, indent: Int) =
-            builder.putUserData(indentation, indent)
-        private val indentation = Key<Int>("indentation")
     }
 }
+
+val PsiBuilder.indentation get() = (tokenText?.length ?: 1) - 1
+var PsiBuilder.blockIndentation
+    get() = getUserData(indentationKey) ?: 0
+    set(indent) = putUserData(indentationKey, indent)
+private val indentationKey = Key<Int>("indentation")

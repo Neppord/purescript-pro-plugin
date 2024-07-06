@@ -23,6 +23,12 @@ public interface PurescriptGuard extends PsiElement {
   List<PurescriptChar> getCharList();
 
   @NotNull
+  List<PurescriptDoBlock> getDoBlockList();
+
+  @NotNull
+  List<PurescriptDoStatements> getDoStatementsList();
+
+  @NotNull
   List<PurescriptExpression> getExpressionList();
 
   @NotNull

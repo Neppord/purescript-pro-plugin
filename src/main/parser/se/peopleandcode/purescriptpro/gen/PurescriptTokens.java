@@ -12,6 +12,7 @@ public interface PurescriptTokens {
 
   IElementType ARRAY_BINDER = new PurescriptElementType("ARRAY_BINDER");
   IElementType BINDER = new PurescriptElementType("BINDER");
+  IElementType BINDER_STATEMENT = new PurescriptElementType("BINDER_STATEMENT");
   IElementType BOOLEAN = new PurescriptElementType("BOOLEAN");
   IElementType CASE_BODY = new PurescriptElementType("CASE_BODY");
   IElementType CASE_BRANCH = new PurescriptElementType("CASE_BRANCH");
@@ -25,6 +26,9 @@ public interface PurescriptTokens {
   IElementType DECLARATIONS = new PurescriptElementType("DECLARATIONS");
   IElementType DERIVE_DECLARATION = new PurescriptElementType("DERIVE_DECLARATION");
   IElementType DERIVE_NEW_TYPE_DECLARATION = new PurescriptElementType("DERIVE_NEW_TYPE_DECLARATION");
+  IElementType DO_BLOCK = new PurescriptElementType("DO_BLOCK");
+  IElementType DO_STATEMENT = new PurescriptElementType("DO_STATEMENT");
+  IElementType DO_STATEMENTS = new PurescriptElementType("DO_STATEMENTS");
   IElementType EXPORT = new PurescriptElementType("EXPORT");
   IElementType EXPORTS = new PurescriptElementType("EXPORTS");
   IElementType EXPRESSION = new PurescriptElementType("EXPRESSION");
@@ -41,6 +45,7 @@ public interface PurescriptTokens {
   IElementType INSTANCE_HEAD = new PurescriptElementType("INSTANCE_HEAD");
   IElementType INSTANCE_NAME = new PurescriptElementType("INSTANCE_NAME");
   IElementType INT = new PurescriptElementType("INT");
+  IElementType LET_STATEMENT = new PurescriptElementType("LET_STATEMENT");
   IElementType MODULE_NAME = new PurescriptElementType("MODULE_NAME");
   IElementType NEWTYPE_DECLARATION = new PurescriptElementType("NEWTYPE_DECLARATION");
   IElementType NUMBER = new PurescriptElementType("NUMBER");
@@ -136,6 +141,9 @@ public interface PurescriptTokens {
       else if (type == BINDER) {
         return new PurescriptBinderImpl(node);
       }
+      else if (type == BINDER_STATEMENT) {
+        return new PurescriptBinderStatementImpl(node);
+      }
       else if (type == BOOLEAN) {
         return new PurescriptBooleanImpl(node);
       }
@@ -174,6 +182,15 @@ public interface PurescriptTokens {
       }
       else if (type == DERIVE_NEW_TYPE_DECLARATION) {
         return new PurescriptDeriveNewTypeDeclarationImpl(node);
+      }
+      else if (type == DO_BLOCK) {
+        return new PurescriptDoBlockImpl(node);
+      }
+      else if (type == DO_STATEMENT) {
+        return new PurescriptDoStatementImpl(node);
+      }
+      else if (type == DO_STATEMENTS) {
+        return new PurescriptDoStatementsImpl(node);
       }
       else if (type == EXPORT) {
         return new PurescriptExportImpl(node);
@@ -222,6 +239,9 @@ public interface PurescriptTokens {
       }
       else if (type == INT) {
         return new PurescriptIntImpl(node);
+      }
+      else if (type == LET_STATEMENT) {
+        return new PurescriptLetStatementImpl(node);
       }
       else if (type == MODULE_NAME) {
         return new PurescriptModuleNameImpl(node);

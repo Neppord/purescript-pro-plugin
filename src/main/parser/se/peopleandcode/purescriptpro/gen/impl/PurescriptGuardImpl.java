@@ -59,6 +59,18 @@ public class PurescriptGuardImpl extends ASTWrapperPsiElement implements Purescr
 
   @Override
   @NotNull
+  public List<PurescriptDoBlock> getDoBlockList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptDoBlock.class);
+  }
+
+  @Override
+  @NotNull
+  public List<PurescriptDoStatements> getDoStatementsList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptDoStatements.class);
+  }
+
+  @Override
+  @NotNull
   public List<PurescriptExpression> getExpressionList() {
     return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptExpression.class);
   }
