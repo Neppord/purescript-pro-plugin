@@ -6,11 +6,13 @@ import se.peopleandcode.purescriptpro.PurescriptParserDefinition
 
 @TestDataPath("\$CONTENT_ROOT/testData/layout")
 class LayoutTest : ParsingTestCase("layout", "purs", PurescriptParserDefinition()) {
+    fun testDoBlock() = doTest(true, true)
+    fun testDoBlockNested() = doTest(true, true)
     fun testDoSingleton() = doTest(true, true)
     fun testDoSingletonBlock() = doTest(true, true)
-    fun testDoBlock() = doTest(true, true)
     fun testExports() = doTest(true, true)
     fun testExportsIndented() = doTest(true, true)
+    fun testImportAndValueDeclaration() = doTest(true, true)
     fun testImportPrelude() = doTest(true, true)
     fun testValueDeclarationOnNewLine() = doTest(true, true)
     fun testValueDeclarationSimple() = doTest(true, true)

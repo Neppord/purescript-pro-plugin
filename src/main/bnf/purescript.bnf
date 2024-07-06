@@ -79,7 +79,7 @@
            ]
 }
 
-purescript_file ::= "module" module_name [exports] "where" END? imports declarations END? ;
+purescript_file ::= "module" module_name [exports] "where" END? imports END? declarations END? ;
 imports ::= [import_decl (END import_decl)*];
 
 import_decl ::= "import" module_name ["hiding"] ("(" import ("," import)* ")")* ("as" module_name)? ;
@@ -270,15 +270,15 @@ case_branch_body ::= "->" expr_where {pin=1};
 guard ::= "|" expr1 ("," expr1)* {pin=1} ;
 
 
-do_block ::= "do" <<block do_statements >>;
+do_block ::= "do" <<block do_statements >> {pin=1};
 do_statements ::= do_statement | (indent do_statement)+;
 
 do_statement ::= let_statement | binder_statement | expression ;
-let_statement ::= "let" let_binding*;
+let_statement ::= "let" let_binding* {pin=1};
 binder_statement ::= possibly_typed_binder "<-" expression;
 
 
-private ado_block ::= "ado" do_statements;
+private ado_block ::= "ado" do_statements {pin=1};
 
 private expr6 ::= expr7  ["{" record_update_or_lable ("," record_update_or_lable)* "}"];
 private record_update_or_lable ::= label

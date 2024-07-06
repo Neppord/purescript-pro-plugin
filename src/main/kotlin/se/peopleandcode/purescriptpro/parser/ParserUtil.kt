@@ -8,7 +8,6 @@ import se.peopleandcode.purescriptpro.gen.PurescriptTokens.END
 @Suppress("FunctionName")
 class ParserUtil : GeneratedParserUtilBase() {
 
-    @Suppress("UNUSED_PARAMETER")
     companion object {
 
         @JvmStatic
@@ -32,9 +31,10 @@ class ParserUtil : GeneratedParserUtilBase() {
         fun block(builder: PsiBuilder, level: Int, parser: Parser): Boolean =
             when (builder.tokenType) {
                 END -> with(builder) {
+                    val mem = blockIndentation
                     blockIndentation = indentation
                     val result = parser.parse(this, level + 1)
-                    blockIndentation = blockIndentation
+                    blockIndentation = mem
                     result
                 }
 
