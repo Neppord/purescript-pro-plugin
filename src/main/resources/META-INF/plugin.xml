@@ -30,6 +30,10 @@
                 language="Purescript"
                 implementationClass="se.peopleandcode.purescriptpro.PurescriptFoldingBuilder"
         />
+        <lang.formatter
+                language="Purescript"
+                implementationClass="se.peopleandcode.purescriptpro.PurescriptFormattingModelBuilder"
+        />
         <toolWindow factoryClass="se.peopleandcode.purescriptpro.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
     </extensions>
 

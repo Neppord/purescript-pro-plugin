@@ -23,7 +23,7 @@ import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
 %unicode
 
 EOL=\R
-WHITE_SPACE=[\t ]*\n?
+WHITE_SPACE=[\t ]+
 END=\n[\t ]*
 
 TOKEN_OPERATOR_LEFT_FAT_ARROW=<=
@@ -112,8 +112,10 @@ LIT_NUMBER=[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?
   {LIT_RAW_STRING}                      { return LIT_RAW_STRING; }
   {LIT_INT}                             { return LIT_INT; }
   {LIT_NUMBER}                          { return LIT_NUMBER; }
-  {END}/[^\n]                           { return END; }
+  {END}/{END}                           { return WHITE_SPACE; }
+  {END}                                 { return END; }
   {WHITE_SPACE}                         { return WHITE_SPACE; }
+
 }
 
 [^] { return BAD_CHARACTER; }
