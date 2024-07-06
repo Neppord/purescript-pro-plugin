@@ -5,15 +5,9 @@ import java.util.List;
 import org.jetbrains.annotations.*;
 import com.intellij.psi.PsiElement;
 
-public interface PurescriptModuleHeader extends PsiElement {
+public interface PurescriptExports extends PsiElement {
 
   @NotNull
   List<PurescriptExport> getExportList();
-
-  @NotNull
-  PurescriptModuleName getModuleName();
-
-  @Nullable
-  PsiElement getEnd();
 
 }

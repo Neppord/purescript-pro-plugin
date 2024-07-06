@@ -26,6 +26,7 @@ public interface PurescriptTokens {
   IElementType DERIVE_DECLARATION = new PurescriptElementType("DERIVE_DECLARATION");
   IElementType DERIVE_NEW_TYPE_DECLARATION = new PurescriptElementType("DERIVE_NEW_TYPE_DECLARATION");
   IElementType EXPORT = new PurescriptElementType("EXPORT");
+  IElementType EXPORTS = new PurescriptElementType("EXPORTS");
   IElementType EXPRESSION = new PurescriptElementType("EXPRESSION");
   IElementType GUARD = new PurescriptElementType("GUARD");
   IElementType HOLE = new PurescriptElementType("HOLE");
@@ -40,7 +41,6 @@ public interface PurescriptTokens {
   IElementType INSTANCE_HEAD = new PurescriptElementType("INSTANCE_HEAD");
   IElementType INSTANCE_NAME = new PurescriptElementType("INSTANCE_NAME");
   IElementType INT = new PurescriptElementType("INT");
-  IElementType MODULE_HEADER = new PurescriptElementType("MODULE_HEADER");
   IElementType MODULE_NAME = new PurescriptElementType("MODULE_NAME");
   IElementType NEWTYPE_DECLARATION = new PurescriptElementType("NEWTYPE_DECLARATION");
   IElementType NUMBER = new PurescriptElementType("NUMBER");
@@ -178,6 +178,9 @@ public interface PurescriptTokens {
       else if (type == EXPORT) {
         return new PurescriptExportImpl(node);
       }
+      else if (type == EXPORTS) {
+        return new PurescriptExportsImpl(node);
+      }
       else if (type == EXPRESSION) {
         return new PurescriptExpressionImpl(node);
       }
@@ -219,9 +222,6 @@ public interface PurescriptTokens {
       }
       else if (type == INT) {
         return new PurescriptIntImpl(node);
-      }
-      else if (type == MODULE_HEADER) {
-        return new PurescriptModuleHeaderImpl(node);
       }
       else if (type == MODULE_NAME) {
         return new PurescriptModuleNameImpl(node);

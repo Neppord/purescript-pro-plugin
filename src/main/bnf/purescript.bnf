@@ -79,8 +79,7 @@
            ]
 }
 
-purescript_file ::= <<init>> module_header imports declarations [END] ;
-module_header ::= "module" module_name exports "where" [END];
+purescript_file ::= <<init>> "module" module_name [exports] "where" END? imports declarations END? ;
 imports ::= [import_decl (END import_decl)*];
 
 import_decl ::= "import" module_name ["hiding"] ("(" import ("," import)* ")")* ("as" module_name)? ;
@@ -90,7 +89,7 @@ import ::= identifier
      | "type" symbol
      | "class" proper_name
      ;
-private exports ::= ["(" export ("," export)* ")"];
+exports ::= "(" export ("," export)* ")";
 
 export ::= identifier
   | symbol

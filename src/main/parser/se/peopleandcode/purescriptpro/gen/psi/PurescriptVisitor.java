@@ -71,6 +71,10 @@ public class PurescriptVisitor extends PsiElementVisitor {
     visitPsiElement(o);
   }
 
+  public void visitExports(@NotNull PurescriptExports o) {
+    visitPsiElement(o);
+  }
+
   public void visitExpression(@NotNull PurescriptExpression o) {
     visitPsiElement(o);
   }
@@ -124,10 +128,6 @@ public class PurescriptVisitor extends PsiElementVisitor {
   }
 
   public void visitInt(@NotNull PurescriptInt o) {
-    visitPsiElement(o);
-  }
-
-  public void visitModuleHeader(@NotNull PurescriptModuleHeader o) {
     visitPsiElement(o);
   }
 
