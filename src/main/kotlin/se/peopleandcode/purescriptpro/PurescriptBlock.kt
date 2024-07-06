@@ -13,7 +13,8 @@ import se.peopleandcode.purescriptpro.gen.psi.PurescriptImports
 
 class PurescriptBlock(
     private val node: ASTNode,
-    private val wrap: Wrap, private val alignment: Alignment
+    private val wrap: Wrap,
+    private val alignment: Alignment,
 ) : AbstractBlock(node, wrap, alignment) {
 
     override fun getSpacing(child1: Block?, child2: Block): Spacing? {
