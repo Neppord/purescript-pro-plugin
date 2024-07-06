@@ -28,11 +28,11 @@
         />
         <lang.foldingBuilder
                 language="Purescript"
-                implementationClass="se.peopleandcode.purescriptpro.PurescriptFoldingBuilder"
+                implementationClass="se.peopleandcode.purescriptpro.formatter.PurescriptFoldingBuilder"
         />
         <lang.formatter
                 language="Purescript"
-                implementationClass="se.peopleandcode.purescriptpro.PurescriptFormattingModelBuilder"
+                implementationClass="se.peopleandcode.purescriptpro.formatter.PurescriptFormattingModelBuilder"
         />
         <toolWindow factoryClass="se.peopleandcode.purescriptpro.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
     </extensions>
