@@ -53,6 +53,18 @@ public class PurescriptDeclarationsImpl extends ASTWrapperPsiElement implements 
 
   @Override
   @NotNull
+  public List<PurescriptForeignImportDataDeclaration> getForeignImportDataDeclarationList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptForeignImportDataDeclaration.class);
+  }
+
+  @Override
+  @NotNull
+  public List<PurescriptForeignImportDeclaration> getForeignImportDeclarationList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptForeignImportDeclaration.class);
+  }
+
+  @Override
+  @NotNull
   public List<PurescriptHole> getHoleList() {
     return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptHole.class);
   }
@@ -121,12 +133,6 @@ public class PurescriptDeclarationsImpl extends ASTWrapperPsiElement implements 
   @NotNull
   public List<PurescriptValueDeclaration> getValueDeclarationList() {
     return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptValueDeclaration.class);
-  }
-
-  @Override
-  @NotNull
-  public List<PurescriptValueSignature> getValueSignatureList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptValueSignature.class);
   }
 
   @Override

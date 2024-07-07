@@ -32,6 +32,8 @@ public interface PurescriptTokens {
   IElementType EXPORT = new PurescriptElementType("EXPORT");
   IElementType EXPORTS = new PurescriptElementType("EXPORTS");
   IElementType EXPRESSION = new PurescriptElementType("EXPRESSION");
+  IElementType FOREIGN_IMPORT_DATA_DECLARATION = new PurescriptElementType("FOREIGN_IMPORT_DATA_DECLARATION");
+  IElementType FOREIGN_IMPORT_DECLARATION = new PurescriptElementType("FOREIGN_IMPORT_DECLARATION");
   IElementType GUARD = new PurescriptElementType("GUARD");
   IElementType HOLE = new PurescriptElementType("HOLE");
   IElementType IDENTIFIER = new PurescriptElementType("IDENTIFIER");
@@ -201,6 +203,12 @@ public interface PurescriptTokens {
       }
       else if (type == EXPRESSION) {
         return new PurescriptExpressionImpl(node);
+      }
+      else if (type == FOREIGN_IMPORT_DATA_DECLARATION) {
+        return new PurescriptForeignImportDataDeclarationImpl(node);
+      }
+      else if (type == FOREIGN_IMPORT_DECLARATION) {
+        return new PurescriptForeignImportDeclarationImpl(node);
       }
       else if (type == GUARD) {
         return new PurescriptGuardImpl(node);

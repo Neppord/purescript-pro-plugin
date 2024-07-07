@@ -121,11 +121,13 @@ private decl
     | value_signature_declaration
     | value_declaration
     | fixity
-    | "foreign" "import" value_signature
-    | "foreign" "import" "data" proper_name type_hint
+    | foreign_import_declaration
+    | foreign_import_data_declaration
     | "type" "role" proper_name role+
     ;
 
+foreign_import_data_declaration ::= "foreign" "import" "data" proper_name type_hint;
+foreign_import_declaration ::= "foreign" "import" value_signature;
 value_signature_declaration ::= value_signature;
 
 

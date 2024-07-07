@@ -1,20 +1,17 @@
 package se.peopleandcode.purescriptpro.formatter
 
-import com.intellij.formatting.Block
-import com.intellij.formatting.Indent
-import com.intellij.formatting.Spacing
-import com.intellij.formatting.SpacingBuilder
+import com.intellij.formatting.*
 import com.intellij.lang.ASTNode
 import com.intellij.lang.tree.util.children
 import com.intellij.psi.TokenType.WHITE_SPACE
 import com.intellij.psi.formatter.common.AbstractBlock
-import se.peopleandcode.purescriptpro.PurescriptFile
 import se.peopleandcode.purescriptpro.gen.PurescriptTokens.END
-import se.peopleandcode.purescriptpro.gen.psi.PurescriptDeclarations
+import se.peopleandcode.purescriptpro.gen.psi.PurescriptCaseBody
+import se.peopleandcode.purescriptpro.gen.psi.PurescriptCaseBranch
 import se.peopleandcode.purescriptpro.gen.psi.PurescriptDoStatement
+import se.peopleandcode.purescriptpro.gen.psi.PurescriptDoStatements
 import se.peopleandcode.purescriptpro.gen.psi.PurescriptExpression
-import se.peopleandcode.purescriptpro.gen.psi.PurescriptImports
-import se.peopleandcode.purescriptpro.gen.psi.PurescriptValueDeclaration
+import se.peopleandcode.purescriptpro.gen.psi.PurescriptQualifiedIdentifier
 
 class PurescriptBlock(private val node: ASTNode, private val spacingBuilder: SpacingBuilder) :
     AbstractBlock(node, null, null) {
@@ -22,34 +19,34 @@ class PurescriptBlock(private val node: ASTNode, private val spacingBuilder: Spa
     override fun getSpacing(child1: Block?, child2: Block): Spacing? =
         spacingBuilder.getSpacing(this, child1, child2)
 
-    override fun isLeaf(): Boolean {
-        val psiElement = node.psi
-        return when (psiElement) {
-            is PurescriptFile, is PurescriptDeclarations -> false
-            else -> true
-        }
+    override fun isLeaf(): Boolean = node.firstChildNode == null
+
+    override fun buildChildren(): MutableList<Block> = node
+        .children()
+        .filter { it.elementType !in arrayOf(END, WHITE_SPACE) }
+        .map { PurescriptBlock(it, spacingBuilder) }
+        .toMutableList()
+
+
+    override fun getIndent(): Indent? = when (node.psi) {
+        is PurescriptCaseBranch,
+        is PurescriptDoStatement
+        -> Indent.getNormalIndent()
+
+        else -> Indent.getNoneIndent()
     }
 
-    override fun buildChildren(): MutableList<Block> = when (val psi = node.psi) {
-        is PurescriptFile, is PurescriptDeclarations -> node
-            .children()
-            .filter { it.elementType !in arrayOf(END, WHITE_SPACE) }
-            .map { PurescriptBlock(it, spacingBuilder) }
-            .toMutableList()
-
-        is PurescriptValueDeclaration -> node
-            .children()
-            .filter { it.elementType !in arrayOf(END, WHITE_SPACE) }
-            .map { PurescriptBlock(it, spacingBuilder) }
-            .toMutableList()
-
-        else -> mutableListOf()
-    }
-
-    override fun getIndent(): Indent? {
+    /**
+     * Indention level of new children, without a reformat.
+     */
+    override fun getChildIndent(): Indent? {
         return when (node.psi) {
-            is PurescriptDoStatement, is PurescriptExpression -> Indent.getNormalIndent()
+            is PurescriptCaseBody,
+            is PurescriptDoStatements
+            -> Indent.getNormalIndent()
+
             else -> Indent.getNoneIndent()
         }
+
     }
 }

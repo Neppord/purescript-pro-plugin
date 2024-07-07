@@ -20,6 +20,12 @@ public interface PurescriptDeclarations extends PsiElement {
   List<PurescriptDeriveNewTypeDeclaration> getDeriveNewTypeDeclarationList();
 
   @NotNull
+  List<PurescriptForeignImportDataDeclaration> getForeignImportDataDeclarationList();
+
+  @NotNull
+  List<PurescriptForeignImportDeclaration> getForeignImportDeclarationList();
+
+  @NotNull
   List<PurescriptHole> getHoleList();
 
   @NotNull
@@ -54,9 +60,6 @@ public interface PurescriptDeclarations extends PsiElement {
 
   @NotNull
   List<PurescriptValueDeclaration> getValueDeclarationList();
-
-  @NotNull
-  List<PurescriptValueSignature> getValueSignatureList();
 
   @NotNull
   List<PurescriptValueSignatureDeclaration> getValueSignatureDeclarationList();

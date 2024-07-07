@@ -95,6 +95,14 @@ public class PurescriptVisitor extends PsiElementVisitor {
     visitPsiElement(o);
   }
 
+  public void visitForeignImportDataDeclaration(@NotNull PurescriptForeignImportDataDeclaration o) {
+    visitPsiElement(o);
+  }
+
+  public void visitForeignImportDeclaration(@NotNull PurescriptForeignImportDeclaration o) {
+    visitPsiElement(o);
+  }
+
   public void visitGuard(@NotNull PurescriptGuard o) {
     visitPsiElement(o);
   }

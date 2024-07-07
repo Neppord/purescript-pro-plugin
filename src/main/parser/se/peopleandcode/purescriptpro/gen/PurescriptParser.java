@@ -749,8 +749,8 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   //     | value_signature_declaration
   //     | value_declaration
   //     | fixity
-  //     | "foreign" "import" value_signature
-  //     | "foreign" "import" "data" proper_name type_hint
+  //     | foreign_import_declaration
+  //     | foreign_import_data_declaration
   //     | "type" "role" proper_name role+
   static boolean decl(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "decl")) return false;
@@ -769,8 +769,8 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     if (!result_) result_ = value_signature_declaration(builder_, level_ + 1);
     if (!result_) result_ = value_declaration(builder_, level_ + 1);
     if (!result_) result_ = consumeToken(builder_, FIXITY);
-    if (!result_) result_ = decl_13(builder_, level_ + 1);
-    if (!result_) result_ = decl_14(builder_, level_ + 1);
+    if (!result_) result_ = foreign_import_declaration(builder_, level_ + 1);
+    if (!result_) result_ = foreign_import_data_declaration(builder_, level_ + 1);
     if (!result_) result_ = decl_15(builder_, level_ + 1);
     exit_section_(builder_, marker_, null, result_);
     return result_;
@@ -806,29 +806,6 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     boolean result_;
     Marker marker_ = enter_section_(builder_);
     result_ = consumeToken(builder_, TOKEN_LOWER_TYPE);
-    result_ = result_ && proper_name(builder_, level_ + 1);
-    result_ = result_ && type_hint(builder_, level_ + 1);
-    exit_section_(builder_, marker_, null, result_);
-    return result_;
-  }
-
-  // "foreign" "import" value_signature
-  private static boolean decl_13(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "decl_13")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_);
-    result_ = consumeTokens(builder_, 0, TOKEN_LOWER_FOREIGN, TOKEN_LOWER_IMPORT);
-    result_ = result_ && value_signature(builder_, level_ + 1);
-    exit_section_(builder_, marker_, null, result_);
-    return result_;
-  }
-
-  // "foreign" "import" "data" proper_name type_hint
-  private static boolean decl_14(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "decl_14")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_);
-    result_ = consumeTokens(builder_, 0, TOKEN_LOWER_FOREIGN, TOKEN_LOWER_IMPORT, TOKEN_LOWER_DATA);
     result_ = result_ && proper_name(builder_, level_ + 1);
     result_ = result_ && type_hint(builder_, level_ + 1);
     exit_section_(builder_, marker_, null, result_);
@@ -1674,6 +1651,33 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     boolean result_;
     result_ = consumeToken(builder_, TOKEN_FORALL);
     if (!result_) result_ = consumeToken(builder_, TOKEN_FORALLU);
+    return result_;
+  }
+
+  /* ********************************************************** */
+  // "foreign" "import" "data" proper_name type_hint
+  public static boolean foreign_import_data_declaration(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "foreign_import_data_declaration")) return false;
+    if (!nextTokenIs(builder_, TOKEN_LOWER_FOREIGN)) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = consumeTokens(builder_, 0, TOKEN_LOWER_FOREIGN, TOKEN_LOWER_IMPORT, TOKEN_LOWER_DATA);
+    result_ = result_ && proper_name(builder_, level_ + 1);
+    result_ = result_ && type_hint(builder_, level_ + 1);
+    exit_section_(builder_, marker_, FOREIGN_IMPORT_DATA_DECLARATION, result_);
+    return result_;
+  }
+
+  /* ********************************************************** */
+  // "foreign" "import" value_signature
+  public static boolean foreign_import_declaration(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "foreign_import_declaration")) return false;
+    if (!nextTokenIs(builder_, TOKEN_LOWER_FOREIGN)) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = consumeTokens(builder_, 0, TOKEN_LOWER_FOREIGN, TOKEN_LOWER_IMPORT);
+    result_ = result_ && value_signature(builder_, level_ + 1);
+    exit_section_(builder_, marker_, FOREIGN_IMPORT_DECLARATION, result_);
     return result_;
   }
 
