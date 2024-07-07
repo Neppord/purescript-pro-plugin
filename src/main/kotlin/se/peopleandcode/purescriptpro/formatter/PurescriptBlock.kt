@@ -10,8 +10,6 @@ import se.peopleandcode.purescriptpro.gen.psi.PurescriptCaseBody
 import se.peopleandcode.purescriptpro.gen.psi.PurescriptCaseBranch
 import se.peopleandcode.purescriptpro.gen.psi.PurescriptDoStatement
 import se.peopleandcode.purescriptpro.gen.psi.PurescriptDoStatements
-import se.peopleandcode.purescriptpro.gen.psi.PurescriptExpression
-import se.peopleandcode.purescriptpro.gen.psi.PurescriptQualifiedIdentifier
 
 class PurescriptBlock(private val node: ASTNode, private val spacingBuilder: SpacingBuilder) :
     AbstractBlock(node, null, null) {

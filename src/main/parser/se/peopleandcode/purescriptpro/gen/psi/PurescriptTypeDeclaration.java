@@ -8,7 +8,7 @@ import com.intellij.psi.PsiElement;
 public interface PurescriptTypeDeclaration extends PsiElement {
 
   @NotNull
-  List<PurescriptHole> getHoleList();
+  List<PurescriptHoleExpression> getHoleExpressionList();
 
   @NotNull
   List<PurescriptIdentifier> getIdentifierList();
@@ -30,6 +30,9 @@ public interface PurescriptTypeDeclaration extends PsiElement {
 
   @NotNull
   List<PurescriptString> getStringList();
+
+  @NotNull
+  List<PurescriptTypeHint> getTypeHintList();
 
   @NotNull
   List<PurescriptValueSignature> getValueSignatureList();

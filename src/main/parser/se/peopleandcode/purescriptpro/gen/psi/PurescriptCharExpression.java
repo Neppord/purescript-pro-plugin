@@ -5,9 +5,9 @@ import java.util.List;
 import org.jetbrains.annotations.*;
 import com.intellij.psi.PsiElement;
 
-public interface PurescriptHole extends PsiElement {
+public interface PurescriptCharExpression extends PurescriptExpression {
 
   @NotNull
-  PurescriptIdentifier getIdentifier();
+  PurescriptChar getChar();
 
 }

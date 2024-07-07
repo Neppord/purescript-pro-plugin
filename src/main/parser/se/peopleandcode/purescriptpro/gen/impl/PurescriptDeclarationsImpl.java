@@ -65,26 +65,8 @@ public class PurescriptDeclarationsImpl extends ASTWrapperPsiElement implements 
 
   @Override
   @NotNull
-  public List<PurescriptHole> getHoleList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptHole.class);
-  }
-
-  @Override
-  @NotNull
-  public List<PurescriptIdentifier> getIdentifierList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptIdentifier.class);
-  }
-
-  @Override
-  @NotNull
   public List<PurescriptInstanceDeclaration> getInstanceDeclarationList() {
     return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptInstanceDeclaration.class);
-  }
-
-  @Override
-  @NotNull
-  public List<PurescriptInt> getIntList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptInt.class);
   }
 
   @Override
@@ -101,32 +83,14 @@ public class PurescriptDeclarationsImpl extends ASTWrapperPsiElement implements 
 
   @Override
   @NotNull
-  public List<PurescriptQualifiedOperator> getQualifiedOperatorList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptQualifiedOperator.class);
-  }
-
-  @Override
-  @NotNull
-  public List<PurescriptQualifiedProperName> getQualifiedProperNameList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptQualifiedProperName.class);
-  }
-
-  @Override
-  @NotNull
-  public List<PurescriptQualifiedSymbol> getQualifiedSymbolList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptQualifiedSymbol.class);
-  }
-
-  @Override
-  @NotNull
-  public List<PurescriptString> getStringList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptString.class);
-  }
-
-  @Override
-  @NotNull
   public List<PurescriptTypeDeclaration> getTypeDeclarationList() {
     return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptTypeDeclaration.class);
+  }
+
+  @Override
+  @NotNull
+  public List<PurescriptTypeHint> getTypeHintList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptTypeHint.class);
   }
 
   @Override
@@ -139,12 +103,6 @@ public class PurescriptDeclarationsImpl extends ASTWrapperPsiElement implements 
   @NotNull
   public List<PurescriptValueSignatureDeclaration> getValueSignatureDeclarationList() {
     return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptValueSignatureDeclaration.class);
-  }
-
-  @Override
-  @NotNull
-  public List<PurescriptWildcard> getWildcardList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptWildcard.class);
   }
 
 }

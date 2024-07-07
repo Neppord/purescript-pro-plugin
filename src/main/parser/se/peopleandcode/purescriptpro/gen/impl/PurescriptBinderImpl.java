@@ -53,20 +53,8 @@ public class PurescriptBinderImpl extends ASTWrapperPsiElement implements Puresc
 
   @Override
   @NotNull
-  public List<PurescriptHole> getHoleList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptHole.class);
-  }
-
-  @Override
-  @NotNull
   public List<PurescriptIdentifier> getIdentifierList() {
     return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptIdentifier.class);
-  }
-
-  @Override
-  @NotNull
-  public List<PurescriptInt> getIntList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptInt.class);
   }
 
   @Override
@@ -89,12 +77,6 @@ public class PurescriptBinderImpl extends ASTWrapperPsiElement implements Puresc
 
   @Override
   @NotNull
-  public List<PurescriptQualifiedSymbol> getQualifiedSymbolList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptQualifiedSymbol.class);
-  }
-
-  @Override
-  @NotNull
   public List<PurescriptRecordBinder> getRecordBinderList() {
     return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptRecordBinder.class);
   }
@@ -103,6 +85,12 @@ public class PurescriptBinderImpl extends ASTWrapperPsiElement implements Puresc
   @NotNull
   public List<PurescriptString> getStringList() {
     return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptString.class);
+  }
+
+  @Override
+  @NotNull
+  public List<PurescriptTypeHint> getTypeHintList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptTypeHint.class);
   }
 
   @Override

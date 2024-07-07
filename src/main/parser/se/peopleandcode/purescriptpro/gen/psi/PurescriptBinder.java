@@ -20,13 +20,7 @@ public interface PurescriptBinder extends PsiElement {
   List<PurescriptChar> getCharList();
 
   @NotNull
-  List<PurescriptHole> getHoleList();
-
-  @NotNull
   List<PurescriptIdentifier> getIdentifierList();
-
-  @NotNull
-  List<PurescriptInt> getIntList();
 
   @NotNull
   List<PurescriptNumber> getNumberList();
@@ -38,13 +32,13 @@ public interface PurescriptBinder extends PsiElement {
   List<PurescriptQualifiedProperName> getQualifiedProperNameList();
 
   @NotNull
-  List<PurescriptQualifiedSymbol> getQualifiedSymbolList();
-
-  @NotNull
   List<PurescriptRecordBinder> getRecordBinderList();
 
   @NotNull
   List<PurescriptString> getStringList();
+
+  @NotNull
+  List<PurescriptTypeHint> getTypeHintList();
 
   @NotNull
   List<PurescriptWildcard> getWildcardList();

@@ -29,8 +29,8 @@ public class PurescriptNewtypeDeclarationImpl extends ASTWrapperPsiElement imple
 
   @Override
   @Nullable
-  public PurescriptHole getHole() {
-    return findChildByClass(PurescriptHole.class);
+  public PurescriptHoleExpression getHoleExpression() {
+    return findChildByClass(PurescriptHoleExpression.class);
   }
 
   @Override
@@ -73,6 +73,12 @@ public class PurescriptNewtypeDeclarationImpl extends ASTWrapperPsiElement imple
   @Nullable
   public PurescriptString getString() {
     return findChildByClass(PurescriptString.class);
+  }
+
+  @Override
+  @NotNull
+  public List<PurescriptTypeHint> getTypeHintList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptTypeHint.class);
   }
 
   @Override

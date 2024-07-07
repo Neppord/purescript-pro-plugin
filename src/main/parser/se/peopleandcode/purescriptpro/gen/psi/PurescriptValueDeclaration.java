@@ -26,31 +26,22 @@ public interface PurescriptValueDeclaration extends PsiElement {
   List<PurescriptGuard> getGuardList();
 
   @NotNull
-  List<PurescriptHole> getHoleList();
-
-  @NotNull
   List<PurescriptIdentifier> getIdentifierList();
-
-  @NotNull
-  List<PurescriptInt> getIntList();
 
   @NotNull
   List<PurescriptNumber> getNumberList();
 
   @NotNull
-  List<PurescriptQualifiedOperator> getQualifiedOperatorList();
-
-  @NotNull
   List<PurescriptQualifiedProperName> getQualifiedProperNameList();
-
-  @NotNull
-  List<PurescriptQualifiedSymbol> getQualifiedSymbolList();
 
   @NotNull
   List<PurescriptRecordBinder> getRecordBinderList();
 
   @NotNull
   List<PurescriptString> getStringList();
+
+  @NotNull
+  List<PurescriptTypeHint> getTypeHintList();
 
   @NotNull
   List<PurescriptWhereBody> getWhereBodyList();

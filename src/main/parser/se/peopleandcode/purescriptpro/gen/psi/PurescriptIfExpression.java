@@ -5,7 +5,7 @@ import java.util.List;
 import org.jetbrains.annotations.*;
 import com.intellij.psi.PsiElement;
 
-public interface PurescriptIfExpression extends PsiElement {
+public interface PurescriptIfExpression extends PurescriptExpression {
 
   @NotNull
   List<PurescriptExpression> getExpressionList();

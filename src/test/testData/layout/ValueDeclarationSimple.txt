@@ -16,6 +16,6 @@ PurescriptIFileElement
       PsiWhiteSpace(' ')
       PsiElement(=)('=')
       PsiWhiteSpace(' ')
-      PurescriptExpressionImpl(EXPRESSION)
+      PurescriptNumberExpressionImpl(NUMBER_EXPRESSION)
         PurescriptNumberImpl(NUMBER)
           PsiElement(LIT_INT)('1')

@@ -77,6 +77,7 @@
              LIT_NUMBER="regexp:[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?"
              END="regexp:\n[\t ]*"
            ]
+    extends(".*expression")=expression
 }
 
 purescript_file ::= "module" module_name [exports] "where" END? imports END? declarations END? ;
@@ -216,7 +217,7 @@ private type_atom
   | qualified_symbol
   | string
   | int
-  | hole
+  | hole_expression
   | "(->)"
   | "{" [row] "}"
   | "(" [row | type1 | type_kinded_atom type_hint] ")" ;
@@ -225,7 +226,7 @@ private type_kinded_atom
     | qualified_proper_name
     | qualified_symbol
     | int
-    | hole
+    | hole_expression
     | '{' row '}'
     | '(' row ')'
     | '(' type1 ')'
@@ -243,22 +244,41 @@ private type_var_binding
     | '(' identifier type_hint ')'
     | '(' '@' identifier type_hint ')'
     ;
-expression ::= expr1 [type_hint] ;
-private type_hint ::= "::" type { pin=1 };
 
-private expr1 ::= expr2 (qualified_operator expr2)* ;
-private expr2 ::= expr3 ("`" expr_backtick "`" expr3)* ;
-private expr_backtick ::= expr3 (qualified_operator expr3)*;
-private expr3 ::= "-"* expr4;
-private expr4 ::= expr5+ ("@" type_atom)*;
-private expr5
-    ::= expr6
+//type_expression ::= expression type_hint;
+expression ::= operator_expression
+  | backtick_expression
+  | unary_expression
+  | call_expression
+  | control_flow_expression
+  | record_update_expression
+  | ado_expression
+  | do_expression
+  | atom_expression
+  ;
+
+operator_expression ::= expression (qualified_operator expression) + ;
+backtick_expression ::= expression "`" expression "`" expression ;
+unary_expression ::= "-" expression ("@" type_atom);
+call_expression ::= expression expression+ ;
+
+private control_flow_expression
+    ::= record_update_expression
     | if_expression
-    | do_block
-    | ado_block 'in' expression
-    | '\\' binder_atom+ '->' expression
-    | 'let' let_binding* 'in' expression
-    | case_expression ;
+    | do_expression
+    | ado_expression
+    | lambda_expression
+    | let_expression
+    | case_expression
+    | atom_expression
+    ;
+
+let_expression ::= 'let' let_binding* 'in' expression;
+lambda_expression ::= '\\' binder_atom+ '->' expression;
+do_expression ::= do_block;
+ado_expression ::= ado_block 'in' expression;
+
+
 if_expression ::= 'if' expression then else {pin=1};
 private else ::= 'else' expression {pin=1};
 private then ::= 'then' expression {pin=1};
@@ -272,7 +292,8 @@ case_body ::= 'of' <<block case_branch+>> {pin=1};
 case_branch ::= indent binder (binder_tail)* (case_branch_body | (guard case_branch_body)+);
 private binder_tail ::= "," binder {pin=1};
 case_branch_body ::= "->" expr_where {pin=1};
-guard ::= "|" expr1 ("," expr1)* {pin=1} ;
+
+guard ::= "|" operator_expression ("," operator_expression)* {pin=1} ;
 
 
 do_block ::= "do" <<block do_statements >> {pin=1};
@@ -285,35 +306,52 @@ binder_statement ::= possibly_typed_binder "<-" expression;
 
 private ado_block ::= "ado" do_statements {pin=1};
 
-private expr6 ::= expr7  ["{" record_update_or_lable ("," record_update_or_lable)* "}"];
+record_update_expression ::= expression record_update;
+private record_update ::= "{" record_update_or_lable ("," record_update_or_lable)* "}";
+
 private record_update_or_lable ::= label
   [ (":" | "=") expression
-  | "{" record_update ("," record_update)* "}"
+  | "{" record_update_item ("," record_update_item)* "}"
   ];
-private record_update ::= label ("=" expression | "{" record_update ("," record_update)* "}");
+private record_update_item ::= label ("=" expression | "{" record_update_item ("," record_update_item)* "}");
 
 
-private expr7 ::= expr_atom ("." label)*;
-private expr_atom
-  ::='_'
-    | hole
-    | qualified_identifier
-    | qualified_proper_name
-    | qualified_symbol
-    | boolean
-    | char
-    | string
-    | number
-    | '[' (expression ',')* ']'
-    | '{' (record_label ',')* '}'
-    | '(' expression ')'
+private accessor_expression ::= atom_expression ("." label)*;
+
+
+private atom_expression
+  ::=wildcard_expression
+    | hole_expression
+    | qualified_identifier_expression
+    | qualified_proper_name_expression
+    | symbol_expression
+    | boolean_expression
+    | char_expression
+    | string_expression
+    | number_expression
+    | array_expression
+    | record_expression
+    | parenthesis_expression
   ;
+wildcard_expression ::= '_';
+
+
+parenthesis_expression ::= '(' expression ')';
+record_expression ::= '{' (record_label ',')* '}';
+array_expression ::= '[' (expression ',')* ']';
+number_expression ::= number;
+string_expression ::= string;
+char_expression ::= char;
+boolean_expression ::= boolean;
+symbol_expression ::= qualified_symbol;
+qualified_proper_name_expression ::= qualified_proper_name;
+
 private record_label ::= label [("=" | ":") expression];
 
 
 
 identifier ::= <<lexem (LOWER | "as" | "hiding" | "role" | "nominal" | "representational" | "phantom")>> ;
-qualified_identifier ::= (qualifier)* identifier
+qualified_identifier_expression ::= (qualifier)* identifier
 private qualifier ::= UPPER "." {pin=2};
 private symbol ::= SYMBOL | "(..)" ;
 proper_name ::= <<lexem UPPER>> ;
@@ -327,7 +365,7 @@ char ::= <<lexem LIT_CHAR>>;
 int ::= <<lexem LIT_INT>>;
 number ::= <<lexem (LIT_INT | LIT_NUMBER)>>;
 boolean ::= <<lexem ("true" | "false")>>;
-hole ::= identifier "?";
+hole_expression ::= identifier "?";
 private row ::= row_label (',' row_label)* ['|' type] ;
 private row_label ::= label type_hint ;
 private label
@@ -366,6 +404,7 @@ private label
     | 'type'
     | 'where')>>
     ;
+type_hint ::= "::" type { pin=1 };
 
 private meta lexem ::= <<larger_indent END>> <<p>> ;
 private indent ::= <<equal_indent END>>

@@ -5,7 +5,7 @@ import java.util.List;
 import org.jetbrains.annotations.*;
 import com.intellij.psi.PsiElement;
 
-public interface PurescriptCaseExpression extends PsiElement {
+public interface PurescriptCaseExpression extends PurescriptExpression {
 
   @Nullable
   PurescriptCaseBody getCaseBody();

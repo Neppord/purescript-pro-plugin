@@ -8,27 +8,9 @@ import com.intellij.psi.PsiElement;
 public interface PurescriptValueSignature extends PsiElement {
 
   @NotNull
-  List<PurescriptHole> getHoleList();
+  PurescriptIdentifier getIdentifier();
 
   @NotNull
-  List<PurescriptIdentifier> getIdentifierList();
-
-  @NotNull
-  List<PurescriptInt> getIntList();
-
-  @NotNull
-  List<PurescriptQualifiedOperator> getQualifiedOperatorList();
-
-  @NotNull
-  List<PurescriptQualifiedProperName> getQualifiedProperNameList();
-
-  @NotNull
-  List<PurescriptQualifiedSymbol> getQualifiedSymbolList();
-
-  @NotNull
-  List<PurescriptString> getStringList();
-
-  @NotNull
-  List<PurescriptWildcard> getWildcardList();
+  PurescriptTypeHint getTypeHint();
 
 }

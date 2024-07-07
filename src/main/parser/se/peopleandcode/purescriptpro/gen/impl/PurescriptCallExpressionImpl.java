@@ -8,17 +8,17 @@ import com.intellij.psi.PsiElement;
 import com.intellij.psi.PsiElementVisitor;
 import com.intellij.psi.util.PsiTreeUtil;
 import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
-import com.intellij.extapi.psi.ASTWrapperPsiElement;
 import se.peopleandcode.purescriptpro.gen.psi.*;
 
-public class PurescriptQualifiedIdentifierImpl extends ASTWrapperPsiElement implements PurescriptQualifiedIdentifier {
+public class PurescriptCallExpressionImpl extends PurescriptExpressionImpl implements PurescriptCallExpression {
 
-  public PurescriptQualifiedIdentifierImpl(@NotNull ASTNode node) {
+  public PurescriptCallExpressionImpl(@NotNull ASTNode node) {
     super(node);
   }
 
+  @Override
   public void accept(@NotNull PurescriptVisitor visitor) {
-    visitor.visitQualifiedIdentifier(this);
+    visitor.visitCallExpression(this);
   }
 
   @Override
@@ -29,8 +29,8 @@ public class PurescriptQualifiedIdentifierImpl extends ASTWrapperPsiElement impl
 
   @Override
   @NotNull
-  public PurescriptIdentifier getIdentifier() {
-    return findNotNullChildByClass(PurescriptIdentifier.class);
+  public List<PurescriptExpression> getExpressionList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptExpression.class);
   }
 
 }

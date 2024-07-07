@@ -29,8 +29,8 @@ public class PurescriptInstanceArgumentsImpl extends ASTWrapperPsiElement implem
 
   @Override
   @NotNull
-  public List<PurescriptHole> getHoleList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptHole.class);
+  public List<PurescriptHoleExpression> getHoleExpressionList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptHoleExpression.class);
   }
 
   @Override
@@ -67,6 +67,12 @@ public class PurescriptInstanceArgumentsImpl extends ASTWrapperPsiElement implem
   @NotNull
   public List<PurescriptString> getStringList() {
     return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptString.class);
+  }
+
+  @Override
+  @NotNull
+  public List<PurescriptTypeHint> getTypeHintList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptTypeHint.class);
   }
 
   @Override

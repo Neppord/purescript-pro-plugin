@@ -8,17 +8,17 @@ import com.intellij.psi.PsiElement;
 import com.intellij.psi.PsiElementVisitor;
 import com.intellij.psi.util.PsiTreeUtil;
 import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
-import com.intellij.extapi.psi.ASTWrapperPsiElement;
 import se.peopleandcode.purescriptpro.gen.psi.*;
 
-public class PurescriptHoleImpl extends ASTWrapperPsiElement implements PurescriptHole {
+public class PurescriptBooleanExpressionImpl extends PurescriptExpressionImpl implements PurescriptBooleanExpression {
 
-  public PurescriptHoleImpl(@NotNull ASTNode node) {
+  public PurescriptBooleanExpressionImpl(@NotNull ASTNode node) {
     super(node);
   }
 
+  @Override
   public void accept(@NotNull PurescriptVisitor visitor) {
-    visitor.visitHole(this);
+    visitor.visitBooleanExpression(this);
   }
 
   @Override
@@ -29,8 +29,8 @@ public class PurescriptHoleImpl extends ASTWrapperPsiElement implements Purescri
 
   @Override
   @NotNull
-  public PurescriptIdentifier getIdentifier() {
-    return findNotNullChildByClass(PurescriptIdentifier.class);
+  public PurescriptBoolean getBoolean() {
+    return findNotNullChildByClass(PurescriptBoolean.class);
   }
 
 }
