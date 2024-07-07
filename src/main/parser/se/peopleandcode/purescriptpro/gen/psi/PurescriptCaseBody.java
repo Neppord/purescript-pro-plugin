@@ -7,7 +7,4 @@ import com.intellij.psi.PsiElement;
 
 public interface PurescriptCaseBody extends PsiElement {
 
-  @NotNull
-  List<PurescriptCaseBranch> getCaseBranchList();
-
 }

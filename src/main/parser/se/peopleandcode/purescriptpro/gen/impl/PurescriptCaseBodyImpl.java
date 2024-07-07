@@ -27,10 +27,4 @@ public class PurescriptCaseBodyImpl extends ASTWrapperPsiElement implements Pure
     else super.accept(visitor);
   }
 
-  @Override
-  @NotNull
-  public List<PurescriptCaseBranch> getCaseBranchList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptCaseBranch.class);
-  }
-
 }
