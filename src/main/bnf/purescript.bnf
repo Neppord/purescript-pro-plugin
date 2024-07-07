@@ -118,13 +118,16 @@ private decl
     | "type" proper_name type_hint
     | derive_declaration
     | derive_new_type_declaration
-    | value_signature
+    | value_signature_declaration
     | value_declaration
     | fixity
     | "foreign" "import" value_signature
     | "foreign" "import" "data" proper_name type_hint
     | "type" "role" proper_name role+
     ;
+
+value_signature_declaration ::= value_signature;
+
 
 newtype_declaration
   ::= "newtype" proper_name type_var_binding_plain* newtype_body

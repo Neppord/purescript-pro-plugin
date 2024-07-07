@@ -3,6 +3,7 @@ package se.peopleandcode.purescriptpro.formatter
 import com.intellij.formatting.Block
 import com.intellij.formatting.Indent
 import com.intellij.formatting.Spacing
+import com.intellij.formatting.SpacingBuilder
 import com.intellij.lang.ASTNode
 import com.intellij.lang.tree.util.children
 import com.intellij.psi.TokenType.WHITE_SPACE
@@ -15,22 +16,11 @@ import se.peopleandcode.purescriptpro.gen.psi.PurescriptExpression
 import se.peopleandcode.purescriptpro.gen.psi.PurescriptImports
 import se.peopleandcode.purescriptpro.gen.psi.PurescriptValueDeclaration
 
-class PurescriptBlock(private val node: ASTNode) :
+class PurescriptBlock(private val node: ASTNode, private val spacingBuilder: SpacingBuilder) :
     AbstractBlock(node, null, null) {
 
-    override fun getSpacing(child1: Block?, child2: Block): Spacing? {
-        val first = (child1 as? PurescriptBlock)?.node?.psi
-        val second = (child2 as? PurescriptBlock)?.node?.psi
-        return when {
-            first is PurescriptImports && second is PurescriptDeclarations ->
-                Spacing.createSpacing(0, 0, 3, false, 2)
-
-            second is PurescriptImports ->
-                Spacing.createSpacing(0, 0, 1, false, 1)
-
-            else -> null
-        }
-    }
+    override fun getSpacing(child1: Block?, child2: Block): Spacing? =
+        spacingBuilder.getSpacing(this, child1, child2)
 
     override fun isLeaf(): Boolean {
         val psiElement = node.psi
@@ -44,13 +34,13 @@ class PurescriptBlock(private val node: ASTNode) :
         is PurescriptFile, is PurescriptDeclarations -> node
             .children()
             .filter { it.elementType !in arrayOf(END, WHITE_SPACE) }
-            .map { PurescriptBlock(it) }
+            .map { PurescriptBlock(it, spacingBuilder) }
             .toMutableList()
 
         is PurescriptValueDeclaration -> node
             .children()
             .filter { it.elementType !in arrayOf(END, WHITE_SPACE) }
-            .map { PurescriptBlock(it) }
+            .map { PurescriptBlock(it, spacingBuilder) }
             .toMutableList()
 
         else -> mutableListOf()

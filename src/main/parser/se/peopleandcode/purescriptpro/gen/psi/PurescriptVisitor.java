@@ -207,6 +207,10 @@ public class PurescriptVisitor extends PsiElementVisitor {
     visitPsiElement(o);
   }
 
+  public void visitValueSignatureDeclaration(@NotNull PurescriptValueSignatureDeclaration o) {
+    visitPsiElement(o);
+  }
+
   public void visitWhereBody(@NotNull PurescriptWhereBody o) {
     visitPsiElement(o);
   }

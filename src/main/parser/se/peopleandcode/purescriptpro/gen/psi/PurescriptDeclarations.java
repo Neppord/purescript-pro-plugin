@@ -59,6 +59,9 @@ public interface PurescriptDeclarations extends PsiElement {
   List<PurescriptValueSignature> getValueSignatureList();
 
   @NotNull
+  List<PurescriptValueSignatureDeclaration> getValueSignatureDeclarationList();
+
+  @NotNull
   List<PurescriptWildcard> getWildcardList();
 
 }

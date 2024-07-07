@@ -131,6 +131,12 @@ public class PurescriptDeclarationsImpl extends ASTWrapperPsiElement implements 
 
   @Override
   @NotNull
+  public List<PurescriptValueSignatureDeclaration> getValueSignatureDeclarationList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptValueSignatureDeclaration.class);
+  }
+
+  @Override
+  @NotNull
   public List<PurescriptWildcard> getWildcardList() {
     return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptWildcard.class);
   }

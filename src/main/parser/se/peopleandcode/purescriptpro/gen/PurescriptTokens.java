@@ -60,6 +60,7 @@ public interface PurescriptTokens {
   IElementType TYPE_DECLARATION = new PurescriptElementType("TYPE_DECLARATION");
   IElementType VALUE_DECLARATION = new PurescriptElementType("VALUE_DECLARATION");
   IElementType VALUE_SIGNATURE = new PurescriptElementType("VALUE_SIGNATURE");
+  IElementType VALUE_SIGNATURE_DECLARATION = new PurescriptElementType("VALUE_SIGNATURE_DECLARATION");
   IElementType WHERE_BODY = new PurescriptElementType("WHERE_BODY");
   IElementType WILDCARD = new PurescriptElementType("WILDCARD");
 
@@ -284,6 +285,9 @@ public interface PurescriptTokens {
       }
       else if (type == VALUE_SIGNATURE) {
         return new PurescriptValueSignatureImpl(node);
+      }
+      else if (type == VALUE_SIGNATURE_DECLARATION) {
+        return new PurescriptValueSignatureDeclarationImpl(node);
       }
       else if (type == WHERE_BODY) {
         return new PurescriptWhereBodyImpl(node);

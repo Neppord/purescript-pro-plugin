@@ -745,7 +745,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   //     | "type" proper_name type_hint
   //     | derive_declaration
   //     | derive_new_type_declaration
-  //     | value_signature
+  //     | value_signature_declaration
   //     | value_declaration
   //     | fixity
   //     | "foreign" "import" value_signature
@@ -765,7 +765,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     if (!result_) result_ = decl_7(builder_, level_ + 1);
     if (!result_) result_ = derive_declaration(builder_, level_ + 1);
     if (!result_) result_ = derive_new_type_declaration(builder_, level_ + 1);
-    if (!result_) result_ = value_signature(builder_, level_ + 1);
+    if (!result_) result_ = value_signature_declaration(builder_, level_ + 1);
     if (!result_) result_ = value_declaration(builder_, level_ + 1);
     if (!result_) result_ = consumeToken(builder_, FIXITY);
     if (!result_) result_ = decl_13(builder_, level_ + 1);
@@ -3613,6 +3613,17 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     Marker marker_ = enter_section_(builder_, level_, _NONE_, VALUE_SIGNATURE, "<value signature>");
     result_ = identifier(builder_, level_ + 1);
     result_ = result_ && type_hint(builder_, level_ + 1);
+    exit_section_(builder_, level_, marker_, result_, false, null);
+    return result_;
+  }
+
+  /* ********************************************************** */
+  // value_signature
+  public static boolean value_signature_declaration(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "value_signature_declaration")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_, level_, _NONE_, VALUE_SIGNATURE_DECLARATION, "<value signature declaration>");
+    result_ = value_signature(builder_, level_ + 1);
     exit_section_(builder_, level_, marker_, result_, false, null);
     return result_;
   }
