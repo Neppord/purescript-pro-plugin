@@ -13,6 +13,7 @@ public interface PurescriptTokens {
   IElementType ADO_EXPRESSION = new PurescriptElementType("ADO_EXPRESSION");
   IElementType ARRAY_BINDER = new PurescriptElementType("ARRAY_BINDER");
   IElementType ARRAY_EXPRESSION = new PurescriptElementType("ARRAY_EXPRESSION");
+  IElementType AT_EXPRESSION = new PurescriptElementType("AT_EXPRESSION");
   IElementType BACKTICK_EXPRESSION = new PurescriptElementType("BACKTICK_EXPRESSION");
   IElementType BINDER = new PurescriptElementType("BINDER");
   IElementType BINDER_STATEMENT = new PurescriptElementType("BINDER_STATEMENT");
@@ -30,6 +31,7 @@ public interface PurescriptTokens {
   IElementType DATA_DECLARATION = new PurescriptElementType("DATA_DECLARATION");
   IElementType DATA_MEMBERS = new PurescriptElementType("DATA_MEMBERS");
   IElementType DECLARATIONS = new PurescriptElementType("DECLARATIONS");
+  IElementType DEPURESCRIPT_FILE = new PurescriptElementType("DEPURESCRIPT_FILE");
   IElementType DERIVE_DECLARATION = new PurescriptElementType("DERIVE_DECLARATION");
   IElementType DERIVE_NEW_TYPE_DECLARATION = new PurescriptElementType("DERIVE_NEW_TYPE_DECLARATION");
   IElementType DO_BLOCK = new PurescriptElementType("DO_BLOCK");
@@ -57,6 +59,7 @@ public interface PurescriptTokens {
   IElementType LAMBDA_EXPRESSION = new PurescriptElementType("LAMBDA_EXPRESSION");
   IElementType LET_EXPRESSION = new PurescriptElementType("LET_EXPRESSION");
   IElementType LET_STATEMENT = new PurescriptElementType("LET_STATEMENT");
+  IElementType MINUS_EXPRESSION = new PurescriptElementType("MINUS_EXPRESSION");
   IElementType MODULE_NAME = new PurescriptElementType("MODULE_NAME");
   IElementType NEWTYPE_DECLARATION = new PurescriptElementType("NEWTYPE_DECLARATION");
   IElementType NUMBER = new PurescriptElementType("NUMBER");
@@ -77,8 +80,8 @@ public interface PurescriptTokens {
   IElementType STRING_EXPRESSION = new PurescriptElementType("STRING_EXPRESSION");
   IElementType SYMBOL_EXPRESSION = new PurescriptElementType("SYMBOL_EXPRESSION");
   IElementType TYPE_DECLARATION = new PurescriptElementType("TYPE_DECLARATION");
+  IElementType TYPE_EXPRESSION = new PurescriptElementType("TYPE_EXPRESSION");
   IElementType TYPE_HINT = new PurescriptElementType("TYPE_HINT");
-  IElementType UNARY_EXPRESSION = new PurescriptElementType("UNARY_EXPRESSION");
   IElementType VALUE_DECLARATION = new PurescriptElementType("VALUE_DECLARATION");
   IElementType VALUE_SIGNATURE = new PurescriptElementType("VALUE_SIGNATURE");
   IElementType VALUE_SIGNATURE_DECLARATION = new PurescriptElementType("VALUE_SIGNATURE_DECLARATION");
@@ -167,6 +170,9 @@ public interface PurescriptTokens {
       else if (type == ARRAY_EXPRESSION) {
         return new PurescriptArrayExpressionImpl(node);
       }
+      else if (type == AT_EXPRESSION) {
+        return new PurescriptAtExpressionImpl(node);
+      }
       else if (type == BACKTICK_EXPRESSION) {
         return new PurescriptBacktickExpressionImpl(node);
       }
@@ -217,6 +223,9 @@ public interface PurescriptTokens {
       }
       else if (type == DECLARATIONS) {
         return new PurescriptDeclarationsImpl(node);
+      }
+      else if (type == DEPURESCRIPT_FILE) {
+        return new PurescriptDepurescriptFileImpl(node);
       }
       else if (type == DERIVE_DECLARATION) {
         return new PurescriptDeriveDeclarationImpl(node);
@@ -296,6 +305,9 @@ public interface PurescriptTokens {
       else if (type == LET_STATEMENT) {
         return new PurescriptLetStatementImpl(node);
       }
+      else if (type == MINUS_EXPRESSION) {
+        return new PurescriptMinusExpressionImpl(node);
+      }
       else if (type == MODULE_NAME) {
         return new PurescriptModuleNameImpl(node);
       }
@@ -356,11 +368,11 @@ public interface PurescriptTokens {
       else if (type == TYPE_DECLARATION) {
         return new PurescriptTypeDeclarationImpl(node);
       }
+      else if (type == TYPE_EXPRESSION) {
+        return new PurescriptTypeExpressionImpl(node);
+      }
       else if (type == TYPE_HINT) {
         return new PurescriptTypeHintImpl(node);
-      }
-      else if (type == UNARY_EXPRESSION) {
-        return new PurescriptUnaryExpressionImpl(node);
       }
       else if (type == VALUE_DECLARATION) {
         return new PurescriptValueDeclarationImpl(node);

@@ -68,7 +68,7 @@
              TOKEN_SYMBOL_DOT_DOT="regexp:\(\.\.\)"
              LOWER="regexp:[a-z][a-zA-Z0-9_]*"
              UPPER="regexp:[A-Z][a-zA-Z0-9_]*"
-             SYMBOL="regexp:[!#$%&*+./<=>?@\^|-~]+"
+             SYMBOL="regexp:\([!#$%&*+./<=>?@\^|-~]+\)"
              OPERATOR="regexp:[:!#$%&*+./<=>?@\^|-~]+"
              LIT_CHAR="regexp:'([^'\\\n]|\.)*'"
              LIT_STRING="regexp:\"([^\"\\\n]|\.)*\""
@@ -81,6 +81,7 @@
 }
 
 purescript_file ::= "module" module_name [exports] "where" END? imports END? declarations END? ;
+depurescript_file ::= "module" module_name [exports] "where" END? imports END? declarations END? ;
 imports ::= [import_decl (END import_decl)*];
 
 import_decl ::= "import" module_name ["hiding"] ("(" import ("," import)* ")")* ("as" module_name)? ;
@@ -245,10 +246,11 @@ private type_var_binding
     | '(' '@' identifier type_hint ')'
     ;
 
-//type_expression ::= expression type_hint;
-expression ::= operator_expression
+expression ::= type_expression
+  | operator_expression
   | backtick_expression
-  | unary_expression
+  | minus_expression
+  | at_expression
   | call_expression
   | control_flow_expression
   | record_update_expression
@@ -257,10 +259,14 @@ expression ::= operator_expression
   | atom_expression
   ;
 
-operator_expression ::= expression (qualified_operator expression) + ;
+type_expression ::= expression type_hint;
+operator_expression ::= expression (qualified_operator  expression) + ;
 backtick_expression ::= expression "`" expression "`" expression ;
-unary_expression ::= "-" expression ("@" type_atom);
-call_expression ::= expression expression+ ;
+minus_expression ::= "-"  expression;
+at_expression ::= expression ("@"  type_atom);
+call_expression ::= expression &expression expression ;
+
+
 
 private control_flow_expression
     ::= record_update_expression
@@ -279,9 +285,11 @@ do_expression ::= do_block;
 ado_expression ::= ado_block 'in' expression;
 
 
-if_expression ::= 'if' expression then else {pin=1};
-private else ::= 'else' expression {pin=1};
-private then ::= 'then' expression {pin=1};
+if_expression ::= 'if' expression 'then' expression 'else' expression {
+  pin=1
+  pin=3
+  pin=5
+};
 
 
 case_expression ::= case_head case_body { pin=1 };

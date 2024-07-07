@@ -10,15 +10,15 @@ import com.intellij.psi.util.PsiTreeUtil;
 import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
 import se.peopleandcode.purescriptpro.gen.psi.*;
 
-public class PurescriptUnaryExpressionImpl extends PurescriptExpressionImpl implements PurescriptUnaryExpression {
+public class PurescriptAtExpressionImpl extends PurescriptExpressionImpl implements PurescriptAtExpression {
 
-  public PurescriptUnaryExpressionImpl(@NotNull ASTNode node) {
+  public PurescriptAtExpressionImpl(@NotNull ASTNode node) {
     super(node);
   }
 
   @Override
   public void accept(@NotNull PurescriptVisitor visitor) {
-    visitor.visitUnaryExpression(this);
+    visitor.visitAtExpression(this);
   }
 
   @Override

@@ -36,12 +36,13 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   public static final TokenSet[] EXTENDS_SETS_ = new TokenSet[] {
-    create_token_set_(ADO_EXPRESSION, ARRAY_EXPRESSION, BACKTICK_EXPRESSION, BOOLEAN_EXPRESSION,
-      CALL_EXPRESSION, CASE_EXPRESSION, CHAR_EXPRESSION, DO_EXPRESSION,
-      EXPRESSION, HOLE_EXPRESSION, IF_EXPRESSION, LAMBDA_EXPRESSION,
-      LET_EXPRESSION, NUMBER_EXPRESSION, OPERATOR_EXPRESSION, PARENTHESIS_EXPRESSION,
-      QUALIFIED_IDENTIFIER_EXPRESSION, QUALIFIED_PROPER_NAME_EXPRESSION, RECORD_EXPRESSION, RECORD_UPDATE_EXPRESSION,
-      STRING_EXPRESSION, SYMBOL_EXPRESSION, UNARY_EXPRESSION, WILDCARD_EXPRESSION),
+    create_token_set_(ADO_EXPRESSION, ARRAY_EXPRESSION, AT_EXPRESSION, BACKTICK_EXPRESSION,
+      BOOLEAN_EXPRESSION, CALL_EXPRESSION, CASE_EXPRESSION, CHAR_EXPRESSION,
+      DO_EXPRESSION, EXPRESSION, HOLE_EXPRESSION, IF_EXPRESSION,
+      LAMBDA_EXPRESSION, LET_EXPRESSION, MINUS_EXPRESSION, NUMBER_EXPRESSION,
+      OPERATOR_EXPRESSION, PARENTHESIS_EXPRESSION, QUALIFIED_IDENTIFIER_EXPRESSION, QUALIFIED_PROPER_NAME_EXPRESSION,
+      RECORD_EXPRESSION, RECORD_UPDATE_EXPRESSION, STRING_EXPRESSION, SYMBOL_EXPRESSION,
+      TYPE_EXPRESSION, WILDCARD_EXPRESSION),
   };
 
   /* ********************************************************** */
@@ -50,7 +51,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     if (!recursion_guard_(builder_, level_, "accessor_expression")) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_);
-    result_ = expression(builder_, level_ + 1, 3);
+    result_ = expression(builder_, level_ + 1, 5);
     result_ = result_ && accessor_expression_1(builder_, level_ + 1);
     exit_section_(builder_, marker_, null, result_);
     return result_;
@@ -928,6 +929,54 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
+  // "module" module_name [exports] "where" END? imports END? declarations END?
+  public static boolean depurescript_file(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "depurescript_file")) return false;
+    if (!nextTokenIs(builder_, TOKEN_LOWER_MODULE)) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = consumeToken(builder_, TOKEN_LOWER_MODULE);
+    result_ = result_ && module_name(builder_, level_ + 1);
+    result_ = result_ && depurescript_file_2(builder_, level_ + 1);
+    result_ = result_ && consumeToken(builder_, TOKEN_LOWER_WHERE);
+    result_ = result_ && depurescript_file_4(builder_, level_ + 1);
+    result_ = result_ && imports(builder_, level_ + 1);
+    result_ = result_ && depurescript_file_6(builder_, level_ + 1);
+    result_ = result_ && declarations(builder_, level_ + 1);
+    result_ = result_ && depurescript_file_8(builder_, level_ + 1);
+    exit_section_(builder_, marker_, DEPURESCRIPT_FILE, result_);
+    return result_;
+  }
+
+  // [exports]
+  private static boolean depurescript_file_2(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "depurescript_file_2")) return false;
+    exports(builder_, level_ + 1);
+    return true;
+  }
+
+  // END?
+  private static boolean depurescript_file_4(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "depurescript_file_4")) return false;
+    consumeToken(builder_, END);
+    return true;
+  }
+
+  // END?
+  private static boolean depurescript_file_6(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "depurescript_file_6")) return false;
+    consumeToken(builder_, END);
+    return true;
+  }
+
+  // END?
+  private static boolean depurescript_file_8(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "depurescript_file_8")) return false;
+    consumeToken(builder_, END);
+    return true;
+  }
+
+  /* ********************************************************** */
   // "derive" instance_head
   public static boolean derive_declaration(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "derive_declaration")) return false;
@@ -1016,20 +1065,6 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     result_ = result_ && do_statement(builder_, level_ + 1);
     exit_section_(builder_, marker_, null, result_);
     return result_;
-  }
-
-  /* ********************************************************** */
-  // 'else' expression
-  static boolean else_$(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "else_$")) return false;
-    if (!nextTokenIs(builder_, TOKEN_LOWER_ELSE)) return false;
-    boolean result_, pinned_;
-    Marker marker_ = enter_section_(builder_, level_, _NONE_);
-    result_ = consumeToken(builder_, TOKEN_LOWER_ELSE);
-    pinned_ = result_; // pin = 1
-    result_ = result_ && expression(builder_, level_ + 1, -1);
-    exit_section_(builder_, level_, marker_, result_, pinned_, null);
-    return result_ || pinned_;
   }
 
   /* ********************************************************** */
@@ -1275,7 +1310,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     Marker marker_ = enter_section_(builder_, level_, _NONE_, GUARD, null);
     result_ = consumeToken(builder_, TOKEN_PIPE);
     pinned_ = result_; // pin = 1
-    result_ = result_ && report_error_(builder_, expression(builder_, level_ + 1, -1));
+    result_ = result_ && report_error_(builder_, expression(builder_, level_ + 1, 0));
     result_ = pinned_ && guard_2(builder_, level_ + 1) && result_;
     exit_section_(builder_, level_, marker_, result_, pinned_, null);
     return result_ || pinned_;
@@ -1298,7 +1333,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     boolean result_;
     Marker marker_ = enter_section_(builder_);
     result_ = consumeToken(builder_, TOKEN_COMMA);
-    result_ = result_ && expression(builder_, level_ + 1, -1);
+    result_ = result_ && expression(builder_, level_ + 1, 0);
     exit_section_(builder_, marker_, null, result_);
     return result_;
   }
@@ -2618,20 +2653,6 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // 'then' expression
-  static boolean then(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "then")) return false;
-    if (!nextTokenIs(builder_, TOKEN_LOWER_THEN)) return false;
-    boolean result_, pinned_;
-    Marker marker_ = enter_section_(builder_, level_, _NONE_);
-    result_ = consumeToken(builder_, TOKEN_LOWER_THEN);
-    pinned_ = result_; // pin = 1
-    result_ = result_ && expression(builder_, level_ + 1, -1);
-    exit_section_(builder_, level_, marker_, result_, pinned_, null);
-    return result_ || pinned_;
-  }
-
-  /* ********************************************************** */
   // type1 [type_hint]
   static boolean type(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "type")) return false;
@@ -3199,11 +3220,13 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   /* ********************************************************** */
   // Expression root: expression
   // Operator priority table:
-  // 0: N_ARY(operator_expression)
-  // 1: BINARY(backtick_expression)
-  // 2: ATOM(unary_expression)
-  // 3: POSTFIX(call_expression)
-  // 4: POSTFIX(record_update_expression) ATOM(if_expression) ATOM(do_expression) PREFIX(ado_expression)
+  // 0: POSTFIX(type_expression)
+  // 1: N_ARY(operator_expression)
+  // 2: BINARY(backtick_expression)
+  // 3: PREFIX(minus_expression)
+  // 4: POSTFIX(at_expression)
+  // 5: BINARY(call_expression)
+  // 6: POSTFIX(record_update_expression) ATOM(if_expression) ATOM(do_expression) PREFIX(ado_expression)
   //    PREFIX(lambda_expression) ATOM(let_expression) ATOM(case_expression) ATOM(wildcard_expression)
   //    ATOM(hole_expression) ATOM(qualified_identifier_expression) ATOM(qualified_proper_name_expression) ATOM(symbol_expression)
   //    ATOM(boolean_expression) ATOM(char_expression) ATOM(string_expression) ATOM(number_expression)
@@ -3213,7 +3236,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     addVariant(builder_, "<expression>");
     boolean result_, pinned_;
     Marker marker_ = enter_section_(builder_, level_, _NONE_, "<expression>");
-    result_ = unary_expression(builder_, level_ + 1);
+    result_ = minus_expression(builder_, level_ + 1);
     if (!result_) result_ = if_expression(builder_, level_ + 1);
     if (!result_) result_ = do_expression(builder_, level_ + 1);
     if (!result_) result_ = ado_expression(builder_, level_ + 1);
@@ -3243,23 +3266,31 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     boolean result_ = true;
     while (true) {
       Marker marker_ = enter_section_(builder_, level_, _LEFT_, null);
-      if (priority_ < 0 && qualified_operator(builder_, level_ + 1)) {
+      if (priority_ < 0 && type_hint(builder_, level_ + 1)) {
+        result_ = true;
+        exit_section_(builder_, level_, marker_, TYPE_EXPRESSION, result_, true, null);
+      }
+      else if (priority_ < 1 && qualified_operator(builder_, level_ + 1)) {
         while (true) {
-          result_ = report_error_(builder_, expression(builder_, level_, 0));
+          result_ = report_error_(builder_, expression(builder_, level_, 1));
           if (!qualified_operator(builder_, level_ + 1)) break;
         }
         exit_section_(builder_, level_, marker_, OPERATOR_EXPRESSION, result_, true, null);
       }
-      else if (priority_ < 1 && consumeTokenSmart(builder_, TOKEN_TICK)) {
-        result_ = report_error_(builder_, expression(builder_, level_, 1));
+      else if (priority_ < 2 && consumeTokenSmart(builder_, TOKEN_TICK)) {
+        result_ = report_error_(builder_, expression(builder_, level_, 2));
         result_ = backtick_expression_1(builder_, level_ + 1) && result_;
         exit_section_(builder_, level_, marker_, BACKTICK_EXPRESSION, result_, true, null);
       }
-      else if (priority_ < 3 && call_expression_0(builder_, level_ + 1)) {
+      else if (priority_ < 4 && at_expression_0(builder_, level_ + 1)) {
         result_ = true;
+        exit_section_(builder_, level_, marker_, AT_EXPRESSION, result_, true, null);
+      }
+      else if (priority_ < 5 && call_expression_0(builder_, level_ + 1)) {
+        result_ = expression(builder_, level_, 5);
         exit_section_(builder_, level_, marker_, CALL_EXPRESSION, result_, true, null);
       }
-      else if (priority_ < 4 && record_update(builder_, level_ + 1)) {
+      else if (priority_ < 6 && record_update(builder_, level_ + 1)) {
         result_ = true;
         exit_section_(builder_, level_, marker_, RECORD_UPDATE_EXPRESSION, result_, true, null);
       }
@@ -3282,22 +3313,21 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_;
   }
 
-  // "-" expression ("@" type_atom)
-  public static boolean unary_expression(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "unary_expression")) return false;
+  public static boolean minus_expression(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "minus_expression")) return false;
     if (!nextTokenIsSmart(builder_, TOKEN_OPERATOR_MINUS)) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_);
+    boolean result_, pinned_;
+    Marker marker_ = enter_section_(builder_, level_, _NONE_, null);
     result_ = consumeTokenSmart(builder_, TOKEN_OPERATOR_MINUS);
-    result_ = result_ && expression(builder_, level_ + 1, -1);
-    result_ = result_ && unary_expression_2(builder_, level_ + 1);
-    exit_section_(builder_, marker_, UNARY_EXPRESSION, result_);
-    return result_;
+    pinned_ = result_;
+    result_ = pinned_ && expression(builder_, level_, 3);
+    exit_section_(builder_, level_, marker_, MINUS_EXPRESSION, result_, pinned_, null);
+    return result_ || pinned_;
   }
 
-  // "@" type_atom
-  private static boolean unary_expression_2(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "unary_expression_2")) return false;
+  // "@"  type_atom
+  private static boolean at_expression_0(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "at_expression_0")) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_);
     result_ = consumeTokenSmart(builder_, TOKEN_OPERATOR_AT);
@@ -3306,22 +3336,17 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_;
   }
 
-  // expression+
+  // &expression
   private static boolean call_expression_0(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "call_expression_0")) return false;
     boolean result_;
-    Marker marker_ = enter_section_(builder_);
+    Marker marker_ = enter_section_(builder_, level_, _AND_);
     result_ = expression(builder_, level_ + 1, -1);
-    while (result_) {
-      int pos_ = current_position_(builder_);
-      if (!expression(builder_, level_ + 1, -1)) break;
-      if (!empty_element_parsed_guard_(builder_, "call_expression_0", pos_)) break;
-    }
-    exit_section_(builder_, marker_, null, result_);
+    exit_section_(builder_, level_, marker_, result_, false, null);
     return result_;
   }
 
-  // 'if' expression then else
+  // 'if' expression 'then' expression 'else' expression
   public static boolean if_expression(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "if_expression")) return false;
     if (!nextTokenIsSmart(builder_, TOKEN_LOWER_IF)) return false;
@@ -3330,8 +3355,10 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     result_ = consumeTokenSmart(builder_, TOKEN_LOWER_IF);
     pinned_ = result_; // pin = 1
     result_ = result_ && report_error_(builder_, expression(builder_, level_ + 1, -1));
-    result_ = pinned_ && report_error_(builder_, then(builder_, level_ + 1)) && result_;
-    result_ = pinned_ && else_$(builder_, level_ + 1) && result_;
+    result_ = pinned_ && report_error_(builder_, consumeToken(builder_, TOKEN_LOWER_THEN)) && result_;
+    result_ = pinned_ && report_error_(builder_, expression(builder_, level_ + 1, -1)) && result_;
+    result_ = pinned_ && report_error_(builder_, consumeToken(builder_, TOKEN_LOWER_ELSE)) && result_;
+    result_ = pinned_ && expression(builder_, level_ + 1, -1) && result_;
     exit_section_(builder_, level_, marker_, result_, pinned_, null);
     return result_ || pinned_;
   }

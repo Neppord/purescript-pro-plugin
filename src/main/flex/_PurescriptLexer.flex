@@ -32,7 +32,7 @@ TOKEN_SYMBOL_ARR=\(->\)
 TOKEN_SYMBOL_DOT_DOT=\(\.\.\)
 LOWER=[a-z][a-zA-Z0-9_]*
 UPPER=[A-Z][a-zA-Z0-9_]*
-SYMBOL=[!#$%&*+./<=>?@\^|-~]+
+SYMBOL=\([!#$%&*+./<=>?@\^|-~]+\)
 OPERATOR=[:!#$%&*+./<=>?@\^|-~]+
 LIT_CHAR='([^'\\\n]|\.)*'
 LIT_STRING=\"([^\"\\\n]|\.)*\"
