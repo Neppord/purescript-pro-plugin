@@ -10,5 +10,5 @@ class PurescriptPsiBuilder(
     state: ErrorState,
     parser: PsiParser
 ) : Builder(builder, state, parser) {
-    var offside = -1
+    var offside: Byte = -1
 }

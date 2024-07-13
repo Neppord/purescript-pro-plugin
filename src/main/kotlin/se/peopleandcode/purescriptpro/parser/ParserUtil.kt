@@ -49,12 +49,12 @@ object ParserUtil : PurescriptPsiBuilderInjector() {
 
 
 @Suppress("RecursivePropertyAccessor")
-val PsiBuilder.column: Int
+val PsiBuilder.column: Byte
     get() = when (this) {
         is PsiBuilderAdapter -> this.delegate.column
         is PsiBuilderImpl -> {
             tokenType
-            (this.lexer as PurescriptLexer).getColumn(this.rawTokenIndex())
+            (this.lexer as PurescriptLexer).getColumn(this.currentOffset)
         }
         else -> kotlin.error("cant get column from builder of type ${this::class.java}")
     }
