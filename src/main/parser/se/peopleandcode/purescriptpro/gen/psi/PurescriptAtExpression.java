@@ -8,7 +8,10 @@ import com.intellij.psi.PsiElement;
 public interface PurescriptAtExpression extends PurescriptExpression {
 
   @NotNull
-  List<PurescriptExpression> getExpressionList();
+  PurescriptExpression getExpression();
+
+  @Nullable
+  PurescriptHoleType getHoleType();
 
   @Nullable
   PurescriptIdentifier getIdentifier();

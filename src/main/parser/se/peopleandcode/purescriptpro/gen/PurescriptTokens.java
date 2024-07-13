@@ -28,23 +28,23 @@ public interface PurescriptTokens {
   IElementType CHAR = new PurescriptElementType("CHAR");
   IElementType CHAR_EXPRESSION = new PurescriptElementType("CHAR_EXPRESSION");
   IElementType CLASS_DECLARATION = new PurescriptElementType("CLASS_DECLARATION");
+  IElementType COMPOUND_STATEMENT = new PurescriptElementType("COMPOUND_STATEMENT");
   IElementType DATA_DECLARATION = new PurescriptElementType("DATA_DECLARATION");
   IElementType DATA_MEMBERS = new PurescriptElementType("DATA_MEMBERS");
   IElementType DECLARATIONS = new PurescriptElementType("DECLARATIONS");
-  IElementType DEPURESCRIPT_FILE = new PurescriptElementType("DEPURESCRIPT_FILE");
   IElementType DERIVE_DECLARATION = new PurescriptElementType("DERIVE_DECLARATION");
   IElementType DERIVE_NEW_TYPE_DECLARATION = new PurescriptElementType("DERIVE_NEW_TYPE_DECLARATION");
   IElementType DO_BLOCK = new PurescriptElementType("DO_BLOCK");
   IElementType DO_EXPRESSION = new PurescriptElementType("DO_EXPRESSION");
-  IElementType DO_STATEMENT = new PurescriptElementType("DO_STATEMENT");
-  IElementType DO_STATEMENTS = new PurescriptElementType("DO_STATEMENTS");
   IElementType EXPORT = new PurescriptElementType("EXPORT");
   IElementType EXPORTS = new PurescriptElementType("EXPORTS");
   IElementType EXPRESSION = new PurescriptElementType("EXPRESSION");
+  IElementType EXPRESSION_STATEMENT = new PurescriptElementType("EXPRESSION_STATEMENT");
   IElementType FOREIGN_IMPORT_DATA_DECLARATION = new PurescriptElementType("FOREIGN_IMPORT_DATA_DECLARATION");
   IElementType FOREIGN_IMPORT_DECLARATION = new PurescriptElementType("FOREIGN_IMPORT_DECLARATION");
   IElementType GUARD = new PurescriptElementType("GUARD");
   IElementType HOLE_EXPRESSION = new PurescriptElementType("HOLE_EXPRESSION");
+  IElementType HOLE_TYPE = new PurescriptElementType("HOLE_TYPE");
   IElementType IDENTIFIER = new PurescriptElementType("IDENTIFIER");
   IElementType IF_EXPRESSION = new PurescriptElementType("IF_EXPRESSION");
   IElementType IMPORT = new PurescriptElementType("IMPORT");
@@ -76,6 +76,7 @@ public interface PurescriptTokens {
   IElementType RECORD_BINDER = new PurescriptElementType("RECORD_BINDER");
   IElementType RECORD_EXPRESSION = new PurescriptElementType("RECORD_EXPRESSION");
   IElementType RECORD_UPDATE_EXPRESSION = new PurescriptElementType("RECORD_UPDATE_EXPRESSION");
+  IElementType STATEMENT = new PurescriptElementType("STATEMENT");
   IElementType STRING = new PurescriptElementType("STRING");
   IElementType STRING_EXPRESSION = new PurescriptElementType("STRING_EXPRESSION");
   IElementType SYMBOL_EXPRESSION = new PurescriptElementType("SYMBOL_EXPRESSION");
@@ -91,7 +92,6 @@ public interface PurescriptTokens {
 
   IElementType CONSTRAINTS = new PurescriptTokenType("constraints");
   IElementType CONSTRINTS = new PurescriptTokenType("constrints");
-  IElementType END = new PurescriptTokenType("END");
   IElementType FIXITY = new PurescriptTokenType("fixity");
   IElementType LIT_CHAR = new PurescriptTokenType("LIT_CHAR");
   IElementType LIT_INT = new PurescriptTokenType("LIT_INT");
@@ -215,6 +215,9 @@ public interface PurescriptTokens {
       else if (type == CLASS_DECLARATION) {
         return new PurescriptClassDeclarationImpl(node);
       }
+      else if (type == COMPOUND_STATEMENT) {
+        return new PurescriptCompoundStatementImpl(node);
+      }
       else if (type == DATA_DECLARATION) {
         return new PurescriptDataDeclarationImpl(node);
       }
@@ -223,9 +226,6 @@ public interface PurescriptTokens {
       }
       else if (type == DECLARATIONS) {
         return new PurescriptDeclarationsImpl(node);
-      }
-      else if (type == DEPURESCRIPT_FILE) {
-        return new PurescriptDepurescriptFileImpl(node);
       }
       else if (type == DERIVE_DECLARATION) {
         return new PurescriptDeriveDeclarationImpl(node);
@@ -239,17 +239,14 @@ public interface PurescriptTokens {
       else if (type == DO_EXPRESSION) {
         return new PurescriptDoExpressionImpl(node);
       }
-      else if (type == DO_STATEMENT) {
-        return new PurescriptDoStatementImpl(node);
-      }
-      else if (type == DO_STATEMENTS) {
-        return new PurescriptDoStatementsImpl(node);
-      }
       else if (type == EXPORT) {
         return new PurescriptExportImpl(node);
       }
       else if (type == EXPORTS) {
         return new PurescriptExportsImpl(node);
+      }
+      else if (type == EXPRESSION_STATEMENT) {
+        return new PurescriptExpressionStatementImpl(node);
       }
       else if (type == FOREIGN_IMPORT_DATA_DECLARATION) {
         return new PurescriptForeignImportDataDeclarationImpl(node);
@@ -262,6 +259,9 @@ public interface PurescriptTokens {
       }
       else if (type == HOLE_EXPRESSION) {
         return new PurescriptHoleExpressionImpl(node);
+      }
+      else if (type == HOLE_TYPE) {
+        return new PurescriptHoleTypeImpl(node);
       }
       else if (type == IDENTIFIER) {
         return new PurescriptIdentifierImpl(node);

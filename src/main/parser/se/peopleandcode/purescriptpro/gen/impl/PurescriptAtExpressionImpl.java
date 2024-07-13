@@ -29,8 +29,14 @@ public class PurescriptAtExpressionImpl extends PurescriptExpressionImpl impleme
 
   @Override
   @NotNull
-  public List<PurescriptExpression> getExpressionList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptExpression.class);
+  public PurescriptExpression getExpression() {
+    return findNotNullChildByClass(PurescriptExpression.class);
+  }
+
+  @Override
+  @Nullable
+  public PurescriptHoleType getHoleType() {
+    return findChildByClass(PurescriptHoleType.class);
   }
 
   @Override

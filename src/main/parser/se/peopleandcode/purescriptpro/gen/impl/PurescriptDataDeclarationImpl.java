@@ -29,8 +29,8 @@ public class PurescriptDataDeclarationImpl extends ASTWrapperPsiElement implemen
 
   @Override
   @NotNull
-  public List<PurescriptHoleExpression> getHoleExpressionList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptHoleExpression.class);
+  public List<PurescriptHoleType> getHoleTypeList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptHoleType.class);
   }
 
   @Override

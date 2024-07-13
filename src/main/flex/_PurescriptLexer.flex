@@ -13,6 +13,10 @@ import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
   public _PurescriptLexer() {
     this((java.io.Reader)null);
   }
+
+  public int getColumn() {
+      return this.yycolumn;
+  }
 %}
 
 %public
@@ -20,11 +24,11 @@ import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
 %implements FlexLexer
 %function advance
 %type IElementType
+%column
 %unicode
 
 EOL=\R
-WHITE_SPACE=[\t ]+
-END=\n[\t ]*
+WHITE_SPACE=[\t \n]+
 
 TOKEN_OPERATOR_LEFT_FAT_ARROW=<=
 TOKEN_BACKSLASH=\\
@@ -112,8 +116,6 @@ LIT_NUMBER=[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?
   {LIT_RAW_STRING}                      { return LIT_RAW_STRING; }
   {LIT_INT}                             { return LIT_INT; }
   {LIT_NUMBER}                          { return LIT_NUMBER; }
-  {END}/{END}                           { return WHITE_SPACE; }
-  {END}                                 { return END; }
   {WHITE_SPACE}                         { return WHITE_SPACE; }
 
 }

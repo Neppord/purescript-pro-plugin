@@ -32,7 +32,7 @@ public class PurescriptVisitor extends PsiElementVisitor {
   }
 
   public void visitBinderStatement(@NotNull PurescriptBinderStatement o) {
-    visitPsiElement(o);
+    visitStatement(o);
   }
 
   public void visitBoolean(@NotNull PurescriptBoolean o) {
@@ -79,6 +79,10 @@ public class PurescriptVisitor extends PsiElementVisitor {
     visitPsiElement(o);
   }
 
+  public void visitCompoundStatement(@NotNull PurescriptCompoundStatement o) {
+    visitStatement(o);
+  }
+
   public void visitDataDeclaration(@NotNull PurescriptDataDeclaration o) {
     visitPsiElement(o);
   }
@@ -88,10 +92,6 @@ public class PurescriptVisitor extends PsiElementVisitor {
   }
 
   public void visitDeclarations(@NotNull PurescriptDeclarations o) {
-    visitPsiElement(o);
-  }
-
-  public void visitDepurescriptFile(@NotNull PurescriptDepurescriptFile o) {
     visitPsiElement(o);
   }
 
@@ -111,14 +111,6 @@ public class PurescriptVisitor extends PsiElementVisitor {
     visitExpression(o);
   }
 
-  public void visitDoStatement(@NotNull PurescriptDoStatement o) {
-    visitPsiElement(o);
-  }
-
-  public void visitDoStatements(@NotNull PurescriptDoStatements o) {
-    visitPsiElement(o);
-  }
-
   public void visitExport(@NotNull PurescriptExport o) {
     visitPsiElement(o);
   }
@@ -131,6 +123,10 @@ public class PurescriptVisitor extends PsiElementVisitor {
     visitPsiElement(o);
   }
 
+  public void visitExpressionStatement(@NotNull PurescriptExpressionStatement o) {
+    visitStatement(o);
+  }
+
   public void visitForeignImportDataDeclaration(@NotNull PurescriptForeignImportDataDeclaration o) {
     visitPsiElement(o);
   }
@@ -140,6 +136,10 @@ public class PurescriptVisitor extends PsiElementVisitor {
   }
 
   public void visitGuard(@NotNull PurescriptGuard o) {
+    visitPsiElement(o);
+  }
+
+  public void visitHoleType(@NotNull PurescriptHoleType o) {
     visitPsiElement(o);
   }
 
@@ -200,7 +200,7 @@ public class PurescriptVisitor extends PsiElementVisitor {
   }
 
   public void visitLetStatement(@NotNull PurescriptLetStatement o) {
-    visitPsiElement(o);
+    visitStatement(o);
   }
 
   public void visitMinusExpression(@NotNull PurescriptMinusExpression o) {
@@ -269,6 +269,10 @@ public class PurescriptVisitor extends PsiElementVisitor {
 
   public void visitRecordUpdateExpression(@NotNull PurescriptRecordUpdateExpression o) {
     visitExpression(o);
+  }
+
+  public void visitStatement(@NotNull PurescriptStatement o) {
+    visitPsiElement(o);
   }
 
   public void visitString(@NotNull PurescriptString o) {

@@ -29,8 +29,8 @@ public class PurescriptNewtypeDeclarationImpl extends ASTWrapperPsiElement imple
 
   @Override
   @Nullable
-  public PurescriptHoleExpression getHoleExpression() {
-    return findChildByClass(PurescriptHoleExpression.class);
+  public PurescriptHoleType getHoleType() {
+    return findChildByClass(PurescriptHoleType.class);
   }
 
   @Override

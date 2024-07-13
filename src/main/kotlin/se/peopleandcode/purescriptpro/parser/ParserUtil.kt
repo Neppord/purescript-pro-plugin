@@ -1,50 +1,60 @@
 package se.peopleandcode.purescriptpro.parser
 
 import com.intellij.lang.PsiBuilder
-import com.intellij.lang.parser.GeneratedParserUtilBase
-import com.intellij.openapi.util.Key
-import se.peopleandcode.purescriptpro.gen.PurescriptTokens.END
+import com.intellij.lang.impl.PsiBuilderAdapter
+import com.intellij.lang.impl.PsiBuilderImpl
+import se.peopleandcode.purescriptpro.PurescriptLexer
 
-@Suppress("FunctionName")
-class ParserUtil : GeneratedParserUtilBase() {
+@Suppress("FunctionName", "UNUSED_PARAMETER")
+object ParserUtil : PurescriptPsiBuilderInjector() {
 
-    companion object {
+    @JvmStatic
+    fun check_offside(builder: PsiBuilder, level: Int): Boolean = when (builder) {
+        is PurescriptPsiBuilder -> builder.offside < builder.column
+        else -> error("Unknown PSI builder type `${builder::class.java}`")
+    }
 
-        @JvmStatic
-        fun equal_indent(builder: PsiBuilder, level: Int, end: Parser): Boolean = when (builder.tokenType) {
-            END -> (builder.indentation == builder.blockIndentation)
-                .also { end.parse(builder, level + 1) }
-
-            else -> false
-        }
-
-        @JvmStatic
-        fun larger_indent(builder: PsiBuilder, level: Int, end: Parser): Boolean = when (builder.tokenType) {
-            END -> (builder.indentation > builder.blockIndentation)
-                .also { end.parse(builder, level + 1) }
-
-            else -> true
-        }
-
-
-        @JvmStatic
-        fun block(builder: PsiBuilder, level: Int, parser: Parser): Boolean =
-            when (builder.tokenType) {
-                END -> with(builder) {
-                    val mem = blockIndentation
-                    blockIndentation = indentation
-                    val result = parser.parse(this, level + 1)
-                    blockIndentation = mem
-                    result
-                }
-
-                else -> parser.parse(builder, level + 1)
+    @JvmStatic
+    fun set_offside(builder: PsiBuilder, level: Int, block: Parser): Boolean = when (builder) {
+        is PurescriptPsiBuilder -> {
+            val mem = builder.offside
+            builder.offside = builder.column
+            block.parse(builder, level).also {
+                builder.offside = mem
             }
+        }
+
+        else -> error("Unknown PSI builder type `${builder::class.java}`")
+    }
+
+    @JvmStatic
+    fun ignore_offside(builder: PsiBuilder, level: Int, block: Parser): Boolean = when (builder) {
+        is PurescriptPsiBuilder -> {
+            val mem = builder.offside
+            builder.offside = -1
+            block.parse(builder, level).also {
+                builder.offside = mem
+            }
+        }
+
+        else -> error("Unknown PSI builder type `${builder::class.java}`")
+    }
+
+    @JvmStatic
+    fun on_offside(builder: PsiBuilder, level: Int): Boolean = when (builder) {
+        is PurescriptPsiBuilder -> builder.offside == builder.column
+        else -> error("Unknown PSI builder type `${builder::class.java}`")
     }
 }
 
-val PsiBuilder.indentation get() = (tokenText?.length ?: 1) - 1
-var PsiBuilder.blockIndentation
-    get() = getUserData(indentationKey) ?: 0
-    set(indent) = putUserData(indentationKey, indent)
-private val indentationKey = Key<Int>("indentation")
+
+@Suppress("RecursivePropertyAccessor")
+val PsiBuilder.column: Int
+    get() = when (this) {
+        is PsiBuilderAdapter -> this.delegate.column
+        is PsiBuilderImpl -> {
+            tokenType
+            (this.lexer as PurescriptLexer).getColumn(this.rawTokenIndex())
+        }
+        else -> kotlin.error("cant get column from builder of type ${this::class.java}")
+    }

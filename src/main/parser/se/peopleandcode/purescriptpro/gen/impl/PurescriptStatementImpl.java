@@ -11,44 +11,20 @@ import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
 import com.intellij.extapi.psi.ASTWrapperPsiElement;
 import se.peopleandcode.purescriptpro.gen.psi.*;
 
-public class PurescriptDepurescriptFileImpl extends ASTWrapperPsiElement implements PurescriptDepurescriptFile {
+public abstract class PurescriptStatementImpl extends ASTWrapperPsiElement implements PurescriptStatement {
 
-  public PurescriptDepurescriptFileImpl(@NotNull ASTNode node) {
+  public PurescriptStatementImpl(@NotNull ASTNode node) {
     super(node);
   }
 
   public void accept(@NotNull PurescriptVisitor visitor) {
-    visitor.visitDepurescriptFile(this);
+    visitor.visitStatement(this);
   }
 
   @Override
   public void accept(@NotNull PsiElementVisitor visitor) {
     if (visitor instanceof PurescriptVisitor) accept((PurescriptVisitor)visitor);
     else super.accept(visitor);
-  }
-
-  @Override
-  @NotNull
-  public PurescriptDeclarations getDeclarations() {
-    return findNotNullChildByClass(PurescriptDeclarations.class);
-  }
-
-  @Override
-  @Nullable
-  public PurescriptExports getExports() {
-    return findChildByClass(PurescriptExports.class);
-  }
-
-  @Override
-  @NotNull
-  public PurescriptImports getImports() {
-    return findNotNullChildByClass(PurescriptImports.class);
-  }
-
-  @Override
-  @NotNull
-  public PurescriptModuleName getModuleName() {
-    return findNotNullChildByClass(PurescriptModuleName.class);
   }
 
 }

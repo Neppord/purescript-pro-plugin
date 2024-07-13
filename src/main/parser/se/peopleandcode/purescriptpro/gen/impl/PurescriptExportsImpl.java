@@ -27,10 +27,4 @@ public class PurescriptExportsImpl extends ASTWrapperPsiElement implements Pures
     else super.accept(visitor);
   }
 
-  @Override
-  @NotNull
-  public List<PurescriptExport> getExportList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptExport.class);
-  }
-
 }

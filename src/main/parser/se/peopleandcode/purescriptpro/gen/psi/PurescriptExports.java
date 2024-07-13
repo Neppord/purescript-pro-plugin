@@ -7,7 +7,4 @@ import com.intellij.psi.PsiElement;
 
 public interface PurescriptExports extends PsiElement {
 
-  @NotNull
-  List<PurescriptExport> getExportList();
-
 }

@@ -8,7 +8,7 @@ import com.intellij.psi.PsiElement;
 public interface PurescriptNewtypeDeclaration extends PsiElement {
 
   @Nullable
-  PurescriptHoleExpression getHoleExpression();
+  PurescriptHoleType getHoleType();
 
   @NotNull
   List<PurescriptIdentifier> getIdentifierList();

@@ -5,12 +5,12 @@ import java.util.List;
 import org.jetbrains.annotations.*;
 import com.intellij.psi.PsiElement;
 
-public interface PurescriptBinderStatement extends PsiElement {
+public interface PurescriptBinderStatement extends PurescriptStatement {
 
   @NotNull
   PurescriptBinder getBinder();
 
-  @NotNull
+  @Nullable
   PurescriptExpression getExpression();
 
   @Nullable

@@ -75,14 +75,13 @@
              LIT_RAW_STRING="regexp:\"\"\"([^\"]|\"[^\"]|\"\"[^\"])*\"\"\""
              LIT_INT="regexp:[0-9]+"
              LIT_NUMBER="regexp:[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?"
-             END="regexp:\n[\t ]*"
            ]
     extends(".*expression")=expression
+    extends(".*statement")=statement
 }
 
-purescript_file ::= "module" module_name [exports] "where" END? imports END? declarations END? ;
-depurescript_file ::= "module" module_name [exports] "where" END? imports END? declarations END? ;
-imports ::= [import_decl (END import_decl)*];
+purescript_file ::= "module" module_name [exports] "where" << set_offside (imports declarations) >> ;
+imports ::= (<<on_offside>> import_decl)*;
 
 import_decl ::= "import" module_name ["hiding"] ("(" import ("," import)* ")")* ("as" module_name)? ;
 import ::= identifier
@@ -91,15 +90,15 @@ import ::= identifier
      | "type" symbol
      | "class" proper_name
      ;
-exports ::= <<lexem "(">> export (<<lexem ",">> export)*<<lexem ")">>;
+exports ::= "(" <<ignore_offside (export ("," export)*) >>")";
 
-export ::=<<lexem (identifier
+export ::= identifier
   | symbol
   | proper_name [data_members]
   | "type" symbol
   | "class" proper_name
   | "module" module_name
-  )>> ;
+  ;
 
 data_members
     ::= "(..)"
@@ -108,7 +107,7 @@ data_members
     ;
 
 
-declarations ::= [decl ["else"] (END decl ["else"])*];
+declarations ::= (<<on_offside>> decl ["else"])*;
 private decl
     ::= data_declaration
     | type_declaration
@@ -218,7 +217,7 @@ private type_atom
   | qualified_symbol
   | string
   | int
-  | hole_expression
+  | hole_Type
   | "(->)"
   | "{" [row] "}"
   | "(" [row | type1 | type_kinded_atom type_hint] ")" ;
@@ -227,12 +226,14 @@ private type_kinded_atom
     | qualified_proper_name
     | qualified_symbol
     | int
-    | hole_expression
+    | hole_Type
     | '{' row '}'
     | '(' row ')'
     | '(' type1 ')'
     | '(' type_kinded_atom type_hint ')'
     ;
+
+hole_Type ::= identifier "?";
 private type_var_binding_plain ::= identifier | "(" value_signature")" ;
 private forall ::= "forall" | "∀" ;
 private type ::= type1 [type_hint]
@@ -246,7 +247,7 @@ private type_var_binding
     | '(' '@' identifier type_hint ')'
     ;
 
-expression ::= type_expression
+expression ::= (type_expression
   | operator_expression
   | backtick_expression
   | minus_expression
@@ -256,7 +257,7 @@ expression ::= type_expression
   | record_update_expression
   | ado_expression
   | do_expression
-  | atom_expression
+  | atom_expression)
   ;
 
 type_expression ::= expression type_hint;
@@ -264,7 +265,8 @@ operator_expression ::= expression (qualified_operator  expression) + ;
 backtick_expression ::= expression "`" expression "`" expression ;
 minus_expression ::= "-"  expression;
 at_expression ::= expression ("@"  type_atom);
-call_expression ::= expression &expression expression ;
+call_expression ::= expression (same_line_or_indented &expression) expression ;
+private recover_block ::= <<check_offside>>
 
 
 
@@ -296,23 +298,34 @@ case_expression ::= case_head case_body { pin=1 };
 case_head ::= 'case' expression (expression_tail)* {pin=1};
 private expression_tail ::= ',' expression {pin=1};
 
-case_body ::= 'of' <<block case_branch+>> {pin=1};
-case_branch ::= indent binder (binder_tail)* (case_branch_body | (guard case_branch_body)+);
+case_body ::= 'of' <<set_offside case_branch+>> {pin=1};
+case_branch ::= (<<on_offside>>) binder (binder_tail)* (case_branch_body | (guard case_branch_body)+);
 private binder_tail ::= "," binder {pin=1};
 case_branch_body ::= "->" expr_where {pin=1};
 
 guard ::= "|" operator_expression ("," operator_expression)* {pin=1} ;
 
 
-do_block ::= "do" <<block do_statements >> {pin=1};
-do_statements ::= do_statement | (indent do_statement)+;
+do_block ::= "do" <<set_offside statement >> {
+  pin=1
+  recoverWhile=recover_block
+};
+statement ::= let_statement
+  | binder_statement
+  | expression_statement
+  | compound_statement
+  ;
 
-do_statement ::= let_statement | binder_statement | expression ;
-let_statement ::= "let" let_binding* {pin=1};
-binder_statement ::= possibly_typed_binder "<-" expression;
+compound_statement ::= statement (<<on_offside>> &statement) statement;
+let_statement ::= "let" <<set_offside (<<on_offside>> let_binding)+ >> {
+  pin=1
+  recoverWhile=recover_block
+};
+binder_statement ::= possibly_typed_binder "<-" expression {pin=2};
+expression_statement ::= expression ;
 
 
-private ado_block ::= "ado" do_statements {pin=1};
+private ado_block ::= "ado" (<<on_offside>> statement)+ {pin=1};
 
 record_update_expression ::= expression record_update;
 private record_update ::= "{" record_update_or_lable ("," record_update_or_lable)* "}";
@@ -328,7 +341,7 @@ private accessor_expression ::= atom_expression ("." label)*;
 
 
 private atom_expression
-  ::=wildcard_expression
+  ::= wildcard_expression
     | hole_expression
     | qualified_identifier_expression
     | qualified_proper_name_expression
@@ -345,6 +358,7 @@ wildcard_expression ::= '_';
 
 
 parenthesis_expression ::= '(' expression ')';
+
 record_expression ::= '{' (record_label ',')* '}';
 array_expression ::= '[' (expression ',')* ']';
 number_expression ::= number;
@@ -358,26 +372,35 @@ private record_label ::= label [("=" | ":") expression];
 
 
 
-identifier ::= <<lexem (LOWER | "as" | "hiding" | "role" | "nominal" | "representational" | "phantom")>> ;
+identifier ::=
+  ( LOWER
+  | "as"
+  | "hiding"
+  | "role"
+  | "nominal"
+  | "representational"
+  | "phantom"
+  )
+;
 qualified_identifier_expression ::= (qualifier)* identifier
 private qualifier ::= UPPER "." {pin=2};
 private symbol ::= SYMBOL | "(..)" ;
-proper_name ::= <<lexem UPPER>> ;
-qualified_proper_name ::=  (qualifier)* proper_name ;
+proper_name ::= UPPER ;
+qualified_proper_name ::= (qualifier)* proper_name ;
 qualified_symbol ::=  (qualifier )* symbol ;
 qualified_operator ::= (qualifier )* op ;
-op ::= <<lexem (OPERATOR | '<=' | '-' | ':')>> ;
-module_name ::= <<lexem UPPER>> (<<lexem".">> <<lexem UPPER>>)*;
-string ::= <<lexem (LIT_RAW_STRING | LIT_STRING)>>;
-char ::= <<lexem LIT_CHAR>>;
-int ::= <<lexem LIT_INT>>;
-number ::= <<lexem (LIT_INT | LIT_NUMBER)>>;
-boolean ::= <<lexem ("true" | "false")>>;
+op ::= (OPERATOR | '<=' | '-' | ':') ;
+module_name ::= UPPER ("." UPPER)*;
+string ::= (LIT_RAW_STRING | LIT_STRING);
+char ::= LIT_CHAR;
+int ::= LIT_INT;
+number ::= (LIT_INT | LIT_NUMBER);
+boolean ::= ("true" | "false");
 hole_expression ::= identifier "?";
 private row ::= row_label (',' row_label)* ['|' type] ;
 private row_label ::= label type_hint ;
-private label
-    ::= <<lexem (LOWER
+private label ::=
+    ( LOWER
     | LIT_STRING
     | LIT_RAW_STRING
     | 'ado'
@@ -410,9 +433,11 @@ private label
     | 'then'
     | 'true'
     | 'type'
-    | 'where')>>
+    | 'where'
+    )
     ;
 type_hint ::= "::" type { pin=1 };
-
-private meta lexem ::= <<larger_indent END>> <<p>> ;
-private indent ::= <<equal_indent END>>
+private same_line_or_indented ::= <<check_offside>> {
+  name="same line or indented"
+  pin=1
+};

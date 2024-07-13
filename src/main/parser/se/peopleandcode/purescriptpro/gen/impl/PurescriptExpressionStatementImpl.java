@@ -8,17 +8,17 @@ import com.intellij.psi.PsiElement;
 import com.intellij.psi.PsiElementVisitor;
 import com.intellij.psi.util.PsiTreeUtil;
 import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
-import com.intellij.extapi.psi.ASTWrapperPsiElement;
 import se.peopleandcode.purescriptpro.gen.psi.*;
 
-public class PurescriptDoStatementImpl extends ASTWrapperPsiElement implements PurescriptDoStatement {
+public class PurescriptExpressionStatementImpl extends PurescriptStatementImpl implements PurescriptExpressionStatement {
 
-  public PurescriptDoStatementImpl(@NotNull ASTNode node) {
+  public PurescriptExpressionStatementImpl(@NotNull ASTNode node) {
     super(node);
   }
 
+  @Override
   public void accept(@NotNull PurescriptVisitor visitor) {
-    visitor.visitDoStatement(this);
+    visitor.visitExpressionStatement(this);
   }
 
   @Override
@@ -28,21 +28,9 @@ public class PurescriptDoStatementImpl extends ASTWrapperPsiElement implements P
   }
 
   @Override
-  @Nullable
-  public PurescriptBinderStatement getBinderStatement() {
-    return findChildByClass(PurescriptBinderStatement.class);
-  }
-
-  @Override
-  @Nullable
+  @NotNull
   public PurescriptExpression getExpression() {
-    return findChildByClass(PurescriptExpression.class);
-  }
-
-  @Override
-  @Nullable
-  public PurescriptLetStatement getLetStatement() {
-    return findChildByClass(PurescriptLetStatement.class);
+    return findNotNullChildByClass(PurescriptExpression.class);
   }
 
 }

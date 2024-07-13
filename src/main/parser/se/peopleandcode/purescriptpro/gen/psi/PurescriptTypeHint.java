@@ -8,7 +8,7 @@ import com.intellij.psi.PsiElement;
 public interface PurescriptTypeHint extends PsiElement {
 
   @NotNull
-  List<PurescriptHoleExpression> getHoleExpressionList();
+  List<PurescriptHoleType> getHoleTypeList();
 
   @NotNull
   List<PurescriptIdentifier> getIdentifierList();

@@ -5,11 +5,10 @@ import com.intellij.lang.ASTNode
 import com.intellij.lang.tree.util.children
 import com.intellij.psi.TokenType.WHITE_SPACE
 import com.intellij.psi.formatter.common.AbstractBlock
-import se.peopleandcode.purescriptpro.gen.PurescriptTokens.END
 import se.peopleandcode.purescriptpro.gen.psi.PurescriptCaseBody
 import se.peopleandcode.purescriptpro.gen.psi.PurescriptCaseBranch
-import se.peopleandcode.purescriptpro.gen.psi.PurescriptDoStatement
-import se.peopleandcode.purescriptpro.gen.psi.PurescriptDoStatements
+import se.peopleandcode.purescriptpro.gen.psi.PurescriptDoBlock
+import se.peopleandcode.purescriptpro.gen.psi.PurescriptStatement
 
 class PurescriptBlock(private val node: ASTNode, private val spacingBuilder: SpacingBuilder) :
     AbstractBlock(node, null, null) {
@@ -21,14 +20,14 @@ class PurescriptBlock(private val node: ASTNode, private val spacingBuilder: Spa
 
     override fun buildChildren(): MutableList<Block> = node
         .children()
-        .filter { it.elementType !in arrayOf(END, WHITE_SPACE) }
+        .filter { it.elementType !in arrayOf(WHITE_SPACE) }
         .map { PurescriptBlock(it, spacingBuilder) }
         .toMutableList()
 
 
     override fun getIndent(): Indent? = when (node.psi) {
         is PurescriptCaseBranch,
-        is PurescriptDoStatement
+        is PurescriptStatement
         -> Indent.getNormalIndent()
 
         else -> Indent.getNoneIndent()
@@ -40,7 +39,7 @@ class PurescriptBlock(private val node: ASTNode, private val spacingBuilder: Spa
     override fun getChildIndent(): Indent? {
         return when (node.psi) {
             is PurescriptCaseBody,
-            is PurescriptDoStatements
+            is PurescriptDoBlock
             -> Indent.getNormalIndent()
 
             else -> Indent.getNoneIndent()
