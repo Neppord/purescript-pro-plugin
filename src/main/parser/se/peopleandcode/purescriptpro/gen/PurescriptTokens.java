@@ -92,6 +92,7 @@ public interface PurescriptTokens {
 
   IElementType ADO = new PurescriptTokenType("ado");
   IElementType AS = new PurescriptTokenType("as");
+  IElementType AT = new PurescriptTokenType("@");
   IElementType BACKSLASH = new PurescriptTokenType("\\\\");
   IElementType CASE = new PurescriptTokenType("case");
   IElementType CHAR = new PurescriptTokenType("CHAR");
@@ -123,19 +124,18 @@ public interface PurescriptTokens {
   IElementType INT = new PurescriptTokenType("INT");
   IElementType LEFT_ARROW = new PurescriptTokenType("<-");
   IElementType LEFT_BRACE = new PurescriptTokenType("{");
+  IElementType LEFT_FAT_ARROW = new PurescriptTokenType("<=");
   IElementType LEFT_PAREN = new PurescriptTokenType("(");
   IElementType LEFT_SQUARE = new PurescriptTokenType("[");
   IElementType LET = new PurescriptTokenType("let");
   IElementType LOWER = new PurescriptTokenType("LOWER");
+  IElementType MINUS = new PurescriptTokenType("-");
   IElementType MODULE = new PurescriptTokenType("module");
   IElementType NEWTYPE = new PurescriptTokenType("newtype");
   IElementType NOMINAL = new PurescriptTokenType("nominal");
   IElementType NUMBER = new PurescriptTokenType("NUMBER");
   IElementType OF = new PurescriptTokenType("of");
   IElementType OPERATOR = new PurescriptTokenType("OPERATOR");
-  IElementType OPERATOR_AT = new PurescriptTokenType("@");
-  IElementType OPERATOR_LEFT_FAT_ARROW = new PurescriptTokenType("OPERATOR_LEFT_FAT_ARROW");
-  IElementType OPERATOR_MINUS = new PurescriptTokenType("-");
   IElementType PHANTOM = new PurescriptTokenType("phantom");
   IElementType PIPE = new PurescriptTokenType("|");
   IElementType RAW_STRING = new PurescriptTokenType("RAW_STRING");

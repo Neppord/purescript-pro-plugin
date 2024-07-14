@@ -225,7 +225,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     if (!recursion_guard_(builder_, level_, "binder2_1")) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_);
-    result_ = consumeToken(builder_, OPERATOR_MINUS);
+    result_ = consumeToken(builder_, MINUS);
     result_ = result_ && number(builder_, level_ + 1);
     exit_section_(builder_, marker_, null, result_);
     return result_;
@@ -283,7 +283,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     if (!recursion_guard_(builder_, level_, "binder_atom_1_1_0")) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_);
-    result_ = consumeToken(builder_, OPERATOR_AT);
+    result_ = consumeToken(builder_, AT);
     result_ = result_ && binder_atom(builder_, level_ + 1);
     exit_section_(builder_, marker_, null, result_);
     return result_;
@@ -527,8 +527,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     if (!recursion_guard_(builder_, level_, "class_declaration_1_0")) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_);
-    result_ = consumeToken(builder_, CONSTRINTS);
-    result_ = result_ && consumeToken(builder_, "<=");
+    result_ = consumeTokens(builder_, 0, CONSTRINTS, LEFT_FAT_ARROW);
     exit_section_(builder_, marker_, null, result_);
     return result_;
   }
@@ -1767,8 +1766,8 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     boolean result_;
     Marker marker_ = enter_section_(builder_, level_, _NONE_, OP, "<op>");
     result_ = consumeToken(builder_, OPERATOR);
-    if (!result_) result_ = consumeToken(builder_, "<=");
-    if (!result_) result_ = consumeToken(builder_, OPERATOR_MINUS);
+    if (!result_) result_ = consumeToken(builder_, LEFT_FAT_ARROW);
+    if (!result_) result_ = consumeToken(builder_, MINUS);
     if (!result_) result_ = consumeToken(builder_, COLON);
     exit_section_(builder_, level_, marker_, result_, false, null);
     return result_;
@@ -2534,7 +2533,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     if (!recursion_guard_(builder_, level_, "type4")) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_);
-    result_ = parseTokens(builder_, 0, OPERATOR_MINUS, INT);
+    result_ = parseTokens(builder_, 0, MINUS, INT);
     if (!result_) result_ = type4_1(builder_, level_ + 1);
     exit_section_(builder_, marker_, null, result_);
     return result_;
@@ -2840,7 +2839,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     if (!recursion_guard_(builder_, level_, "type_var_binding_1")) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_);
-    result_ = consumeToken(builder_, OPERATOR_AT);
+    result_ = consumeToken(builder_, AT);
     result_ = result_ && identifier(builder_, level_ + 1);
     exit_section_(builder_, marker_, null, result_);
     return result_;
@@ -2864,7 +2863,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     if (!recursion_guard_(builder_, level_, "type_var_binding_3")) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_);
-    result_ = consumeTokens(builder_, 0, LEFT_PAREN, OPERATOR_AT);
+    result_ = consumeTokens(builder_, 0, LEFT_PAREN, AT);
     result_ = result_ && identifier(builder_, level_ + 1);
     result_ = result_ && type_hint(builder_, level_ + 1);
     result_ = result_ && consumeToken(builder_, RIGHT_PAREN);
@@ -3093,10 +3092,10 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
 
   public static boolean minus_expression(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "minus_expression")) return false;
-    if (!nextTokenIsSmart(builder_, OPERATOR_MINUS)) return false;
+    if (!nextTokenIsSmart(builder_, MINUS)) return false;
     boolean result_, pinned_;
     Marker marker_ = enter_section_(builder_, level_, _NONE_, null);
-    result_ = consumeTokenSmart(builder_, OPERATOR_MINUS);
+    result_ = consumeTokenSmart(builder_, MINUS);
     pinned_ = result_;
     result_ = pinned_ && expression(builder_, level_, 3);
     exit_section_(builder_, level_, marker_, MINUS_EXPRESSION, result_, pinned_, null);
@@ -3108,7 +3107,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     if (!recursion_guard_(builder_, level_, "at_expression_0")) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_);
-    result_ = consumeTokenSmart(builder_, OPERATOR_AT);
+    result_ = consumeTokenSmart(builder_, AT);
     result_ = result_ && type_atom(builder_, level_ + 1);
     exit_section_(builder_, marker_, null, result_);
     return result_;

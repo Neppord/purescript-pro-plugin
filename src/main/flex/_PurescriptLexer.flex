@@ -30,7 +30,6 @@ import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
 EOL=\R
 WHITE_SPACE=\s+
 
-OPERATOR_LEFT_FAT_ARROW=<=
 LOWER=[a-z][a-zA-Z0-9_]*
 UPPER=[A-Z][a-zA-Z0-9_]*
 SYMBOL=\([!#$%&*+./<=>?@\^|-~]+\)
@@ -43,76 +42,76 @@ NUMBER=[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?
 
 %%
 <YYINITIAL> {
-  {WHITE_SPACE}                   { return WHITE_SPACE; }
+  {WHITE_SPACE}            { return WHITE_SPACE; }
 
-  "("                             { return LEFT_PAREN; }
-  ")"                             { return RIGHT_PAREN; }
-  "{"                             { return LEFT_BRACE; }
-  "}"                             { return RIGHT_BRACE; }
-  "["                             { return LEFT_SQUARE; }
-  "]"                             { return RIGHT_SQUARE; }
-  "<-"                            { return LEFT_ARROW; }
-  "->"                            { return RIGHT_ARROW; }
-  "=>"                            { return RIGHT_FAT_ARROW; }
-  ":"                             { return COLON; }
-  "::"                            { return DOUBLE_COLON; }
-  "="                             { return EQUALS; }
-  "|"                             { return PIPE; }
-  "`"                             { return TICK; }
-  "."                             { return DOT; }
-  ","                             { return COMMA; }
-  "_"                             { return UNDERSCORE; }
-  "\\"                            { return BACKSLASH; }
-  "-"                             { return OPERATOR_MINUS; }
-  "@"                             { return OPERATOR_AT; }
-  "ado"                           { return ADO; }
-  "as"                            { return AS; }
-  "case"                          { return CASE; }
-  "class"                         { return CLASS; }
-  "data"                          { return DATA; }
-  "derive"                        { return DERIVE; }
-  "do"                            { return DO; }
-  "else"                          { return ELSE; }
-  "false"                         { return FALSE; }
-  "forall"                        { return FORALL; }
-  "∀"                             { return FORALLU; }
-  "foreign"                       { return FOREIGN; }
-  "hiding"                        { return HIDING; }
-  "import"                        { return IMPORT; }
-  "if"                            { return IF; }
-  "in"                            { return IN; }
-  "infix"                         { return INFIX; }
-  "infixl"                        { return INFIXL; }
-  "infixr"                        { return INFIXR; }
-  "instance"                      { return INSTANCE_; }
-  "let"                           { return LET; }
-  "module"                        { return MODULE; }
-  "newtype"                       { return NEWTYPE; }
-  "nominal"                       { return NOMINAL; }
-  "phantom"                       { return PHANTOM; }
-  "of"                            { return OF; }
-  "representational"              { return REPRESENTATIONAL; }
-  "role"                          { return ROLE; }
-  "then"                          { return THEN; }
-  "true"                          { return TRUE; }
-  "type"                          { return TYPE; }
-  "where"                         { return WHERE; }
-  "(->)"                          { return SYMBOL_ARR; }
-  "(..)"                          { return SYMBOL_DOT_DOT; }
-  "fixity"                        { return FIXITY; }
-  "constrints"                    { return CONSTRINTS; }
-  "constraints"                   { return CONSTRAINTS; }
+  "("                      { return LEFT_PAREN; }
+  ")"                      { return RIGHT_PAREN; }
+  "{"                      { return LEFT_BRACE; }
+  "}"                      { return RIGHT_BRACE; }
+  "["                      { return LEFT_SQUARE; }
+  "]"                      { return RIGHT_SQUARE; }
+  "<-"                     { return LEFT_ARROW; }
+  "->"                     { return RIGHT_ARROW; }
+  "<="                     { return LEFT_FAT_ARROW; }
+  "=>"                     { return RIGHT_FAT_ARROW; }
+  ":"                      { return COLON; }
+  "::"                     { return DOUBLE_COLON; }
+  "="                      { return EQUALS; }
+  "|"                      { return PIPE; }
+  "`"                      { return TICK; }
+  "."                      { return DOT; }
+  ","                      { return COMMA; }
+  "_"                      { return UNDERSCORE; }
+  "\\"                     { return BACKSLASH; }
+  "-"                      { return MINUS; }
+  "@"                      { return AT; }
+  "ado"                    { return ADO; }
+  "as"                     { return AS; }
+  "case"                   { return CASE; }
+  "class"                  { return CLASS; }
+  "data"                   { return DATA; }
+  "derive"                 { return DERIVE; }
+  "do"                     { return DO; }
+  "else"                   { return ELSE; }
+  "false"                  { return FALSE; }
+  "forall"                 { return FORALL; }
+  "∀"                      { return FORALLU; }
+  "foreign"                { return FOREIGN; }
+  "hiding"                 { return HIDING; }
+  "import"                 { return IMPORT; }
+  "if"                     { return IF; }
+  "in"                     { return IN; }
+  "infix"                  { return INFIX; }
+  "infixl"                 { return INFIXL; }
+  "infixr"                 { return INFIXR; }
+  "instance"               { return INSTANCE_; }
+  "let"                    { return LET; }
+  "module"                 { return MODULE; }
+  "newtype"                { return NEWTYPE; }
+  "nominal"                { return NOMINAL; }
+  "phantom"                { return PHANTOM; }
+  "of"                     { return OF; }
+  "representational"       { return REPRESENTATIONAL; }
+  "role"                   { return ROLE; }
+  "then"                   { return THEN; }
+  "true"                   { return TRUE; }
+  "type"                   { return TYPE; }
+  "where"                  { return WHERE; }
+  "(->)"                   { return SYMBOL_ARR; }
+  "(..)"                   { return SYMBOL_DOT_DOT; }
+  "fixity"                 { return FIXITY; }
+  "constrints"             { return CONSTRINTS; }
+  "constraints"            { return CONSTRAINTS; }
 
-  {OPERATOR_LEFT_FAT_ARROW}       { return OPERATOR_LEFT_FAT_ARROW; }
-  {LOWER}                         { return LOWER; }
-  {UPPER}                         { return UPPER; }
-  {SYMBOL}                        { return SYMBOL; }
-  {OPERATOR}                      { return OPERATOR; }
-  {CHAR}                          { return CHAR; }
-  {STRING}                        { return STRING; }
-  {RAW_STRING}                    { return RAW_STRING; }
-  {INT}                           { return INT; }
-  {NUMBER}                        { return NUMBER; }
+  {LOWER}                  { return LOWER; }
+  {UPPER}                  { return UPPER; }
+  {SYMBOL}                 { return SYMBOL; }
+  {OPERATOR}               { return OPERATOR; }
+  {CHAR}                   { return CHAR; }
+  {STRING}                 { return STRING; }
+  {RAW_STRING}             { return RAW_STRING; }
+  {INT}                    { return INT; }
+  {NUMBER}                 { return NUMBER; }
 
 }
 

@@ -810,7 +810,7 @@ public class _PurescriptLexer implements FlexLexer {
           // fall through
           case 75: break;
           case 7:
-            { return OPERATOR_MINUS;
+            { return MINUS;
             }
           // fall through
           case 76: break;
@@ -835,7 +835,7 @@ public class _PurescriptLexer implements FlexLexer {
           // fall through
           case 80: break;
           case 12:
-            { return OPERATOR_AT;
+            { return AT;
             }
           // fall through
           case 81: break;
@@ -910,7 +910,7 @@ public class _PurescriptLexer implements FlexLexer {
           // fall through
           case 95: break;
           case 27:
-            { return OPERATOR_LEFT_FAT_ARROW;
+            { return LEFT_FAT_ARROW;
             }
           // fall through
           case 96: break;
