@@ -14,9 +14,6 @@ public interface PurescriptInstanceArguments extends PsiElement {
   List<PurescriptIdentifier> getIdentifierList();
 
   @NotNull
-  List<PurescriptInt> getIntList();
-
-  @NotNull
   List<PurescriptQualifiedOperator> getQualifiedOperatorList();
 
   @NotNull
@@ -24,9 +21,6 @@ public interface PurescriptInstanceArguments extends PsiElement {
 
   @NotNull
   List<PurescriptQualifiedSymbol> getQualifiedSymbolList();
-
-  @NotNull
-  List<PurescriptString> getStringList();
 
   @NotNull
   List<PurescriptTypeHint> getTypeHintList();

@@ -14,16 +14,7 @@ public interface PurescriptBinder extends PsiElement {
   List<PurescriptBinder> getBinderList();
 
   @NotNull
-  List<PurescriptBoolean> getBooleanList();
-
-  @NotNull
-  List<PurescriptChar> getCharList();
-
-  @NotNull
   List<PurescriptIdentifier> getIdentifierList();
-
-  @NotNull
-  List<PurescriptNumber> getNumberList();
 
   @NotNull
   List<PurescriptQualifiedOperator> getQualifiedOperatorList();
@@ -33,9 +24,6 @@ public interface PurescriptBinder extends PsiElement {
 
   @NotNull
   List<PurescriptRecordBinder> getRecordBinderList();
-
-  @NotNull
-  List<PurescriptString> getStringList();
 
   @NotNull
   List<PurescriptTypeHint> getTypeHintList();

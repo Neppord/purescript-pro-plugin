@@ -29,8 +29,8 @@ public class PurescriptImportDeclImpl extends ASTWrapperPsiElement implements Pu
 
   @Override
   @NotNull
-  public List<PurescriptImport> getImportList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptImport.class);
+  public List<PurescriptImportItem> getImportItemList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptImportItem.class);
   }
 
   @Override

@@ -9,82 +9,82 @@ import se.peopleandcode.purescriptpro.gen.PurescriptTokens
 import com.intellij.openapi.editor.DefaultLanguageHighlighterColors as Default
 
 private val declaration = TokenSet.create(
-    PurescriptTokens.TOKEN_BACKSLASH,
-    PurescriptTokens.TOKEN_EQUALS,
-    PurescriptTokens.TOKEN_DOUBLE_COLON,
+    PurescriptTokens.BACKSLASH,
+    PurescriptTokens.EQUALS,
+    PurescriptTokens.DOUBLE_COLON,
 )
 
 private val keywords = TokenSet.create(
-    PurescriptTokens.TOKEN_LOWER_MODULE,
-    PurescriptTokens.TOKEN_LOWER_AS,
-    PurescriptTokens.TOKEN_LOWER_CASE,
-    PurescriptTokens.TOKEN_LOWER_CLASS,
-    PurescriptTokens.TOKEN_LOWER_DATA,
-    PurescriptTokens.TOKEN_LOWER_DO,
-    PurescriptTokens.TOKEN_LOWER_ELSE,
-    PurescriptTokens.TOKEN_LOWER_FOREIGN,
-    PurescriptTokens.TOKEN_LOWER_IF,
-    PurescriptTokens.TOKEN_LOWER_IMPORT,
-    PurescriptTokens.TOKEN_LOWER_IN,
-    PurescriptTokens.TOKEN_LOWER_LET,
-    PurescriptTokens.TOKEN_LOWER_NEWTYPE,
-    PurescriptTokens.TOKEN_LOWER_OF,
-    PurescriptTokens.TOKEN_LOWER_THEN,
-    PurescriptTokens.TOKEN_LOWER_TYPE,
-    PurescriptTokens.TOKEN_LOWER_WHERE,
-    PurescriptTokens.TOKEN_LOWER_TRUE,
-    PurescriptTokens.TOKEN_LOWER_FALSE,
-    PurescriptTokens.TOKEN_LOWER_INSTANCE,
-    PurescriptTokens.TOKEN_LOWER_DERIVE,
-    PurescriptTokens.TOKEN_LOWER_IMPORT,
-    PurescriptTokens.TOKEN_LOWER_HIDING,
-    PurescriptTokens.TOKEN_LOWER_INFIX,
-    PurescriptTokens.TOKEN_LOWER_INFIXL,
-    PurescriptTokens.TOKEN_LOWER_INFIXR,
-    PurescriptTokens.TOKEN_LOWER_FOREIGN,
-    PurescriptTokens.TOKEN_FORALL,
-    PurescriptTokens.TOKEN_FORALLU,
-    PurescriptTokens.TOKEN_LOWER_NOMINAL,
-    PurescriptTokens.TOKEN_LOWER_PHANTOM,
-    PurescriptTokens.TOKEN_LOWER_REPRESENTATIONAL,
-    PurescriptTokens.TOKEN_LOWER_ROLE
+    PurescriptTokens.MODULE,
+    PurescriptTokens.AS,
+    PurescriptTokens.CASE,
+    PurescriptTokens.CLASS,
+    PurescriptTokens.DATA,
+    PurescriptTokens.DO,
+    PurescriptTokens.ELSE,
+    PurescriptTokens.FOREIGN,
+    PurescriptTokens.IF,
+    PurescriptTokens.IMPORT,
+    PurescriptTokens.IN,
+    PurescriptTokens.LET,
+    PurescriptTokens.NEWTYPE,
+    PurescriptTokens.OF,
+    PurescriptTokens.THEN,
+    PurescriptTokens.TYPE,
+    PurescriptTokens.WHERE,
+    PurescriptTokens.TRUE,
+    PurescriptTokens.FALSE,
+    PurescriptTokens.INSTANCE_,
+    PurescriptTokens.DERIVE,
+    PurescriptTokens.IMPORT,
+    PurescriptTokens.HIDING,
+    PurescriptTokens.INFIX,
+    PurescriptTokens.INFIXL,
+    PurescriptTokens.INFIXR,
+    PurescriptTokens.FOREIGN,
+    PurescriptTokens.FORALL,
+    PurescriptTokens.FORALLU,
+    PurescriptTokens.NOMINAL,
+    PurescriptTokens.PHANTOM,
+    PurescriptTokens.REPRESENTATIONAL,
+    PurescriptTokens.ROLE
 )
 
 private val parentheses = TokenSet.create(
-    PurescriptTokens.TOKEN_LEFT_PAREN,
-    PurescriptTokens.TOKEN_RIGHT_PAREN,
+    PurescriptTokens.LEFT_PAREN,
+    PurescriptTokens.RIGHT_PAREN,
 )
 private val braces = TokenSet.create(
-    PurescriptTokens.TOKEN_LEFT_BRACE,
-    PurescriptTokens.TOKEN_RIGHT_BRACE,
+    PurescriptTokens.LEFT_BRACE,
+    PurescriptTokens.RIGHT_BRACE,
 )
 private val brackets = TokenSet.create(
-    PurescriptTokens.TOKEN_LEFT_SQUARE,
-    PurescriptTokens.TOKEN_RIGHT_SQUARE
+    PurescriptTokens.LEFT_SQUARE,
+    PurescriptTokens.RIGHT_SQUARE
 )
 private val operationSigns = TokenSet.create(
     PurescriptTokens.SYMBOL,
-    PurescriptTokens.TOKEN_COLON,
-    PurescriptTokens.TOKEN_DOUBLE_COLON,
-    PurescriptTokens.TOKEN_EQUALS,
-    PurescriptTokens.TOKEN_LEFT_ARROW,
-    PurescriptTokens.TOKEN_OPERATOR_AT,
-    PurescriptTokens.TOKEN_OPERATOR_LEFT_FAT_ARROW,
-    PurescriptTokens.TOKEN_OPERATOR_MINUS,
-    PurescriptTokens.TOKEN_PIPE,
-    PurescriptTokens.TOKEN_RIGHT_ARROW,
-    PurescriptTokens.TOKEN_RIGHT_FAT_ARROW,
+    PurescriptTokens.COLON,
+    PurescriptTokens.DOUBLE_COLON,
+    PurescriptTokens.EQUALS,
+    PurescriptTokens.LEFT_ARROW,
+    PurescriptTokens.OPERATOR_AT,
+    PurescriptTokens.OPERATOR_LEFT_FAT_ARROW,
+    PurescriptTokens.OPERATOR_MINUS,
+    PurescriptTokens.PIPE,
+    PurescriptTokens.RIGHT_ARROW,
+    PurescriptTokens.RIGHT_FAT_ARROW,
 )
 
 private val strings = TokenSet.create(
-    PurescriptTokens.LIT_STRING,
-    PurescriptTokens.LIT_RAW_STRING,
-    PurescriptTokens.LIT_CHAR,
+    PurescriptTokens.STRING,
+    PurescriptTokens.RAW_STRING,
+    PurescriptTokens.CHAR,
 )
 
 private val numbers = TokenSet.create(
-    PurescriptTokens.LIT_NUMBER,
-    PurescriptTokens.LIT_INT,
+    PurescriptTokens.NUMBER,
+    PurescriptTokens.INT,
 )
 class PurescriptSyntaxHighlighter: SyntaxHighlighterBase() {
     override fun getHighlightingLexer(): Lexer = PurescriptLexer()
@@ -92,8 +92,8 @@ class PurescriptSyntaxHighlighter: SyntaxHighlighterBase() {
     override fun getTokenHighlights(tokenType: IElementType?): Array<TextAttributesKey> = when {
         tokenType == PurescriptTokens.LOWER -> arrayOf(Default.IDENTIFIER)
         tokenType == PurescriptTokens.UPPER -> arrayOf(Default.CLASS_NAME)
-        tokenType == PurescriptTokens.TOKEN_DOT -> arrayOf(Default.DOT)
-        tokenType == PurescriptTokens.TOKEN_COMMA -> arrayOf(Default.COMMA)
+        tokenType == PurescriptTokens.DOT -> arrayOf(Default.DOT)
+        tokenType == PurescriptTokens.COMMA -> arrayOf(Default.COMMA)
         keywords.contains(tokenType) -> arrayOf(Default.KEYWORD)
         declaration.contains(tokenType) -> arrayOf(Default.FUNCTION_DECLARATION)
         parentheses.contains(tokenType) -> arrayOf(Default.PARENTHESES)

@@ -41,12 +41,6 @@ public class PurescriptDataDeclarationImpl extends ASTWrapperPsiElement implemen
 
   @Override
   @NotNull
-  public List<PurescriptInt> getIntList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptInt.class);
-  }
-
-  @Override
-  @NotNull
   public List<PurescriptProperName> getProperNameList() {
     return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptProperName.class);
   }
@@ -67,12 +61,6 @@ public class PurescriptDataDeclarationImpl extends ASTWrapperPsiElement implemen
   @NotNull
   public List<PurescriptQualifiedSymbol> getQualifiedSymbolList() {
     return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptQualifiedSymbol.class);
-  }
-
-  @Override
-  @NotNull
-  public List<PurescriptString> getStringList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptString.class);
   }
 
   @Override

@@ -41,12 +41,6 @@ public class PurescriptTypeHintImpl extends ASTWrapperPsiElement implements Pure
 
   @Override
   @NotNull
-  public List<PurescriptInt> getIntList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptInt.class);
-  }
-
-  @Override
-  @NotNull
   public List<PurescriptQualifiedOperator> getQualifiedOperatorList() {
     return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptQualifiedOperator.class);
   }
@@ -61,12 +55,6 @@ public class PurescriptTypeHintImpl extends ASTWrapperPsiElement implements Pure
   @NotNull
   public List<PurescriptQualifiedSymbol> getQualifiedSymbolList() {
     return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptQualifiedSymbol.class);
-  }
-
-  @Override
-  @NotNull
-  public List<PurescriptString> getStringList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptString.class);
   }
 
   @Override

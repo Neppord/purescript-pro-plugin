@@ -29,8 +29,8 @@ public class PurescriptCharExpressionImpl extends PurescriptExpressionImpl imple
 
   @Override
   @NotNull
-  public PurescriptChar getChar() {
-    return findNotNullChildByClass(PurescriptChar.class);
+  public PsiElement getChar() {
+    return findNotNullChildByType(CHAR);
   }
 
 }

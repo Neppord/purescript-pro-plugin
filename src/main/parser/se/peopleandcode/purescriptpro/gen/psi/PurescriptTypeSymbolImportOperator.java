@@ -5,12 +5,9 @@ import java.util.List;
 import org.jetbrains.annotations.*;
 import com.intellij.psi.PsiElement;
 
-public interface PurescriptNumber extends PsiElement {
+public interface PurescriptTypeSymbolImportOperator extends PsiElement {
 
   @Nullable
-  PsiElement getLitInt();
-
-  @Nullable
-  PsiElement getLitNumber();
+  PsiElement getSymbol();
 
 }

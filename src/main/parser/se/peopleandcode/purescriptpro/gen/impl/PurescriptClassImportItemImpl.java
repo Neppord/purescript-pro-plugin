@@ -8,17 +8,17 @@ import com.intellij.psi.PsiElement;
 import com.intellij.psi.PsiElementVisitor;
 import com.intellij.psi.util.PsiTreeUtil;
 import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
-import com.intellij.extapi.psi.ASTWrapperPsiElement;
 import se.peopleandcode.purescriptpro.gen.psi.*;
 
-public class PurescriptIntImpl extends ASTWrapperPsiElement implements PurescriptInt {
+public class PurescriptClassImportItemImpl extends PurescriptImportItemImpl implements PurescriptClassImportItem {
 
-  public PurescriptIntImpl(@NotNull ASTNode node) {
+  public PurescriptClassImportItemImpl(@NotNull ASTNode node) {
     super(node);
   }
 
+  @Override
   public void accept(@NotNull PurescriptVisitor visitor) {
-    visitor.visitInt(this);
+    visitor.visitClassImportItem(this);
   }
 
   @Override
@@ -29,8 +29,8 @@ public class PurescriptIntImpl extends ASTWrapperPsiElement implements Purescrip
 
   @Override
   @NotNull
-  public PsiElement getLitInt() {
-    return findNotNullChildByType(LIT_INT);
+  public PurescriptProperName getProperName() {
+    return findNotNullChildByClass(PurescriptProperName.class);
   }
 
 }

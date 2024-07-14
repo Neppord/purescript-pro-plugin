@@ -7,7 +7,10 @@ import com.intellij.psi.PsiElement;
 
 public interface PurescriptNumberExpression extends PurescriptExpression {
 
-  @NotNull
-  PurescriptNumber getNumber();
+  @Nullable
+  PsiElement getInt();
+
+  @Nullable
+  PsiElement getNumber();
 
 }

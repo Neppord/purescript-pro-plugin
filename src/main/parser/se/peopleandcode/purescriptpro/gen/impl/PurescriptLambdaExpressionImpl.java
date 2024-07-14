@@ -40,18 +40,6 @@ public class PurescriptLambdaExpressionImpl extends PurescriptExpressionImpl imp
   }
 
   @Override
-  @NotNull
-  public List<PurescriptBoolean> getBooleanList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptBoolean.class);
-  }
-
-  @Override
-  @NotNull
-  public List<PurescriptChar> getCharList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptChar.class);
-  }
-
-  @Override
   @Nullable
   public PurescriptExpression getExpression() {
     return findChildByClass(PurescriptExpression.class);
@@ -65,12 +53,6 @@ public class PurescriptLambdaExpressionImpl extends PurescriptExpressionImpl imp
 
   @Override
   @NotNull
-  public List<PurescriptNumber> getNumberList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptNumber.class);
-  }
-
-  @Override
-  @NotNull
   public List<PurescriptQualifiedProperName> getQualifiedProperNameList() {
     return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptQualifiedProperName.class);
   }
@@ -79,12 +61,6 @@ public class PurescriptLambdaExpressionImpl extends PurescriptExpressionImpl imp
   @NotNull
   public List<PurescriptRecordBinder> getRecordBinderList() {
     return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptRecordBinder.class);
-  }
-
-  @Override
-  @NotNull
-  public List<PurescriptString> getStringList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptString.class);
   }
 
   @Override

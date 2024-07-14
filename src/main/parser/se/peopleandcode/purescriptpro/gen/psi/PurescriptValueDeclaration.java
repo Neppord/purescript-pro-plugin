@@ -14,12 +14,6 @@ public interface PurescriptValueDeclaration extends PsiElement {
   List<PurescriptBinder> getBinderList();
 
   @NotNull
-  List<PurescriptBoolean> getBooleanList();
-
-  @NotNull
-  List<PurescriptChar> getCharList();
-
-  @NotNull
   List<PurescriptExpression> getExpressionList();
 
   @NotNull
@@ -29,16 +23,10 @@ public interface PurescriptValueDeclaration extends PsiElement {
   List<PurescriptIdentifier> getIdentifierList();
 
   @NotNull
-  List<PurescriptNumber> getNumberList();
-
-  @NotNull
   List<PurescriptQualifiedProperName> getQualifiedProperNameList();
 
   @NotNull
   List<PurescriptRecordBinder> getRecordBinderList();
-
-  @NotNull
-  List<PurescriptString> getStringList();
 
   @NotNull
   List<PurescriptTypeHint> getTypeHintList();

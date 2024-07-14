@@ -46,12 +46,6 @@ public class PurescriptAtExpressionImpl extends PurescriptExpressionImpl impleme
   }
 
   @Override
-  @Nullable
-  public PurescriptInt getInt() {
-    return findChildByClass(PurescriptInt.class);
-  }
-
-  @Override
   @NotNull
   public List<PurescriptQualifiedOperator> getQualifiedOperatorList() {
     return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptQualifiedOperator.class);
@@ -70,12 +64,6 @@ public class PurescriptAtExpressionImpl extends PurescriptExpressionImpl impleme
   }
 
   @Override
-  @Nullable
-  public PurescriptString getString() {
-    return findChildByClass(PurescriptString.class);
-  }
-
-  @Override
   @NotNull
   public List<PurescriptTypeHint> getTypeHintList() {
     return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptTypeHint.class);
@@ -85,6 +73,24 @@ public class PurescriptAtExpressionImpl extends PurescriptExpressionImpl impleme
   @Nullable
   public PurescriptWildcard getWildcard() {
     return findChildByClass(PurescriptWildcard.class);
+  }
+
+  @Override
+  @Nullable
+  public PsiElement getInt() {
+    return findChildByType(INT);
+  }
+
+  @Override
+  @Nullable
+  public PsiElement getRawString() {
+    return findChildByType(RAW_STRING);
+  }
+
+  @Override
+  @Nullable
+  public PsiElement getString() {
+    return findChildByType(STRING);
   }
 
 }

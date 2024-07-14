@@ -5,6 +5,12 @@ import java.util.List;
 import org.jetbrains.annotations.*;
 import com.intellij.psi.PsiElement;
 
-public interface PurescriptBoolean extends PsiElement {
+public interface PurescriptTypeImportItem extends PurescriptImportItem {
+
+  @Nullable
+  PurescriptDataMembers getDataMembers();
+
+  @NotNull
+  PurescriptProperName getProperName();
 
 }

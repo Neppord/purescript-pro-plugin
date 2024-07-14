@@ -8,6 +8,6 @@ import com.intellij.psi.PsiElement;
 public interface PurescriptCharExpression extends PurescriptExpression {
 
   @NotNull
-  PurescriptChar getChar();
+  PsiElement getChar();
 
 }

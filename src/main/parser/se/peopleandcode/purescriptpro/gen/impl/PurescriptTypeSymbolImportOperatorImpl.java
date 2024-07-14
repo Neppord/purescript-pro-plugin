@@ -11,20 +11,26 @@ import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
 import com.intellij.extapi.psi.ASTWrapperPsiElement;
 import se.peopleandcode.purescriptpro.gen.psi.*;
 
-public class PurescriptBooleanImpl extends ASTWrapperPsiElement implements PurescriptBoolean {
+public class PurescriptTypeSymbolImportOperatorImpl extends ASTWrapperPsiElement implements PurescriptTypeSymbolImportOperator {
 
-  public PurescriptBooleanImpl(@NotNull ASTNode node) {
+  public PurescriptTypeSymbolImportOperatorImpl(@NotNull ASTNode node) {
     super(node);
   }
 
   public void accept(@NotNull PurescriptVisitor visitor) {
-    visitor.visitBoolean(this);
+    visitor.visitTypeSymbolImportOperator(this);
   }
 
   @Override
   public void accept(@NotNull PsiElementVisitor visitor) {
     if (visitor instanceof PurescriptVisitor) accept((PurescriptVisitor)visitor);
     else super.accept(visitor);
+  }
+
+  @Override
+  @Nullable
+  public PsiElement getSymbol() {
+    return findChildByType(SYMBOL);
   }
 
 }

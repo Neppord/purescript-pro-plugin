@@ -7,7 +7,4 @@ import com.intellij.psi.PsiElement;
 
 public interface PurescriptBooleanExpression extends PurescriptExpression {
 
-  @NotNull
-  PurescriptBoolean getBoolean();
-
 }

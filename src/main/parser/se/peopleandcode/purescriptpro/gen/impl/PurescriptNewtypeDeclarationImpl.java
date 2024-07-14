@@ -40,12 +40,6 @@ public class PurescriptNewtypeDeclarationImpl extends ASTWrapperPsiElement imple
   }
 
   @Override
-  @Nullable
-  public PurescriptInt getInt() {
-    return findChildByClass(PurescriptInt.class);
-  }
-
-  @Override
   @NotNull
   public List<PurescriptProperName> getProperNameList() {
     return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptProperName.class);
@@ -70,12 +64,6 @@ public class PurescriptNewtypeDeclarationImpl extends ASTWrapperPsiElement imple
   }
 
   @Override
-  @Nullable
-  public PurescriptString getString() {
-    return findChildByClass(PurescriptString.class);
-  }
-
-  @Override
   @NotNull
   public List<PurescriptTypeHint> getTypeHintList() {
     return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptTypeHint.class);
@@ -91,6 +79,24 @@ public class PurescriptNewtypeDeclarationImpl extends ASTWrapperPsiElement imple
   @Nullable
   public PurescriptWildcard getWildcard() {
     return findChildByClass(PurescriptWildcard.class);
+  }
+
+  @Override
+  @Nullable
+  public PsiElement getInt() {
+    return findChildByType(INT);
+  }
+
+  @Override
+  @Nullable
+  public PsiElement getRawString() {
+    return findChildByType(RAW_STRING);
+  }
+
+  @Override
+  @Nullable
+  public PsiElement getString() {
+    return findChildByType(STRING);
   }
 
 }

@@ -28,9 +28,15 @@ public class PurescriptStringExpressionImpl extends PurescriptExpressionImpl imp
   }
 
   @Override
-  @NotNull
-  public PurescriptString getString() {
-    return findNotNullChildByClass(PurescriptString.class);
+  @Nullable
+  public PsiElement getRawString() {
+    return findChildByType(RAW_STRING);
+  }
+
+  @Override
+  @Nullable
+  public PsiElement getString() {
+    return findChildByType(STRING);
   }
 
 }

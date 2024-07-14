@@ -14,9 +14,6 @@ public interface PurescriptDataDeclaration extends PsiElement {
   List<PurescriptIdentifier> getIdentifierList();
 
   @NotNull
-  List<PurescriptInt> getIntList();
-
-  @NotNull
   List<PurescriptProperName> getProperNameList();
 
   @NotNull
@@ -27,9 +24,6 @@ public interface PurescriptDataDeclaration extends PsiElement {
 
   @NotNull
   List<PurescriptQualifiedSymbol> getQualifiedSymbolList();
-
-  @NotNull
-  List<PurescriptString> getStringList();
 
   @NotNull
   List<PurescriptTypeHint> getTypeHintList();

@@ -10,86 +10,95 @@
     elementTypeClass="se.peopleandcode.purescriptpro.PurescriptElementType"
     tokenTypeClass="se.peopleandcode.purescriptpro.PurescriptTokenType"
     tokens=[
-             TOKEN_LEFT_PAREN="("
-             TOKEN_RIGHT_PAREN=")"
-             TOKEN_LEFT_BRACE="{"
-             TOKEN_RIGHT_BRACE="}"
-             TOKEN_LEFT_SQUARE="["
-             TOKEN_RIGHT_SQUARE="]"
-             TOKEN_LEFT_ARROW="<-"
-             TOKEN_RIGHT_ARROW="->"
-             TOKEN_OPERATOR_LEFT_FAT_ARROW="regexp:<="
-             TOKEN_RIGHT_FAT_ARROW="=>"
-             TOKEN_COLON=":"
-             TOKEN_DOUBLE_COLON="::"
-             TOKEN_EQUALS="="
-             TOKEN_PIPE="|"
-             TOKEN_TICK="`"
-             TOKEN_DOT="."
-             TOKEN_DOT="."
-             TOKEN_COMMA=","
-             TOKEN_UNDERSCORE="_"
-             TOKEN_BACKSLASH="regexp:\\"
-             TOKEN_OPERATOR_MINUS="-"
-             TOKEN_OPERATOR_AT="@"
-             TOKEN_LOWER_ADO="ado"
-             TOKEN_LOWER_AS="as"
-             TOKEN_LOWER_CASE="case"
-             TOKEN_LOWER_CLASS="class"
-             TOKEN_LOWER_DATA="data"
-             TOKEN_LOWER_DERIVE="derive"
-             TOKEN_LOWER_DO="do"
-             TOKEN_LOWER_ELSE="else"
-             TOKEN_LOWER_FALSE="false"
-             TOKEN_FORALL="forall"
-             TOKEN_FORALLU="∀"
-             TOKEN_LOWER_FOREIGN="foreign"
-             TOKEN_LOWER_HIDING="hiding"
-             TOKEN_LOWER_IMPORT="import"
-             TOKEN_LOWER_IF="if"
-             TOKEN_LOWER_IN="in"
-             TOKEN_LOWER_INFIX="infix"
-             TOKEN_LOWER_INFIXL="infixl"
-             TOKEN_LOWER_INFIXR="infixr"
-             TOKEN_LOWER_INSTANCE="instance"
-             TOKEN_LOWER_LET="let"
-             TOKEN_LOWER_MODULE="module"
-             TOKEN_LOWER_NEWTYPE="newtype"
-             TOKEN_LOWER_NOMINAL="nominal"
-             TOKEN_LOWER_PHANTOM="phantom"
-             TOKEN_LOWER_OF="of"
-             TOKEN_LOWER_REPRESENTATIONAL="representational"
-             TOKEN_LOWER_ROLE="role"
-             TOKEN_LOWER_THEN="then"
-             TOKEN_LOWER_TRUE="true"
-             TOKEN_LOWER_TYPE="type"
-             TOKEN_LOWER_WHERE="where"
-             TOKEN_SYMBOL_ARR="regexp:\(->\)"
-             TOKEN_SYMBOL_DOT_DOT="regexp:\(\.\.\)"
+             LEFT_PAREN="("
+             RIGHT_PAREN=")"
+             LEFT_BRACE="{"
+             RIGHT_BRACE="}"
+             LEFT_SQUARE="["
+             RIGHT_SQUARE="]"
+             LEFT_ARROW="<-"
+             RIGHT_ARROW="->"
+             OPERATOR_LEFT_FAT_ARROW="regexp:<="
+             RIGHT_FAT_ARROW="=>"
+             COLON=":"
+             DOUBLE_COLON="::"
+             EQUALS="="
+             PIPE="|"
+             TICK="`"
+             DOT="."
+             DOT="."
+             COMMA=","
+             UNDERSCORE="_"
+             BACKSLASH="regexp:\\"
+             OPERATOR_MINUS="-"
+             OPERATOR_AT="@"
+             ADO="ado"
+             AS="as"
+             CASE="case"
+             CLASS="class"
+             DATA="data"
+             DERIVE="derive"
+             DO="do"
+             ELSE="else"
+             FALSE="false"
+             FORALL="forall"
+             FORALLU="∀"
+             FOREIGN="foreign"
+             HIDING="hiding"
+             IMPORT="import"
+             IF="if"
+             IN="in"
+             INFIX="infix"
+             INFIXL="infixl"
+             INFIXR="infixr"
+             INSTANCE_="instance"
+             LET="let"
+             MODULE="module"
+             NEWTYPE="newtype"
+             NOMINAL="nominal"
+             PHANTOM="phantom"
+             OF="of"
+             REPRESENTATIONAL="representational"
+             ROLE="role"
+             THEN="then"
+             TRUE="true"
+             TYPE="type"
+             WHERE="where"
+             SYMBOL_ARR="regexp:\(->\)"
+             SYMBOL_DOT_DOT="regexp:\(\.\.\)"
              LOWER="regexp:[a-z][a-zA-Z0-9_]*"
              UPPER="regexp:[A-Z][a-zA-Z0-9_]*"
              SYMBOL="regexp:\([!#$%&*+./<=>?@\^|-~]+\)"
              OPERATOR="regexp:[:!#$%&*+./<=>?@\^|-~]+"
-             LIT_CHAR="regexp:'([^'\\\n]|\.)*'"
-             LIT_STRING="regexp:\"([^\"\\\n]|\.)*\""
-             LIT_RAW_STRING="regexp:\"\"\"([^\"]|\"[^\"]|\"\"[^\"])*\"\"\""
-             LIT_INT="regexp:[0-9]+"
-             LIT_NUMBER="regexp:[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?"
+             CHAR="regexp:'([^'\\\n]|\.)*'"
+             STRING="regexp:\"([^\"\\\n]|\.)*\""
+             RAW_STRING="regexp:\"\"\"([^\"]|\"[^\"]|\"\"[^\"])*\"\"\""
+             INT="regexp:[0-9]+"
+             NUMBER="regexp:[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?"
            ]
     extends(".*expression")=expression
     extends(".*statement")=statement
+    extends(".*import_item")=import_item
 }
 
 purescript_file ::= "module" module_name [exports] "where" << set_offside ([imports] declarations) >> ;
 imports ::= (<<on_offside>> import_decl)+;
 
-import_decl ::= "import" module_name ["hiding"] ("(" import ("," import)* ")")* ("as" module_name)? ;
-import ::= identifier
-     | symbol
-     | proper_name [data_members]
-     | "type" symbol
-     | "class" proper_name
+import_decl ::= "import" module_name ["hiding"] ["(" import_item ("," import_item)* ")"] ("as" module_name)? ;
+
+import_item ::= value_import_item
+     | symbol_import_item
+     | type_import_item
+     | type_symbol_import_operator
+     | class_import_item
      ;
+
+type_symbol_import_operator ::= "type" symbol;
+class_import_item ::= "class" proper_name;
+type_import_item ::= proper_name [data_members];
+symbol_import_item ::= symbol;
+value_import_item ::= identifier;
+
 exports ::= "(" <<ignore_offside (export ("," export)*) >>")";
 
 export ::= identifier
@@ -183,7 +192,7 @@ private binder_atom
      |   identifier ["@" binder_atom]
      |   qualified_proper_name
      |   boolean
-     |   char
+     |   CHAR
      |   string
      |   number
      |   array_binder
@@ -216,7 +225,7 @@ private type_atom
   | qualified_proper_name
   | qualified_symbol
   | string
-  | int
+  | INT
   | hole_Type
   | "(->)"
   | "{" [row] "}"
@@ -225,7 +234,7 @@ private type_kinded_atom
     ::= '_'
     | qualified_proper_name
     | qualified_symbol
-    | int
+    | INT
     | hole_Type
     | '{' row '}'
     | '(' row ')'
@@ -239,7 +248,7 @@ private forall ::= "forall" | "∀" ;
 private type ::= type1 [type_hint]
 private type1 ::= (forall type_var_binding+ ".")* type2
 private type2 ::= (type4 qualified_operator)* type4 [("->" |  "=>") type1];
-private type4 ::= '-' int | type_atom+ ;
+private type4 ::= '-' INT | type_atom+ ;
 private type_var_binding
     ::= identifier
     | '@' identifier
@@ -363,7 +372,7 @@ record_expression ::= '{' (record_label ',')* '}';
 array_expression ::= '[' (expression ',')* ']';
 number_expression ::= number;
 string_expression ::= string;
-char_expression ::= char;
+char_expression ::= CHAR;
 boolean_expression ::= boolean;
 symbol_expression ::= qualified_symbol;
 qualified_proper_name_expression ::= qualified_proper_name;
@@ -391,18 +400,16 @@ qualified_symbol ::=  (qualifier )* symbol ;
 qualified_operator ::= (qualifier )* op ;
 op ::= (OPERATOR | '<=' | '-' | ':') ;
 module_name ::= UPPER ("." UPPER)*;
-string ::= (LIT_RAW_STRING | LIT_STRING);
-char ::= LIT_CHAR;
-int ::= LIT_INT;
-number ::= (LIT_INT | LIT_NUMBER);
-boolean ::= ("true" | "false");
+private string ::= RAW_STRING | STRING;
+private number ::= INT | NUMBER;
+private boolean ::= "true" | "false";
 hole_expression ::= identifier "?";
 private row ::= row_label (',' row_label)* ['|' type] ;
 private row_label ::= label type_hint ;
 private label ::=
     ( LOWER
-    | LIT_STRING
-    | LIT_RAW_STRING
+    | STRING
+    | RAW_STRING
     | 'ado'
     | 'as'
     | 'case'

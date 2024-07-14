@@ -27,10 +27,4 @@ public class PurescriptBooleanExpressionImpl extends PurescriptExpressionImpl im
     else super.accept(visitor);
   }
 
-  @Override
-  @NotNull
-  public PurescriptBoolean getBoolean() {
-    return findNotNullChildByClass(PurescriptBoolean.class);
-  }
-
 }

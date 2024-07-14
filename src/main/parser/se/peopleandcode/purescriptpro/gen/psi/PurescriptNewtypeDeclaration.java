@@ -13,9 +13,6 @@ public interface PurescriptNewtypeDeclaration extends PsiElement {
   @NotNull
   List<PurescriptIdentifier> getIdentifierList();
 
-  @Nullable
-  PurescriptInt getInt();
-
   @NotNull
   List<PurescriptProperName> getProperNameList();
 
@@ -28,9 +25,6 @@ public interface PurescriptNewtypeDeclaration extends PsiElement {
   @Nullable
   PurescriptQualifiedSymbol getQualifiedSymbol();
 
-  @Nullable
-  PurescriptString getString();
-
   @NotNull
   List<PurescriptTypeHint> getTypeHintList();
 
@@ -39,5 +33,14 @@ public interface PurescriptNewtypeDeclaration extends PsiElement {
 
   @Nullable
   PurescriptWildcard getWildcard();
+
+  @Nullable
+  PsiElement getInt();
+
+  @Nullable
+  PsiElement getRawString();
+
+  @Nullable
+  PsiElement getString();
 
 }

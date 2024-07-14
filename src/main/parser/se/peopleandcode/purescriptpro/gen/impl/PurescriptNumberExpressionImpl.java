@@ -28,9 +28,15 @@ public class PurescriptNumberExpressionImpl extends PurescriptExpressionImpl imp
   }
 
   @Override
-  @NotNull
-  public PurescriptNumber getNumber() {
-    return findNotNullChildByClass(PurescriptNumber.class);
+  @Nullable
+  public PsiElement getInt() {
+    return findChildByType(INT);
+  }
+
+  @Override
+  @Nullable
+  public PsiElement getNumber() {
+    return findChildByType(NUMBER);
   }
 
 }

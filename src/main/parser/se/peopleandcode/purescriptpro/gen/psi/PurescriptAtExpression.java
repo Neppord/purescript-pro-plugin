@@ -16,9 +16,6 @@ public interface PurescriptAtExpression extends PurescriptExpression {
   @Nullable
   PurescriptIdentifier getIdentifier();
 
-  @Nullable
-  PurescriptInt getInt();
-
   @NotNull
   List<PurescriptQualifiedOperator> getQualifiedOperatorList();
 
@@ -28,13 +25,19 @@ public interface PurescriptAtExpression extends PurescriptExpression {
   @Nullable
   PurescriptQualifiedSymbol getQualifiedSymbol();
 
-  @Nullable
-  PurescriptString getString();
-
   @NotNull
   List<PurescriptTypeHint> getTypeHintList();
 
   @Nullable
   PurescriptWildcard getWildcard();
+
+  @Nullable
+  PsiElement getInt();
+
+  @Nullable
+  PsiElement getRawString();
+
+  @Nullable
+  PsiElement getString();
 
 }
