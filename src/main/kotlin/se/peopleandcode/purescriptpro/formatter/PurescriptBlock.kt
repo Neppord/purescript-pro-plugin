@@ -1,14 +1,14 @@
 package se.peopleandcode.purescriptpro.formatter
 
-import com.intellij.formatting.*
+import com.intellij.formatting.Block
+import com.intellij.formatting.Indent
+import com.intellij.formatting.Spacing
+import com.intellij.formatting.SpacingBuilder
 import com.intellij.lang.ASTNode
 import com.intellij.lang.tree.util.children
 import com.intellij.psi.TokenType.WHITE_SPACE
 import com.intellij.psi.formatter.common.AbstractBlock
-import se.peopleandcode.purescriptpro.gen.psi.PurescriptCaseBody
-import se.peopleandcode.purescriptpro.gen.psi.PurescriptCaseBranch
-import se.peopleandcode.purescriptpro.gen.psi.PurescriptDoBlock
-import se.peopleandcode.purescriptpro.gen.psi.PurescriptStatement
+import se.peopleandcode.purescriptpro.gen.psi.*
 
 class PurescriptBlock(private val node: ASTNode, private val spacingBuilder: SpacingBuilder) :
     AbstractBlock(node, null, null) {
@@ -26,9 +26,21 @@ class PurescriptBlock(private val node: ASTNode, private val spacingBuilder: Spa
 
 
     override fun getIndent(): Indent? = when (node.psi) {
-        is PurescriptCaseBranch,
-        is PurescriptStatement
+        is PurescriptCaseBranch -> Indent.getNormalIndent()
+        is PurescriptLetStatement,
+        is PurescriptExpressionStatement
         -> Indent.getNormalIndent()
+
+        is PurescriptCallExpression -> Indent.getNoneIndent()
+        is PurescriptExpression -> when (node.psi.parent) {
+            is PurescriptExpressionStatement -> Indent.getNoneIndent()
+            else -> Indent.getContinuationWithoutFirstIndent()
+        }
+
+        is PurescriptValueDeclaration -> when (node.psi.parent) {
+            is PurescriptLetStatement -> Indent.getNormalIndent()
+            else -> Indent.getNoneIndent()
+        }
 
         else -> Indent.getNoneIndent()
     }
@@ -39,8 +51,9 @@ class PurescriptBlock(private val node: ASTNode, private val spacingBuilder: Spa
     override fun getChildIndent(): Indent? {
         return when (node.psi) {
             is PurescriptCaseBody,
-            is PurescriptDoBlock
-            -> Indent.getNormalIndent()
+            is PurescriptDoBlock,
+            is PurescriptExpression
+            -> Indent.getNoneIndent()
 
             else -> Indent.getNoneIndent()
         }

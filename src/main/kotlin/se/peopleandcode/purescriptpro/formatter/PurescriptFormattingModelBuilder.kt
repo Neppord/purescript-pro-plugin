@@ -8,11 +8,14 @@ class PurescriptFormattingModelBuilder : FormattingModelBuilder {
     override fun createModel(formattingContext: FormattingContext): FormattingModel {
         val codeStyleSettings = formattingContext.codeStyleSettings
         val spacingBuilder = SpacingBuilder(codeStyleSettings, PurescriptLanguage)
-        spacingBuilder.between(IMPORTS, DECLARATIONS).blankLines(2)
         spacingBuilder.before(IMPORTS).blankLines(1)
+        spacingBuilder.between(IMPORTS, DECLARATIONS).blankLines(2)
+        spacingBuilder.before(DECLARATIONS)
+            .parentDependentLFSpacing(0, 0, false, 1)
         spacingBuilder.between(VALUE_SIGNATURE_DECLARATION, VALUE_DECLARATION)
             .parentDependentLFSpacing(0, 0, false, 0)
-        spacingBuilder.before(VALUE_DECLARATION).blankLines(1)
+        spacingBuilder.before(VALUE_DECLARATION)
+            .parentDependentLFSpacing(1, 1, false, 1)
         spacingBuilder.before(VALUE_SIGNATURE_DECLARATION).blankLines(1)
         return FormattingModelProvider.createFormattingModelForPsiFile(
             formattingContext.containingFile,
