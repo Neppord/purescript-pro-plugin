@@ -38,7 +38,8 @@ public class _PurescriptLexer implements FlexLexer {
   private static final int [] ZZ_CMAP_TOP = zzUnpackcmap_top();
 
   private static final String ZZ_CMAP_TOP_PACKED_0 =
-    "\1\0\1\u0100\1\u0200\35\u0100\1\u0300\u10df\u0100";
+    "\1\0\1\u0100\1\u0200\23\u0100\1\u0300\11\u0100\1\u0400\17\u0100"+
+    "\1\u0500\u10cf\u0100";
 
   private static int [] zzUnpackcmap_top() {
     int [] result = new int[4352];
@@ -66,18 +67,20 @@ public class _PurescriptLexer implements FlexLexer {
   private static final int [] ZZ_CMAP_BLOCKS = zzUnpackcmap_blocks();
 
   private static final String ZZ_CMAP_BLOCKS_PACKED_0 =
-    "\11\0\1\1\1\2\25\0\1\1\1\3\1\4\4\3"+
-    "\1\5\1\6\1\7\1\3\1\10\1\11\1\12\1\13"+
-    "\1\3\12\14\1\15\1\0\1\16\1\17\1\20\1\3"+
-    "\1\21\4\22\1\23\25\22\1\24\1\25\1\26\1\3"+
-    "\1\27\1\30\1\31\1\32\1\33\1\34\1\35\1\36"+
-    "\1\37\1\40\1\41\2\32\1\42\1\43\1\44\1\45"+
-    "\1\46\1\32\1\47\1\50\1\51\1\52\1\53\1\54"+
-    "\1\55\1\56\1\32\1\57\1\60\1\61\1\3\143\0"+
-    "\1\62\u01e3\0\1\63\345\0\1\64\123\0";
+    "\11\0\1\1\1\2\3\1\22\0\1\1\1\3\1\4"+
+    "\4\3\1\5\1\6\1\7\1\3\1\10\1\11\1\12"+
+    "\1\13\1\3\12\14\1\15\1\0\1\16\1\17\1\20"+
+    "\1\3\1\21\4\22\1\23\25\22\1\24\1\25\1\26"+
+    "\1\3\1\27\1\30\1\31\1\32\1\33\1\34\1\35"+
+    "\1\36\1\37\1\40\1\41\2\32\1\42\1\43\1\44"+
+    "\1\45\1\46\1\32\1\47\1\50\1\51\1\52\1\53"+
+    "\1\54\1\55\1\56\1\32\1\57\1\60\1\61\1\3"+
+    "\6\0\1\1\32\0\1\1\101\0\1\62\u01e3\0\1\63"+
+    "\271\0\1\1\177\0\13\1\35\0\2\1\5\0\1\1"+
+    "\57\0\1\1\114\0\1\64\123\0\1\1\377\0";
 
   private static int [] zzUnpackcmap_blocks() {
-    int [] result = new int[1024];
+    int [] result = new int[1536];
     int offset = 0;
     offset = zzUnpackcmap_blocks(ZZ_CMAP_BLOCKS_PACKED_0, offset, result);
     return result;
