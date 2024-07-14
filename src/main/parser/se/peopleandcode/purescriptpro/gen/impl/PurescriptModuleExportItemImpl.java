@@ -8,17 +8,17 @@ import com.intellij.psi.PsiElement;
 import com.intellij.psi.PsiElementVisitor;
 import com.intellij.psi.util.PsiTreeUtil;
 import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
-import com.intellij.extapi.psi.ASTWrapperPsiElement;
 import se.peopleandcode.purescriptpro.gen.psi.*;
 
-public class PurescriptTypeSymbolImportOperatorImpl extends ASTWrapperPsiElement implements PurescriptTypeSymbolImportOperator {
+public class PurescriptModuleExportItemImpl extends PurescriptExportItemImpl implements PurescriptModuleExportItem {
 
-  public PurescriptTypeSymbolImportOperatorImpl(@NotNull ASTNode node) {
+  public PurescriptModuleExportItemImpl(@NotNull ASTNode node) {
     super(node);
   }
 
+  @Override
   public void accept(@NotNull PurescriptVisitor visitor) {
-    visitor.visitTypeSymbolImportOperator(this);
+    visitor.visitModuleExportItem(this);
   }
 
   @Override
@@ -28,9 +28,9 @@ public class PurescriptTypeSymbolImportOperatorImpl extends ASTWrapperPsiElement
   }
 
   @Override
-  @Nullable
-  public PsiElement getSymbol() {
-    return findChildByType(SYMBOL);
+  @NotNull
+  public PurescriptModuleName getModuleName() {
+    return findNotNullChildByClass(PurescriptModuleName.class);
   }
 
 }

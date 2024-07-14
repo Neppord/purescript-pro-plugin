@@ -5,9 +5,12 @@ import java.util.List;
 import org.jetbrains.annotations.*;
 import com.intellij.psi.PsiElement;
 
-public interface PurescriptDataMembers extends PsiElement {
+public interface PurescriptTypeExportItem extends PurescriptExportItem {
+
+  @Nullable
+  PurescriptConstructors getConstructors();
 
   @NotNull
-  List<PurescriptProperName> getProperNameList();
+  PurescriptProperName getProperName();
 
 }

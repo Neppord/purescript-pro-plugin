@@ -11,7 +11,7 @@ import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
 import com.intellij.extapi.psi.ASTWrapperPsiElement;
 import se.peopleandcode.purescriptpro.gen.psi.*;
 
-public class PurescriptImportItemImpl extends ASTWrapperPsiElement implements PurescriptImportItem {
+public abstract class PurescriptImportItemImpl extends ASTWrapperPsiElement implements PurescriptImportItem {
 
   public PurescriptImportItemImpl(@NotNull ASTNode node) {
     super(node);
@@ -25,12 +25,6 @@ public class PurescriptImportItemImpl extends ASTWrapperPsiElement implements Pu
   public void accept(@NotNull PsiElementVisitor visitor) {
     if (visitor instanceof PurescriptVisitor) accept((PurescriptVisitor)visitor);
     else super.accept(visitor);
-  }
-
-  @Override
-  @Nullable
-  public PurescriptTypeSymbolImportOperator getTypeSymbolImportOperator() {
-    return findChildByClass(PurescriptTypeSymbolImportOperator.class);
   }
 
 }

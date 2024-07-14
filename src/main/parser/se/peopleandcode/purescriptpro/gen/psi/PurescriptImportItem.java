@@ -7,7 +7,4 @@ import com.intellij.psi.PsiElement;
 
 public interface PurescriptImportItem extends PsiElement {
 
-  @Nullable
-  PurescriptTypeSymbolImportOperator getTypeSymbolImportOperator();
-
 }

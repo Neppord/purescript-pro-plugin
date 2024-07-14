@@ -78,41 +78,55 @@
     extends(".*expression")=expression
     extends(".*statement")=statement
     extends(".*import_item")=import_item
+    extends(".*export_item")=export_item
+    extends(".*constructors")=constructors
 }
 
-purescript_file ::= "module" module_name [exports] "where" << set_offside ([imports] declarations) >> ;
+purescript_file ::= module_head module_body ;
+
+
+private module_head ::= "module" module_name [exports] "where";
+
+exports ::= "(" <<ignore_offside (export_item ("," export_item)*) >>")";
+export_item ::= value_export_item
+  | symbol_export_item
+  | type_export_item
+  | type_symbol_export_item
+  | class_export_item
+  | module_export_item
+  ;
+value_export_item ::= identifier;
+symbol_export_item ::= symbol;
+type_export_item ::= proper_name [constructors];
+type_symbol_export_item ::= "type" symbol;
+class_export_item ::= "class" proper_name;
+module_export_item ::= "module" module_name;
+
+
+private module_body ::= << set_offside ([imports] declarations) >>;
+
 imports ::= (<<on_offside>> import_decl)+;
-
-import_decl ::= "import" module_name ["hiding"] ["(" import_item ("," import_item)* ")"] ("as" module_name)? ;
-
+import_decl ::= "import" module_name ["hiding"] [import_item_list] [alias] ;
+private alias ::= "as" module_name;
+private import_item_list ::= "(" import_item ("," import_item)* ")";
 import_item ::= value_import_item
      | symbol_import_item
      | type_import_item
-     | type_symbol_import_operator
+     | type_symbol_import_item
      | class_import_item
      ;
-
-type_symbol_import_operator ::= "type" symbol;
+type_symbol_import_item ::= "type" symbol;
 class_import_item ::= "class" proper_name;
-type_import_item ::= proper_name [data_members];
+type_import_item ::= proper_name [constructors];
 symbol_import_item ::= symbol;
 value_import_item ::= identifier;
 
-exports ::= "(" <<ignore_offside (export ("," export)*) >>")";
+constructors ::= all_constructors | no_constructors | some_constructors ;
+some_constructors ::= "(" proper_name ("," proper_name )* ")";
+all_constructors ::= "(..)";
+no_constructors ::= "(" ")";
 
-export ::= identifier
-  | symbol
-  | proper_name [data_members]
-  | "type" symbol
-  | "class" proper_name
-  | "module" module_name
-  ;
 
-data_members
-    ::= "(..)"
-    | "(" ")"
-    | "(" proper_name ("," proper_name )* ")"
-    ;
 
 
 declarations ::= (<<on_offside>> decl ["else"])*;
@@ -380,16 +394,15 @@ private record_label ::= label [("=" | ":") expression];
 
 
 
-identifier ::=
-  ( LOWER
+identifier
+  ::= LOWER
   | "as"
   | "hiding"
   | "role"
   | "nominal"
   | "representational"
   | "phantom"
-  )
-;
+  ;
 qualified_identifier_expression ::= (qualifier)* identifier
 private qualifier ::= UPPER "." {pin=2};
 private symbol ::= SYMBOL | "(..)" ;

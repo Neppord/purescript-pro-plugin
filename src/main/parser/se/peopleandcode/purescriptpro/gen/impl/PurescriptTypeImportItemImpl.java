@@ -29,8 +29,8 @@ public class PurescriptTypeImportItemImpl extends PurescriptImportItemImpl imple
 
   @Override
   @Nullable
-  public PurescriptDataMembers getDataMembers() {
-    return findChildByClass(PurescriptDataMembers.class);
+  public PurescriptConstructors getConstructors() {
+    return findChildByClass(PurescriptConstructors.class);
   }
 
   @Override
