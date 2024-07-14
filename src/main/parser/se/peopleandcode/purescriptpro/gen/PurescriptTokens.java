@@ -92,7 +92,7 @@ public interface PurescriptTokens {
 
   IElementType ADO = new PurescriptTokenType("ado");
   IElementType AS = new PurescriptTokenType("as");
-  IElementType BACKSLASH = new PurescriptTokenType("BACKSLASH");
+  IElementType BACKSLASH = new PurescriptTokenType("\\\\");
   IElementType CASE = new PurescriptTokenType("case");
   IElementType CHAR = new PurescriptTokenType("CHAR");
   IElementType CLASS = new PurescriptTokenType("class");
@@ -148,8 +148,8 @@ public interface PurescriptTokens {
   IElementType ROLE = new PurescriptTokenType("role");
   IElementType STRING = new PurescriptTokenType("STRING");
   IElementType SYMBOL = new PurescriptTokenType("SYMBOL");
-  IElementType SYMBOL_ARR = new PurescriptTokenType("SYMBOL_ARR");
-  IElementType SYMBOL_DOT_DOT = new PurescriptTokenType("SYMBOL_DOT_DOT");
+  IElementType SYMBOL_ARR = new PurescriptTokenType("(->)");
+  IElementType SYMBOL_DOT_DOT = new PurescriptTokenType("(..)");
   IElementType THEN = new PurescriptTokenType("then");
   IElementType TICK = new PurescriptTokenType("`");
   IElementType TRUE = new PurescriptTokenType("true");

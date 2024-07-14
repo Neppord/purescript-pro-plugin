@@ -31,16 +31,13 @@ EOL=\R
 WHITE_SPACE=\s+
 
 OPERATOR_LEFT_FAT_ARROW=<=
-BACKSLASH=\\
-SYMBOL_ARR=\(->\)
-SYMBOL_DOT_DOT=\(\.\.\)
 LOWER=[a-z][a-zA-Z0-9_]*
 UPPER=[A-Z][a-zA-Z0-9_]*
 SYMBOL=\([!#$%&*+./<=>?@\^|-~]+\)
 OPERATOR=[:!#$%&*+./<=>?@\^|-~]+
-CHAR='([^'\\\n]|\.)*'
-STRING=\"([^\"\\\n]|\.)*\"
-RAW_STRING=\"\"\"([^\"]|\"[^\"]|\"\"[^\"])*\"\"\"
+CHAR='([^'\\\n]|\\['\"\\bnrtf]|\\x[0-9a-fA-F]{2}|\\u[0-9a-fA-F]{4})'
+STRING=\"([^\"\\\n]|\\.)*\"
+RAW_STRING=\"\"\"~\"\"\"
 INT=[0-9]+
 NUMBER=[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?
 
@@ -65,6 +62,7 @@ NUMBER=[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?
   "."                             { return DOT; }
   ","                             { return COMMA; }
   "_"                             { return UNDERSCORE; }
+  "\\"                            { return BACKSLASH; }
   "-"                             { return OPERATOR_MINUS; }
   "@"                             { return OPERATOR_AT; }
   "ado"                           { return ADO; }
@@ -99,14 +97,13 @@ NUMBER=[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?
   "true"                          { return TRUE; }
   "type"                          { return TYPE; }
   "where"                         { return WHERE; }
+  "(->)"                          { return SYMBOL_ARR; }
+  "(..)"                          { return SYMBOL_DOT_DOT; }
   "fixity"                        { return FIXITY; }
   "constrints"                    { return CONSTRINTS; }
   "constraints"                   { return CONSTRAINTS; }
 
   {OPERATOR_LEFT_FAT_ARROW}       { return OPERATOR_LEFT_FAT_ARROW; }
-  {BACKSLASH}                     { return BACKSLASH; }
-  {SYMBOL_ARR}                    { return SYMBOL_ARR; }
-  {SYMBOL_DOT_DOT}                { return SYMBOL_DOT_DOT; }
   {LOWER}                         { return LOWER; }
   {UPPER}                         { return UPPER; }
   {SYMBOL}                        { return SYMBOL; }
