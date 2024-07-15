@@ -29,80 +29,8 @@ public class PurescriptDeclarationsImpl extends ASTWrapperPsiElement implements 
 
   @Override
   @NotNull
-  public List<PurescriptClassDeclaration> getClassDeclarationList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptClassDeclaration.class);
-  }
-
-  @Override
-  @NotNull
-  public List<PurescriptDataDeclaration> getDataDeclarationList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptDataDeclaration.class);
-  }
-
-  @Override
-  @NotNull
-  public List<PurescriptDeriveDeclaration> getDeriveDeclarationList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptDeriveDeclaration.class);
-  }
-
-  @Override
-  @NotNull
-  public List<PurescriptDeriveNewTypeDeclaration> getDeriveNewTypeDeclarationList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptDeriveNewTypeDeclaration.class);
-  }
-
-  @Override
-  @NotNull
-  public List<PurescriptForeignImportDataDeclaration> getForeignImportDataDeclarationList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptForeignImportDataDeclaration.class);
-  }
-
-  @Override
-  @NotNull
-  public List<PurescriptForeignImportDeclaration> getForeignImportDeclarationList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptForeignImportDeclaration.class);
-  }
-
-  @Override
-  @NotNull
-  public List<PurescriptInstanceDeclaration> getInstanceDeclarationList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptInstanceDeclaration.class);
-  }
-
-  @Override
-  @NotNull
-  public List<PurescriptNewtypeDeclaration> getNewtypeDeclarationList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptNewtypeDeclaration.class);
-  }
-
-  @Override
-  @NotNull
-  public List<PurescriptProperName> getProperNameList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptProperName.class);
-  }
-
-  @Override
-  @NotNull
-  public List<PurescriptTypeDeclaration> getTypeDeclarationList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptTypeDeclaration.class);
-  }
-
-  @Override
-  @NotNull
-  public List<PurescriptTypeHint> getTypeHintList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptTypeHint.class);
-  }
-
-  @Override
-  @NotNull
-  public List<PurescriptValueDeclaration> getValueDeclarationList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptValueDeclaration.class);
-  }
-
-  @Override
-  @NotNull
-  public List<PurescriptValueSignatureDeclaration> getValueSignatureDeclarationList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptValueSignatureDeclaration.class);
+  public List<PurescriptDeclaration> getDeclarationList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptDeclaration.class);
   }
 
 }

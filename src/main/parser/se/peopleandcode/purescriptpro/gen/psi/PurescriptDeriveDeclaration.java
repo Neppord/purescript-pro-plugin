@@ -5,7 +5,7 @@ import java.util.List;
 import org.jetbrains.annotations.*;
 import com.intellij.psi.PsiElement;
 
-public interface PurescriptDeriveDeclaration extends PsiElement {
+public interface PurescriptDeriveDeclaration extends PurescriptDeclaration {
 
   @NotNull
   PurescriptInstanceHead getInstanceHead();

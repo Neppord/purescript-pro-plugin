@@ -5,7 +5,7 @@ import java.util.List;
 import org.jetbrains.annotations.*;
 import com.intellij.psi.PsiElement;
 
-public interface PurescriptForeignImportDataDeclaration extends PsiElement {
+public interface PurescriptForeignImportDataDeclaration extends PurescriptDeclaration {
 
   @NotNull
   PurescriptProperName getProperName();

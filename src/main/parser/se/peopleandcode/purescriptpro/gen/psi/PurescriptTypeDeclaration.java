@@ -5,7 +5,7 @@ import java.util.List;
 import org.jetbrains.annotations.*;
 import com.intellij.psi.PsiElement;
 
-public interface PurescriptTypeDeclaration extends PsiElement {
+public interface PurescriptTypeDeclaration extends PurescriptDeclaration {
 
   @NotNull
   List<PurescriptHoleType> getHoleTypeList();

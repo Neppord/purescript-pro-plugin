@@ -32,6 +32,8 @@ public interface PurescriptTokens {
   IElementType COMPOUND_STATEMENT = new PurescriptElementType("COMPOUND_STATEMENT");
   IElementType CONSTRUCTORS = new PurescriptElementType("CONSTRUCTORS");
   IElementType DATA_DECLARATION = new PurescriptElementType("DATA_DECLARATION");
+  IElementType DATA_SIGNATURE_DECLARATION = new PurescriptElementType("DATA_SIGNATURE_DECLARATION");
+  IElementType DECLARATION = new PurescriptElementType("DECLARATION");
   IElementType DECLARATIONS = new PurescriptElementType("DECLARATIONS");
   IElementType DERIVE_DECLARATION = new PurescriptElementType("DERIVE_DECLARATION");
   IElementType DERIVE_NEW_TYPE_DECLARATION = new PurescriptElementType("DERIVE_NEW_TYPE_DECLARATION");
@@ -41,6 +43,7 @@ public interface PurescriptTokens {
   IElementType EXPORT_ITEM = new PurescriptElementType("EXPORT_ITEM");
   IElementType EXPRESSION = new PurescriptElementType("EXPRESSION");
   IElementType EXPRESSION_STATEMENT = new PurescriptElementType("EXPRESSION_STATEMENT");
+  IElementType FIXITY_DECLARATION = new PurescriptElementType("FIXITY_DECLARATION");
   IElementType FOREIGN_IMPORT_DATA_DECLARATION = new PurescriptElementType("FOREIGN_IMPORT_DATA_DECLARATION");
   IElementType FOREIGN_IMPORT_DECLARATION = new PurescriptElementType("FOREIGN_IMPORT_DECLARATION");
   IElementType GUARD = new PurescriptElementType("GUARD");
@@ -63,6 +66,7 @@ public interface PurescriptTokens {
   IElementType MODULE_EXPORT_ITEM = new PurescriptElementType("MODULE_EXPORT_ITEM");
   IElementType MODULE_NAME = new PurescriptElementType("MODULE_NAME");
   IElementType NEWTYPE_DECLARATION = new PurescriptElementType("NEWTYPE_DECLARATION");
+  IElementType NEWTYPE_SIGNATURE_DECLARATION = new PurescriptElementType("NEWTYPE_SIGNATURE_DECLARATION");
   IElementType NO_CONSTRUCTORS = new PurescriptElementType("NO_CONSTRUCTORS");
   IElementType NUMBER_EXPRESSION = new PurescriptElementType("NUMBER_EXPRESSION");
   IElementType OP = new PurescriptElementType("OP");
@@ -77,6 +81,7 @@ public interface PurescriptTokens {
   IElementType RECORD_BINDER = new PurescriptElementType("RECORD_BINDER");
   IElementType RECORD_EXPRESSION = new PurescriptElementType("RECORD_EXPRESSION");
   IElementType RECORD_UPDATE_EXPRESSION = new PurescriptElementType("RECORD_UPDATE_EXPRESSION");
+  IElementType ROLE_DECLARATION = new PurescriptElementType("ROLE_DECLARATION");
   IElementType SOME_CONSTRUCTORS = new PurescriptElementType("SOME_CONSTRUCTORS");
   IElementType STATEMENT = new PurescriptElementType("STATEMENT");
   IElementType STRING_EXPRESSION = new PurescriptElementType("STRING_EXPRESSION");
@@ -88,6 +93,7 @@ public interface PurescriptTokens {
   IElementType TYPE_EXPRESSION = new PurescriptElementType("TYPE_EXPRESSION");
   IElementType TYPE_HINT = new PurescriptElementType("TYPE_HINT");
   IElementType TYPE_IMPORT_ITEM = new PurescriptElementType("TYPE_IMPORT_ITEM");
+  IElementType TYPE_SIGNATURE_DECLARATION = new PurescriptElementType("TYPE_SIGNATURE_DECLARATION");
   IElementType TYPE_SYMBOL_EXPORT_ITEM = new PurescriptElementType("TYPE_SYMBOL_EXPORT_ITEM");
   IElementType TYPE_SYMBOL_IMPORT_ITEM = new PurescriptElementType("TYPE_SYMBOL_IMPORT_ITEM");
   IElementType VALUE_DECLARATION = new PurescriptElementType("VALUE_DECLARATION");
@@ -233,6 +239,9 @@ public interface PurescriptTokens {
       else if (type == DATA_DECLARATION) {
         return new PurescriptDataDeclarationImpl(node);
       }
+      else if (type == DATA_SIGNATURE_DECLARATION) {
+        return new PurescriptDataSignatureDeclarationImpl(node);
+      }
       else if (type == DECLARATIONS) {
         return new PurescriptDeclarationsImpl(node);
       }
@@ -253,6 +262,9 @@ public interface PurescriptTokens {
       }
       else if (type == EXPRESSION_STATEMENT) {
         return new PurescriptExpressionStatementImpl(node);
+      }
+      else if (type == FIXITY_DECLARATION) {
+        return new PurescriptFixityDeclarationImpl(node);
       }
       else if (type == FOREIGN_IMPORT_DATA_DECLARATION) {
         return new PurescriptForeignImportDataDeclarationImpl(node);
@@ -317,6 +329,9 @@ public interface PurescriptTokens {
       else if (type == NEWTYPE_DECLARATION) {
         return new PurescriptNewtypeDeclarationImpl(node);
       }
+      else if (type == NEWTYPE_SIGNATURE_DECLARATION) {
+        return new PurescriptNewtypeSignatureDeclarationImpl(node);
+      }
       else if (type == NO_CONSTRUCTORS) {
         return new PurescriptNoConstructorsImpl(node);
       }
@@ -359,6 +374,9 @@ public interface PurescriptTokens {
       else if (type == RECORD_UPDATE_EXPRESSION) {
         return new PurescriptRecordUpdateExpressionImpl(node);
       }
+      else if (type == ROLE_DECLARATION) {
+        return new PurescriptRoleDeclarationImpl(node);
+      }
       else if (type == SOME_CONSTRUCTORS) {
         return new PurescriptSomeConstructorsImpl(node);
       }
@@ -388,6 +406,9 @@ public interface PurescriptTokens {
       }
       else if (type == TYPE_IMPORT_ITEM) {
         return new PurescriptTypeImportItemImpl(node);
+      }
+      else if (type == TYPE_SIGNATURE_DECLARATION) {
+        return new PurescriptTypeSignatureDeclarationImpl(node);
       }
       else if (type == TYPE_SYMBOL_EXPORT_ITEM) {
         return new PurescriptTypeSymbolExportItemImpl(node);

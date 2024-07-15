@@ -43,6 +43,11 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
       TYPE_SYMBOL_IMPORT_ITEM, VALUE_IMPORT_ITEM),
     create_token_set_(CLASS_EXPORT_ITEM, EXPORT_ITEM, MODULE_EXPORT_ITEM, SYMBOL_EXPORT_ITEM,
       TYPE_EXPORT_ITEM, TYPE_SYMBOL_EXPORT_ITEM, VALUE_EXPORT_ITEM),
+    create_token_set_(CLASS_DECLARATION, DATA_DECLARATION, DATA_SIGNATURE_DECLARATION, DECLARATION,
+      DERIVE_DECLARATION, DERIVE_NEW_TYPE_DECLARATION, FIXITY_DECLARATION, FOREIGN_IMPORT_DATA_DECLARATION,
+      FOREIGN_IMPORT_DECLARATION, INSTANCE_DECLARATION, NEWTYPE_DECLARATION, NEWTYPE_SIGNATURE_DECLARATION,
+      ROLE_DECLARATION, TYPE_DECLARATION, TYPE_SIGNATURE_DECLARATION, VALUE_DECLARATION,
+      VALUE_SIGNATURE_DECLARATION),
     create_token_set_(ADO_EXPRESSION, ARRAY_EXPRESSION, AT_EXPRESSION, BACKTICK_EXPRESSION,
       BOOLEAN_EXPRESSION, CALL_EXPRESSION, CASE_EXPRESSION, CHAR_EXPRESSION,
       DO_EXPRESSION, EXPRESSION, HOLE_EXPRESSION, IF_EXPRESSION,
@@ -787,111 +792,62 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // data_declaration
-  //     | type_declaration
-  //     | class_declaration
-  //     | instance_declaration
-  //     | newtype_declaration
-  //     | "data" proper_name type_hint
-  //     | "newtype" proper_name type_hint
-  //     | "type" proper_name type_hint
-  //     | derive_declaration
-  //     | derive_new_type_declaration
-  //     | value_signature_declaration
-  //     | value_declaration
-  //     | fixity
-  //     | foreign_import_declaration
-  //     | foreign_import_data_declaration
-  //     | "type" "role" proper_name role+
-  static boolean decl(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "decl")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_);
-    result_ = data_declaration(builder_, level_ + 1);
-    if (!result_) result_ = type_declaration(builder_, level_ + 1);
-    if (!result_) result_ = class_declaration(builder_, level_ + 1);
-    if (!result_) result_ = instance_declaration(builder_, level_ + 1);
-    if (!result_) result_ = newtype_declaration(builder_, level_ + 1);
-    if (!result_) result_ = decl_5(builder_, level_ + 1);
-    if (!result_) result_ = decl_6(builder_, level_ + 1);
-    if (!result_) result_ = decl_7(builder_, level_ + 1);
-    if (!result_) result_ = derive_declaration(builder_, level_ + 1);
-    if (!result_) result_ = derive_new_type_declaration(builder_, level_ + 1);
-    if (!result_) result_ = value_signature_declaration(builder_, level_ + 1);
-    if (!result_) result_ = value_declaration(builder_, level_ + 1);
-    if (!result_) result_ = consumeToken(builder_, FIXITY);
-    if (!result_) result_ = foreign_import_declaration(builder_, level_ + 1);
-    if (!result_) result_ = foreign_import_data_declaration(builder_, level_ + 1);
-    if (!result_) result_ = decl_15(builder_, level_ + 1);
-    exit_section_(builder_, marker_, null, result_);
-    return result_;
-  }
-
   // "data" proper_name type_hint
-  private static boolean decl_5(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "decl_5")) return false;
+  public static boolean data_signature_declaration(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "data_signature_declaration")) return false;
+    if (!nextTokenIs(builder_, DATA)) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_);
     result_ = consumeToken(builder_, DATA);
     result_ = result_ && proper_name(builder_, level_ + 1);
     result_ = result_ && type_hint(builder_, level_ + 1);
-    exit_section_(builder_, marker_, null, result_);
-    return result_;
-  }
-
-  // "newtype" proper_name type_hint
-  private static boolean decl_6(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "decl_6")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_);
-    result_ = consumeToken(builder_, NEWTYPE);
-    result_ = result_ && proper_name(builder_, level_ + 1);
-    result_ = result_ && type_hint(builder_, level_ + 1);
-    exit_section_(builder_, marker_, null, result_);
-    return result_;
-  }
-
-  // "type" proper_name type_hint
-  private static boolean decl_7(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "decl_7")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_);
-    result_ = consumeToken(builder_, TYPE);
-    result_ = result_ && proper_name(builder_, level_ + 1);
-    result_ = result_ && type_hint(builder_, level_ + 1);
-    exit_section_(builder_, marker_, null, result_);
-    return result_;
-  }
-
-  // "type" "role" proper_name role+
-  private static boolean decl_15(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "decl_15")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_);
-    result_ = consumeTokens(builder_, 0, TYPE, ROLE);
-    result_ = result_ && proper_name(builder_, level_ + 1);
-    result_ = result_ && decl_15_3(builder_, level_ + 1);
-    exit_section_(builder_, marker_, null, result_);
-    return result_;
-  }
-
-  // role+
-  private static boolean decl_15_3(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "decl_15_3")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_);
-    result_ = role(builder_, level_ + 1);
-    while (result_) {
-      int pos_ = current_position_(builder_);
-      if (!role(builder_, level_ + 1)) break;
-      if (!empty_element_parsed_guard_(builder_, "decl_15_3", pos_)) break;
-    }
-    exit_section_(builder_, marker_, null, result_);
+    exit_section_(builder_, marker_, DATA_SIGNATURE_DECLARATION, result_);
     return result_;
   }
 
   /* ********************************************************** */
-  // (<<on_offside>> decl ["else"])*
+  // data_declaration
+  //     | type_declaration
+  //     | class_declaration
+  //     | instance_declaration
+  //     | newtype_declaration
+  //     | data_signature_declaration
+  //     | newtype_signature_declaration
+  //     | type_signature_declaration
+  //     | derive_declaration
+  //     | derive_new_type_declaration
+  //     | value_signature_declaration
+  //     | value_declaration
+  //     | fixity_declaration
+  //     | foreign_import_declaration
+  //     | foreign_import_data_declaration
+  //     | role_declaration
+  public static boolean declaration(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "declaration")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_, level_, _COLLAPSE_, DECLARATION, "<declaration>");
+    result_ = data_declaration(builder_, level_ + 1);
+    if (!result_) result_ = type_declaration(builder_, level_ + 1);
+    if (!result_) result_ = class_declaration(builder_, level_ + 1);
+    if (!result_) result_ = instance_declaration(builder_, level_ + 1);
+    if (!result_) result_ = newtype_declaration(builder_, level_ + 1);
+    if (!result_) result_ = data_signature_declaration(builder_, level_ + 1);
+    if (!result_) result_ = newtype_signature_declaration(builder_, level_ + 1);
+    if (!result_) result_ = type_signature_declaration(builder_, level_ + 1);
+    if (!result_) result_ = derive_declaration(builder_, level_ + 1);
+    if (!result_) result_ = derive_new_type_declaration(builder_, level_ + 1);
+    if (!result_) result_ = value_signature_declaration(builder_, level_ + 1);
+    if (!result_) result_ = value_declaration(builder_, level_ + 1);
+    if (!result_) result_ = fixity_declaration(builder_, level_ + 1);
+    if (!result_) result_ = foreign_import_declaration(builder_, level_ + 1);
+    if (!result_) result_ = foreign_import_data_declaration(builder_, level_ + 1);
+    if (!result_) result_ = role_declaration(builder_, level_ + 1);
+    exit_section_(builder_, level_, marker_, result_, false, null);
+    return result_;
+  }
+
+  /* ********************************************************** */
+  // (<<on_offside>> declaration ["else"])*
   public static boolean declarations(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "declarations")) return false;
     Marker marker_ = enter_section_(builder_, level_, _NONE_, DECLARATIONS, "<declarations>");
@@ -904,13 +860,13 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return true;
   }
 
-  // <<on_offside>> decl ["else"]
+  // <<on_offside>> declaration ["else"]
   private static boolean declarations_0(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "declarations_0")) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_);
     result_ = on_offside(builder_, level_ + 1);
-    result_ = result_ && decl(builder_, level_ + 1);
+    result_ = result_ && declaration(builder_, level_ + 1);
     result_ = result_ && declarations_0_2(builder_, level_ + 1);
     exit_section_(builder_, marker_, null, result_);
     return result_;
@@ -1061,6 +1017,18 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     result_ = result_ && expression(builder_, level_ + 1, -1);
     exit_section_(builder_, level_, marker_, result_, pinned_, null);
     return result_ || pinned_;
+  }
+
+  /* ********************************************************** */
+  // fixity
+  public static boolean fixity_declaration(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "fixity_declaration")) return false;
+    if (!nextTokenIs(builder_, FIXITY)) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = consumeToken(builder_, FIXITY);
+    exit_section_(builder_, marker_, FIXITY_DECLARATION, result_);
+    return result_;
   }
 
   /* ********************************************************** */
@@ -1738,6 +1706,20 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
+  // "newtype" proper_name type_hint
+  public static boolean newtype_signature_declaration(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "newtype_signature_declaration")) return false;
+    if (!nextTokenIs(builder_, NEWTYPE)) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = consumeToken(builder_, NEWTYPE);
+    result_ = result_ && proper_name(builder_, level_ + 1);
+    result_ = result_ && type_hint(builder_, level_ + 1);
+    exit_section_(builder_, marker_, NEWTYPE_SIGNATURE_DECLARATION, result_);
+    return result_;
+  }
+
+  /* ********************************************************** */
   // "(" ")"
   public static boolean no_constructors(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "no_constructors")) return false;
@@ -2270,6 +2252,35 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     result_ = consumeToken(builder_, NOMINAL);
     if (!result_) result_ = consumeToken(builder_, REPRESENTATIONAL);
     if (!result_) result_ = consumeToken(builder_, PHANTOM);
+    return result_;
+  }
+
+  /* ********************************************************** */
+  // "type" "role" proper_name role+
+  public static boolean role_declaration(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "role_declaration")) return false;
+    if (!nextTokenIs(builder_, TYPE)) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = consumeTokens(builder_, 0, TYPE, ROLE);
+    result_ = result_ && proper_name(builder_, level_ + 1);
+    result_ = result_ && role_declaration_3(builder_, level_ + 1);
+    exit_section_(builder_, marker_, ROLE_DECLARATION, result_);
+    return result_;
+  }
+
+  // role+
+  private static boolean role_declaration_3(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "role_declaration_3")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = role(builder_, level_ + 1);
+    while (result_) {
+      int pos_ = current_position_(builder_);
+      if (!role(builder_, level_ + 1)) break;
+      if (!empty_element_parsed_guard_(builder_, "role_declaration_3", pos_)) break;
+    }
+    exit_section_(builder_, marker_, null, result_);
     return result_;
   }
 
@@ -2857,6 +2868,20 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     result_ = result_ && type_hint(builder_, level_ + 1);
     result_ = result_ && consumeToken(builder_, RIGHT_PAREN);
     exit_section_(builder_, marker_, null, result_);
+    return result_;
+  }
+
+  /* ********************************************************** */
+  // "type" proper_name type_hint
+  public static boolean type_signature_declaration(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "type_signature_declaration")) return false;
+    if (!nextTokenIs(builder_, TYPE)) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = consumeToken(builder_, TYPE);
+    result_ = result_ && proper_name(builder_, level_ + 1);
+    result_ = result_ && type_hint(builder_, level_ + 1);
+    exit_section_(builder_, marker_, TYPE_SIGNATURE_DECLARATION, result_);
     return result_;
   }
 

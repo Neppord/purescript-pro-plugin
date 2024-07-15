@@ -5,7 +5,7 @@ import java.util.List;
 import org.jetbrains.annotations.*;
 import com.intellij.psi.PsiElement;
 
-public interface PurescriptValueSignatureDeclaration extends PsiElement {
+public interface PurescriptValueSignatureDeclaration extends PurescriptDeclaration {
 
   @NotNull
   PurescriptValueSignature getValueSignature();

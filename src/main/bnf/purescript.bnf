@@ -80,6 +80,7 @@
     extends(".*import_item")=import_item
     extends(".*export_item")=export_item
     extends(".*constructors")=constructors
+    extends(".*declaration")=declaration
 }
 
 purescript_file ::= module_head module_body ;
@@ -129,31 +130,34 @@ no_constructors ::= "(" ")";
 
 
 
-declarations ::= (<<on_offside>> decl ["else"])*;
-private decl
+declarations ::= (<<on_offside>> declaration ["else"])*;
+declaration
     ::= data_declaration
     | type_declaration
     | class_declaration
     | instance_declaration
     | newtype_declaration
-    | "data" proper_name type_hint
-    | "newtype" proper_name type_hint
-    | "type" proper_name type_hint
+    | data_signature_declaration
+    | newtype_signature_declaration
+    | type_signature_declaration
     | derive_declaration
     | derive_new_type_declaration
     | value_signature_declaration
     | value_declaration
-    | fixity
+    | fixity_declaration
     | foreign_import_declaration
     | foreign_import_data_declaration
-    | "type" "role" proper_name role+
+    | role_declaration
     ;
 
+role_declaration ::= "type" "role" proper_name role+;
+fixity_declaration ::= fixity;
+type_signature_declaration ::= "type" proper_name type_hint;
+newtype_signature_declaration ::= "newtype" proper_name type_hint;
+data_signature_declaration ::= "data" proper_name type_hint;
 foreign_import_data_declaration ::= "foreign" "import" "data" proper_name type_hint;
 foreign_import_declaration ::= "foreign" "import" value_signature;
 value_signature_declaration ::= value_signature;
-
-
 newtype_declaration
   ::= "newtype" proper_name type_var_binding_plain* newtype_body
   {pin=1 }

@@ -8,15 +8,15 @@ import com.intellij.psi.PsiElement;
 import com.intellij.psi.PsiElementVisitor;
 import com.intellij.psi.util.PsiTreeUtil;
 import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
-import com.intellij.extapi.psi.ASTWrapperPsiElement;
 import se.peopleandcode.purescriptpro.gen.psi.*;
 
-public class PurescriptClassDeclarationImpl extends ASTWrapperPsiElement implements PurescriptClassDeclaration {
+public class PurescriptClassDeclarationImpl extends PurescriptDeclarationImpl implements PurescriptClassDeclaration {
 
   public PurescriptClassDeclarationImpl(@NotNull ASTNode node) {
     super(node);
   }
 
+  @Override
   public void accept(@NotNull PurescriptVisitor visitor) {
     visitor.visitClassDeclaration(this);
   }

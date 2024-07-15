@@ -5,7 +5,7 @@ import java.util.List;
 import org.jetbrains.annotations.*;
 import com.intellij.psi.PsiElement;
 
-public interface PurescriptValueDeclaration extends PsiElement {
+public interface PurescriptValueDeclaration extends PurescriptDeclaration {
 
   @NotNull
   List<PurescriptArrayBinder> getArrayBinderList();
