@@ -37,7 +37,6 @@ public interface PurescriptTokens {
   IElementType DECLARATIONS = new PurescriptElementType("DECLARATIONS");
   IElementType DERIVE_DECLARATION = new PurescriptElementType("DERIVE_DECLARATION");
   IElementType DERIVE_NEW_TYPE_DECLARATION = new PurescriptElementType("DERIVE_NEW_TYPE_DECLARATION");
-  IElementType DO_BLOCK = new PurescriptElementType("DO_BLOCK");
   IElementType DO_EXPRESSION = new PurescriptElementType("DO_EXPRESSION");
   IElementType EXPORTS = new PurescriptElementType("EXPORTS");
   IElementType EXPORT_ITEM = new PurescriptElementType("EXPORT_ITEM");
@@ -250,9 +249,6 @@ public interface PurescriptTokens {
       }
       else if (type == DERIVE_NEW_TYPE_DECLARATION) {
         return new PurescriptDeriveNewTypeDeclarationImpl(node);
-      }
-      else if (type == DO_BLOCK) {
-        return new PurescriptDoBlockImpl(node);
       }
       else if (type == DO_EXPRESSION) {
         return new PurescriptDoExpressionImpl(node);

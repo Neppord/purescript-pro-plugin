@@ -907,10 +907,10 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
 
   /* ********************************************************** */
   // "do" <<set_offside statement >>
-  public static boolean do_block(PsiBuilder builder_, int level_) {
+  static boolean do_block(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "do_block")) return false;
     boolean result_, pinned_;
-    Marker marker_ = enter_section_(builder_, level_, _NONE_, DO_BLOCK, "<do block>");
+    Marker marker_ = enter_section_(builder_, level_, _NONE_);
     result_ = consumeToken(builder_, DO);
     pinned_ = result_; // pin = 1
     result_ = result_ && set_offside(builder_, level_ + 1, statement_parser_);

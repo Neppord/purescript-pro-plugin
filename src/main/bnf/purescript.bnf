@@ -332,7 +332,7 @@ case_branch_body ::= "->" expr_where {pin=1};
 guard ::= "|" operator_expression ("," operator_expression)* {pin=1} ;
 
 
-do_block ::= "do" <<set_offside statement >> {
+private do_block ::= "do" <<set_offside statement >> {
   pin=1
   recoverWhile=recover_block
 };

@@ -7,7 +7,4 @@ import com.intellij.psi.PsiElement;
 
 public interface PurescriptDoExpression extends PurescriptExpression {
 
-  @NotNull
-  PurescriptDoBlock getDoBlock();
-
 }

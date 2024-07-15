@@ -115,10 +115,6 @@ public class PurescriptVisitor extends PsiElementVisitor {
     visitDeclaration(o);
   }
 
-  public void visitDoBlock(@NotNull PurescriptDoBlock o) {
-    visitPsiElement(o);
-  }
-
   public void visitDoExpression(@NotNull PurescriptDoExpression o) {
     visitExpression(o);
   }

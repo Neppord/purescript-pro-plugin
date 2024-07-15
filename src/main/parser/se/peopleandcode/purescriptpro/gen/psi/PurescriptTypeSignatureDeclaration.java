@@ -5,6 +5,12 @@ import java.util.List;
 import org.jetbrains.annotations.*;
 import com.intellij.psi.PsiElement;
 
-public interface PurescriptDoBlock extends PsiElement {
+public interface PurescriptTypeSignatureDeclaration extends PurescriptDeclaration {
+
+  @NotNull
+  PurescriptProperName getProperName();
+
+  @NotNull
+  PurescriptTypeHint getTypeHint();
 
 }

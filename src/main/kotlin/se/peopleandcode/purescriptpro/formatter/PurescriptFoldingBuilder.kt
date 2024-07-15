@@ -11,7 +11,7 @@ import com.intellij.psi.PsiElement
 import com.intellij.psi.util.PsiTreeUtil
 import se.peopleandcode.purescriptpro.PurescriptFile
 import se.peopleandcode.purescriptpro.gen.PurescriptTokens.IMPORTS
-import se.peopleandcode.purescriptpro.gen.psi.PurescriptDoBlock
+import se.peopleandcode.purescriptpro.gen.psi.PurescriptDoExpression
 import se.peopleandcode.purescriptpro.gen.psi.PurescriptImports
 
 class PurescriptFoldingBuilder : FoldingBuilderEx() {
@@ -30,7 +30,7 @@ class PurescriptFoldingBuilder : FoldingBuilderEx() {
                         res.add(descriptor)
                     }
                 }
-                is PurescriptDoBlock -> {
+                is PurescriptDoExpression -> {
                     val range = it.textRange
                     val start = range.startOffset + it.text.takeWhitespaces().length
                     val end = range.endOffset

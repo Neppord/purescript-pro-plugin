@@ -11,14 +11,14 @@ import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
 import com.intellij.extapi.psi.ASTWrapperPsiElement;
 import se.peopleandcode.purescriptpro.gen.psi.*;
 
-public class PurescriptDoBlockImpl extends ASTWrapperPsiElement implements PurescriptDoBlock {
+public abstract class PurescriptDeclarationImpl extends ASTWrapperPsiElement implements PurescriptDeclaration {
 
-  public PurescriptDoBlockImpl(@NotNull ASTNode node) {
+  public PurescriptDeclarationImpl(@NotNull ASTNode node) {
     super(node);
   }
 
   public void accept(@NotNull PurescriptVisitor visitor) {
-    visitor.visitDoBlock(this);
+    visitor.visitDeclaration(this);
   }
 
   @Override

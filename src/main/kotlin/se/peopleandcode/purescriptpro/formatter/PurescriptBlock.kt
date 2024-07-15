@@ -8,6 +8,8 @@ import com.intellij.lang.ASTNode
 import com.intellij.lang.tree.util.children
 import com.intellij.psi.TokenType.WHITE_SPACE
 import com.intellij.psi.formatter.common.AbstractBlock
+import com.intellij.psi.util.parents
+import se.peopleandcode.purescriptpro.PurescriptFile
 import se.peopleandcode.purescriptpro.gen.psi.*
 
 class PurescriptBlock(private val node: ASTNode, private val spacingBuilder: SpacingBuilder) :
@@ -25,38 +27,58 @@ class PurescriptBlock(private val node: ASTNode, private val spacingBuilder: Spa
         .toMutableList()
 
 
-    override fun getIndent(): Indent? = when (node.psi) {
-        is PurescriptCaseBranch -> Indent.getNormalIndent()
-        is PurescriptLetStatement,
-        is PurescriptExpressionStatement
-        -> Indent.getNormalIndent()
+    private val psi = node.psi
 
-        is PurescriptCallExpression -> Indent.getNoneIndent()
-        is PurescriptExpression -> when (node.psi.parent) {
-            is PurescriptExpressionStatement -> Indent.getNoneIndent()
-            else -> Indent.getContinuationWithoutFirstIndent()
-        }
+    /**
+     *
+     * -- imports section should have no indent
+     * -- import_decl in imports should have no indent
+     * import Prelude
+     * -- declarations section should have n o indent
+     * -- declaration in declarations should have no indent
+     * x = do
+     *      let y = 1
+     *      let
+     *          z = 1
+     *          u = 1
+     *      i = [1]
+     *      [y]
+     */
+    override fun getIndent(): Indent? = when {
+        psi is PurescriptDeclarations -> Indent.getNoneIndent()
+        psi is PurescriptImports -> Indent.getNoneIndent()
+        psi.parent is PurescriptDeclarations -> Indent.getNoneIndent()
+        psi.parent is PurescriptImports -> Indent.getNoneIndent()
 
-        is PurescriptValueDeclaration -> when (node.psi.parent) {
-            is PurescriptLetStatement -> Indent.getNormalIndent()
-            else -> Indent.getNoneIndent()
-        }
 
-        else -> Indent.getNoneIndent()
+        /*children to blocks like do, let and case should have normal indent*/
+        psi.parent is PurescriptLetStatement && !isLeaf -> Indent.getNormalIndent()
+        /* do expressions have compound statements which is just a grouping of statements
+        * they should not have any indentation to them
+        * */
+        psi is PurescriptCompoundStatement -> Indent.getNoneIndent()
+        psi is PurescriptStatement -> Indent.getNormalIndent()
+
+        /*identifier in itself should not have indentation*/
+        psi is PurescriptIdentifier -> Indent.getNoneIndent()
+
+        /*no indents for expressions for now, this needs tp be last since do_statement is an expression*/
+        psi.parent is PurescriptExpressionStatement -> Indent.getNoneIndent()
+        psi.parent is PurescriptExpression -> Indent.getNoneIndent()
+        else -> null
     }
 
     /**
      * Indention level of new children, without a reformat.
      */
     override fun getChildIndent(): Indent? {
-        return when (node.psi) {
-            is PurescriptCaseBody,
-            is PurescriptDoBlock,
-            is PurescriptExpression
+        return when( psi ) {
+            is PurescriptDeclarations,
+
+            is PurescriptImports,
+            is PurescriptFile
             -> Indent.getNoneIndent()
-
-            else -> Indent.getNoneIndent()
+            else ->Indent.getNormalIndent()
         }
-
     }
 }
