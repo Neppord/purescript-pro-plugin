@@ -10,6 +10,7 @@ import com.intellij.psi.TokenType.WHITE_SPACE
 import com.intellij.psi.formatter.common.AbstractBlock
 import com.intellij.psi.util.parents
 import se.peopleandcode.purescriptpro.PurescriptFile
+import se.peopleandcode.purescriptpro.gen.PurescriptTokens.LOWER
 import se.peopleandcode.purescriptpro.gen.psi.*
 
 class PurescriptBlock(private val node: ASTNode, private val spacingBuilder: SpacingBuilder) :
@@ -49,10 +50,12 @@ class PurescriptBlock(private val node: ASTNode, private val spacingBuilder: Spa
         psi is PurescriptImports -> Indent.getNoneIndent()
         psi.parent is PurescriptDeclarations -> Indent.getNoneIndent()
         psi.parent is PurescriptImports -> Indent.getNoneIndent()
+        psi.parent is PurescriptDeclaration && psi is PurescriptExpression -> Indent.getNormalIndent()
 
 
-        /*children to blocks like do, let and case should have normal indent*/
+        /*children to blocks like do, let, let-in and case should have normal indent*/
         psi.parent is PurescriptLetStatement && !isLeaf -> Indent.getNormalIndent()
+        psi.parent is PurescriptLetExpression && !isLeaf -> Indent.getNormalIndent()
         /* do expressions have compound statements which is just a grouping of statements
         * they should not have any indentation to them
         * */

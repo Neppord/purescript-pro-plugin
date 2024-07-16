@@ -14,8 +14,10 @@ class PurescriptFormattingModelBuilder : FormattingModelBuilder {
             .parentDependentLFSpacing(0, 0, false, 1)
         spacingBuilder.between(VALUE_SIGNATURE_DECLARATION, VALUE_DECLARATION)
             .parentDependentLFSpacing(0, 0, false, 0)
-        spacingBuilder.before(VALUE_DECLARATION)
-            .parentDependentLFSpacing(1, 1, false, 1)
+        spacingBuilder.betweenInside(VALUE_DECLARATION, VALUE_DECLARATION, DECLARATIONS).blankLines(1)
+        spacingBuilder.between(VALUE_DECLARATION, VALUE_SIGNATURE_DECLARATION).blankLines(1)
+        spacingBuilder.between(LET, VALUE_DECLARATION).spaces(1)
+        spacingBuilder.before(VALUE_DECLARATION).spaces(1, true)
         spacingBuilder.before(VALUE_SIGNATURE_DECLARATION).blankLines(1)
         return FormattingModelProvider.createFormattingModelForPsiFile(
             formattingContext.containingFile,
