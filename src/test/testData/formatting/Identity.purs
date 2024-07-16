@@ -2,7 +2,6 @@ module Identity where
 
 import Prelude
 
-
 a = 1
 
 b1 =
@@ -22,17 +21,39 @@ d = do
         y = 2
     x
 
-e =
+e1 =
     let x = 1
     in x
 
-f =
+e1 =
     let
         x = 1
     in x
 
-g =
+e3 =
     let
         x = 1
     in
         x
+
+e4 =
+    let
+        x = 1
+        y = 1
+    in
+        x
+
+f1 = case 1 of
+    _ -> true
+
+f2 = case 1 of
+    _ ->
+        true
+
+f3 =
+    case
+        1,
+        2
+    of
+        1, _ -> false
+        _, _ -> true

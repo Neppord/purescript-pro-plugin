@@ -15,6 +15,7 @@ class LayoutTest : ParsingTestCase("layout", "purs", PurescriptParserDefinition(
     fun testExportsIndented() = doTest(true, true)
     fun testImportAndValueDeclaration() = doTest(true, true)
     fun testImportPrelude() = doTest(true, true)
+    fun testLetIn() = doTest(true, true)
     fun testValueDeclarationOnNewLine() = doTest(true, true)
     fun testValueDeclarationSimple() = doTest(true, true)
     fun testValueDeclarationsSimple() = doTest(true, true)

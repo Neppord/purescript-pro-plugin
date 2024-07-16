@@ -1557,6 +1557,38 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
+  // <<set_offside (<<on_offside>> let_binding)+ >>
+  static boolean let_block(PsiBuilder builder_, int level_) {
+    return set_offside(builder_, level_ + 1, PurescriptParser::let_block_0_0);
+  }
+
+  // (<<on_offside>> let_binding)+
+  private static boolean let_block_0_0(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "let_block_0_0")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = let_block_0_0_0(builder_, level_ + 1);
+    while (result_) {
+      int pos_ = current_position_(builder_);
+      if (!let_block_0_0_0(builder_, level_ + 1)) break;
+      if (!empty_element_parsed_guard_(builder_, "let_block_0_0", pos_)) break;
+    }
+    exit_section_(builder_, marker_, null, result_);
+    return result_;
+  }
+
+  // <<on_offside>> let_binding
+  private static boolean let_block_0_0_0(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "let_block_0_0_0")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = on_offside(builder_, level_ + 1);
+    result_ = result_ && let_binding(builder_, level_ + 1);
+    exit_section_(builder_, marker_, null, result_);
+    return result_;
+  }
+
+  /* ********************************************************** */
   // << set_offside ([imports] declarations) >>
   static boolean module_body(PsiBuilder builder_, int level_) {
     return set_offside(builder_, level_ + 1, PurescriptParser::module_body_0_0);
@@ -3329,29 +3361,19 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_;
   }
 
-  // 'let' let_binding* 'in' expression
+  // 'let' let_block 'in' expression
   public static boolean let_expression(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "let_expression")) return false;
     if (!nextTokenIsSmart(builder_, LET)) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_);
+    boolean result_, pinned_;
+    Marker marker_ = enter_section_(builder_, level_, _NONE_, LET_EXPRESSION, null);
     result_ = consumeTokenSmart(builder_, LET);
-    result_ = result_ && let_expression_1(builder_, level_ + 1);
-    result_ = result_ && consumeToken(builder_, IN);
-    result_ = result_ && expression(builder_, level_ + 1, -1);
-    exit_section_(builder_, marker_, LET_EXPRESSION, result_);
-    return result_;
-  }
-
-  // let_binding*
-  private static boolean let_expression_1(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "let_expression_1")) return false;
-    while (true) {
-      int pos_ = current_position_(builder_);
-      if (!let_binding(builder_, level_ + 1)) break;
-      if (!empty_element_parsed_guard_(builder_, "let_expression_1", pos_)) break;
-    }
-    return true;
+    pinned_ = result_; // pin = 1
+    result_ = result_ && report_error_(builder_, let_block(builder_, level_ + 1));
+    result_ = pinned_ && report_error_(builder_, consumeToken(builder_, IN)) && result_;
+    result_ = pinned_ && expression(builder_, level_ + 1, -1) && result_;
+    exit_section_(builder_, level_, marker_, result_, pinned_, null);
+    return result_ || pinned_;
   }
 
   // case_head case_body
@@ -3607,42 +3629,16 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_;
   }
 
-  // "let" <<set_offside (<<on_offside>> let_binding)+ >>
+  // "let" let_block
   public static boolean let_statement(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "let_statement")) return false;
     boolean result_, pinned_;
     Marker marker_ = enter_section_(builder_, level_, _NONE_, LET_STATEMENT, "<let statement>");
     result_ = consumeTokenSmart(builder_, LET);
     pinned_ = result_; // pin = 1
-    result_ = result_ && set_offside(builder_, level_ + 1, PurescriptParser::let_statement_1_0);
+    result_ = result_ && let_block(builder_, level_ + 1);
     exit_section_(builder_, level_, marker_, result_, pinned_, PurescriptParser::recover_block);
     return result_ || pinned_;
-  }
-
-  // (<<on_offside>> let_binding)+
-  private static boolean let_statement_1_0(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "let_statement_1_0")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_);
-    result_ = let_statement_1_0_0(builder_, level_ + 1);
-    while (result_) {
-      int pos_ = current_position_(builder_);
-      if (!let_statement_1_0_0(builder_, level_ + 1)) break;
-      if (!empty_element_parsed_guard_(builder_, "let_statement_1_0", pos_)) break;
-    }
-    exit_section_(builder_, marker_, null, result_);
-    return result_;
-  }
-
-  // <<on_offside>> let_binding
-  private static boolean let_statement_1_0_0(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "let_statement_1_0_0")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_);
-    result_ = on_offside(builder_, level_ + 1);
-    result_ = result_ && let_binding(builder_, level_ + 1);
-    exit_section_(builder_, marker_, null, result_);
-    return result_;
   }
 
   // possibly_typed_binder "<-" expression

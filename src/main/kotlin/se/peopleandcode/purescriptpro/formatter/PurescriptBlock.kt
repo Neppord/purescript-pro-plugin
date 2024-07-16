@@ -56,6 +56,9 @@ class PurescriptBlock(private val node: ASTNode, private val spacingBuilder: Spa
         /*children to blocks like do, let, let-in and case should have normal indent*/
         psi.parent is PurescriptLetStatement && !isLeaf -> Indent.getNormalIndent()
         psi.parent is PurescriptLetExpression && !isLeaf -> Indent.getNormalIndent()
+        psi.parent is PurescriptCaseHead && !isLeaf -> Indent.getNormalIndent()
+        psi.parent is PurescriptCaseBody && !isLeaf -> Indent.getNormalIndent()
+        psi.parent is PurescriptCaseBranchBody && !isLeaf -> Indent.getNormalIndent()
         /* do expressions have compound statements which is just a grouping of statements
         * they should not have any indentation to them
         * */

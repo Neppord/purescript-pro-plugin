@@ -9,7 +9,7 @@ class PurescriptFormattingModelBuilder : FormattingModelBuilder {
         val codeStyleSettings = formattingContext.codeStyleSettings
         val spacingBuilder = SpacingBuilder(codeStyleSettings, PurescriptLanguage)
         spacingBuilder.before(IMPORTS).blankLines(1)
-        spacingBuilder.between(IMPORTS, DECLARATIONS).blankLines(2)
+        spacingBuilder.between(IMPORTS, DECLARATIONS).blankLines(1)
         spacingBuilder.before(DECLARATIONS)
             .parentDependentLFSpacing(0, 0, false, 1)
         spacingBuilder.between(VALUE_SIGNATURE_DECLARATION, VALUE_DECLARATION)

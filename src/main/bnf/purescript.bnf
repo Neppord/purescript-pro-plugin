@@ -307,7 +307,7 @@ private control_flow_expression
     | atom_expression
     ;
 
-let_expression ::= 'let' let_binding* 'in' expression;
+let_expression ::= 'let' let_block 'in' expression {pin=1 pin=3};
 lambda_expression ::= '\\' binder_atom+ '->' expression;
 do_expression ::= do_block;
 ado_expression ::= ado_block 'in' expression;
@@ -343,10 +343,12 @@ statement ::= let_statement
   ;
 
 compound_statement ::= statement (<<on_offside>> &statement) statement;
-let_statement ::= "let" <<set_offside (<<on_offside>> let_binding)+ >> {
+let_statement ::= "let" let_block {
   pin=1
   recoverWhile=recover_block
 };
+private let_block ::= <<set_offside (<<on_offside>> let_binding)+ >>;
+
 binder_statement ::= possibly_typed_binder "<-" expression {pin=2};
 expression_statement ::= expression ;
 

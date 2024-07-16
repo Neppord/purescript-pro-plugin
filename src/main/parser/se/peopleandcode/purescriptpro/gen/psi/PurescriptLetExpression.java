@@ -7,19 +7,7 @@ import com.intellij.psi.PsiElement;
 
 public interface PurescriptLetExpression extends PurescriptExpression {
 
-  @NotNull
-  List<PurescriptBinder> getBinderList();
-
-  @NotNull
-  List<PurescriptExpression> getExpressionList();
-
-  @NotNull
-  List<PurescriptValueDeclaration> getValueDeclarationList();
-
-  @NotNull
-  List<PurescriptValueSignature> getValueSignatureList();
-
-  @NotNull
-  List<PurescriptWhereBody> getWhereBodyList();
+  @Nullable
+  PurescriptExpression getExpression();
 
 }
