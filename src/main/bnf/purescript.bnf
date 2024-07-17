@@ -281,6 +281,7 @@ expression ::= (type_expression
   | call_expression
   | control_flow_expression
   | record_update_expression
+  | accessor_expression
   | ado_expression
   | do_expression
   | atom_expression)
@@ -365,7 +366,7 @@ private record_update_or_lable ::= label
 private record_update_item ::= label ("=" expression | "{" record_update_item ("," record_update_item)* "}");
 
 
-private accessor_expression ::= atom_expression ("." label)*;
+accessor_expression ::= expression ("." label)+;
 
 
 private atom_expression

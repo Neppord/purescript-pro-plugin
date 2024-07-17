@@ -7,6 +7,10 @@ import com.intellij.psi.PsiElement;
 
 public class PurescriptVisitor extends PsiElementVisitor {
 
+  public void visitAccessorExpression(@NotNull PurescriptAccessorExpression o) {
+    visitExpression(o);
+  }
+
   public void visitAdoExpression(@NotNull PurescriptAdoExpression o) {
     visitExpression(o);
   }

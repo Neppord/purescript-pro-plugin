@@ -10,6 +10,7 @@ import se.peopleandcode.purescriptpro.gen.impl.*;
 
 public interface PurescriptTokens {
 
+  IElementType ACCESSOR_EXPRESSION = new PurescriptElementType("ACCESSOR_EXPRESSION");
   IElementType ADO_EXPRESSION = new PurescriptElementType("ADO_EXPRESSION");
   IElementType ALL_CONSTRUCTORS = new PurescriptElementType("ALL_CONSTRUCTORS");
   IElementType ARRAY_BINDER = new PurescriptElementType("ARRAY_BINDER");
@@ -176,7 +177,10 @@ public interface PurescriptTokens {
   class Factory {
     public static PsiElement createElement(ASTNode node) {
       IElementType type = node.getElementType();
-      if (type == ADO_EXPRESSION) {
+      if (type == ACCESSOR_EXPRESSION) {
+        return new PurescriptAccessorExpressionImpl(node);
+      }
+      else if (type == ADO_EXPRESSION) {
         return new PurescriptAdoExpressionImpl(node);
       }
       else if (type == ALL_CONSTRUCTORS) {
