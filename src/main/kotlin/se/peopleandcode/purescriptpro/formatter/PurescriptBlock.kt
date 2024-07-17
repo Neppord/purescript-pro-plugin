@@ -52,6 +52,9 @@ class PurescriptBlock(private val node: ASTNode, private val spacingBuilder: Spa
         psi.parent is PurescriptImports -> Indent.getNoneIndent()
         psi.parent is PurescriptDeclaration && psi is PurescriptExpression -> Indent.getNormalIndent()
 
+        psi is PurescriptImportItemList -> Indent.getNoneIndent()
+        psi.parent is PurescriptImportItemList -> Indent.getNormalIndent()
+
 
         /*children to blocks like do, let, let-in and case should have normal indent*/
         psi.parent is PurescriptLetStatement && !isLeaf -> Indent.getNormalIndent()

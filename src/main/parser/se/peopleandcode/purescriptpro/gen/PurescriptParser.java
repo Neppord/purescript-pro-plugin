@@ -1281,7 +1281,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
 
   /* ********************************************************** */
   // "(" import_item ("," import_item)* ")"
-  static boolean import_item_list(PsiBuilder builder_, int level_) {
+  public static boolean import_item_list(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "import_item_list")) return false;
     if (!nextTokenIs(builder_, LEFT_PAREN)) return false;
     boolean result_;
@@ -1290,7 +1290,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     result_ = result_ && import_item(builder_, level_ + 1);
     result_ = result_ && import_item_list_2(builder_, level_ + 1);
     result_ = result_ && consumeToken(builder_, RIGHT_PAREN);
-    exit_section_(builder_, marker_, null, result_);
+    exit_section_(builder_, marker_, IMPORT_ITEM_LIST, result_);
     return result_;
   }
 

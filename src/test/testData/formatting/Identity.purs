@@ -1,6 +1,13 @@
 module Identity where
 
 import Prelude
+import Data.List
+    ( toUnfodlable
+    , fromFoldable
+    )
+import Data.List (
+    toUnfodlable,
+    fromFoldable)
 
 a = 1
 

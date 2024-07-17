@@ -5,7 +5,6 @@ import com.intellij.openapi.command.WriteCommandAction
 import com.intellij.psi.codeStyle.CodeStyleManager
 import com.intellij.testFramework.LightPlatformCodeInsightTestCase
 import com.intellij.testFramework.TestDataPath
-import java.util.List
 
 
 @TestDataPath("\$CONTENT_ROOT/testData/formatting")

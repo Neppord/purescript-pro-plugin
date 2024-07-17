@@ -53,6 +53,7 @@ public interface PurescriptTokens {
   IElementType IMPORTS = new PurescriptElementType("IMPORTS");
   IElementType IMPORT_DECL = new PurescriptElementType("IMPORT_DECL");
   IElementType IMPORT_ITEM = new PurescriptElementType("IMPORT_ITEM");
+  IElementType IMPORT_ITEM_LIST = new PurescriptElementType("IMPORT_ITEM_LIST");
   IElementType INSTANCE_ARGUMENTS = new PurescriptElementType("INSTANCE_ARGUMENTS");
   IElementType INSTANCE_BODY = new PurescriptElementType("INSTANCE_BODY");
   IElementType INSTANCE_DECLARATION = new PurescriptElementType("INSTANCE_DECLARATION");
@@ -288,6 +289,9 @@ public interface PurescriptTokens {
       }
       else if (type == IMPORT_DECL) {
         return new PurescriptImportDeclImpl(node);
+      }
+      else if (type == IMPORT_ITEM_LIST) {
+        return new PurescriptImportItemListImpl(node);
       }
       else if (type == INSTANCE_ARGUMENTS) {
         return new PurescriptInstanceArgumentsImpl(node);

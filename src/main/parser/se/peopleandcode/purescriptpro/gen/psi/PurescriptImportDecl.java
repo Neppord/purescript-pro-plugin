@@ -7,8 +7,8 @@ import com.intellij.psi.PsiElement;
 
 public interface PurescriptImportDecl extends PsiElement {
 
-  @NotNull
-  List<PurescriptImportItem> getImportItemList();
+  @Nullable
+  PurescriptImportItemList getImportItemList();
 
   @NotNull
   List<PurescriptModuleName> getModuleNameList();

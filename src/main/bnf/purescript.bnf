@@ -109,7 +109,7 @@ private module_body ::= << set_offside ([imports] declarations) >>;
 imports ::= (<<on_offside>> import_decl)+;
 import_decl ::= "import" module_name ["hiding"] [import_item_list] [alias] ;
 private alias ::= "as" module_name;
-private import_item_list ::= "(" import_item ("," import_item)* ")";
+import_item_list ::= "(" import_item ("," import_item)* ")";
 import_item ::= value_import_item
      | symbol_import_item
      | type_import_item
