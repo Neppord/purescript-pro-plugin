@@ -61,7 +61,7 @@
              ROLE="role"
              THEN="then"
              TRUE="true"
-             TYPE="type"
+             TYPE_="type"
              WHERE="where"
              SYMBOL_ARR="(->)"
              SYMBOL_DOT_DOT="(..)"
@@ -81,6 +81,7 @@
     extends(".*export_item")=export_item
     extends(".*constructors")=constructors
     extends(".*declaration")=declaration
+    extends(".*type")=type
 }
 
 purescript_file ::= module_head module_body ;
@@ -162,7 +163,7 @@ newtype_declaration
   ::= "newtype" proper_name type_var_binding_plain* newtype_body
   {pin=1 }
   ;
-private newtype_body ::= "=" proper_name type_atom {pin=1};
+private newtype_body ::= "=" proper_name atom_type {pin=1};
 
 
 
@@ -184,7 +185,7 @@ data_declaration ::=
   {pin=1}
   ;
 type_declaration ::=
-  "type" proper_name type_var_binding_plain* "=" (type | proper_name type_atom)
+  "type" proper_name type_var_binding_plain* "=" (type | proper_name atom_type)
   {pin=1}
   ;
 
@@ -228,44 +229,69 @@ private record_item_binder ::= label [('=' | ':') possibly_typed_binder] ;
 instance_declaration ::= instance_head [instance_body];
 instance_head ::= "instance" [identifier "::"] [constraints "=>"] instance_name instance_arguments  { pin=1 };
 instance_name ::= qualified_proper_name;
-instance_arguments ::= type_atom*;
+instance_arguments ::= atom_type*;
 instance_body ::= "where" instance_binding+ { pin=1 };
 private instance_binding ::= value_signature | value_declaration;
 private class_member ::= value_signature;
 private class_name_and_fun_deps ::= proper_name type_var_binding_plain ["|" fundep ( "," fundep)*];
 private fundep ::= identifier* "->" identifier+
 
-private data_ctor ::= proper_name type_atom*;
-private type_atom
-  ::= wildcard
-  | identifier
-  | qualified_proper_name
-  | qualified_symbol
-  | string
-  | INT
-  | hole_Type
-  | "(->)"
-  | "{" [row] "}"
-  | "(" [row | type1 | type_kinded_atom type_hint] ")" ;
+private data_ctor ::= proper_name atom_type*;
+private atom_type
+  ::= wildcard_type
+  | variable_type
+  | constructor_type
+  | symbol_type
+  | string_type
+  | int_type
+  | hole_type
+  | arrow_symbol_type
+  | record_type
+  | row_type ;
+
+
+wildcard_type ::= "_";
+variable_type ::= identifier;
+constructor_type ::= qualified_proper_name;
+symbol_type ::= qualified_symbol;
+string_type ::= string;
+int_type ::= INT;
+arrow_symbol_type ::= "(->)";
+record_type ::= "{" [row] "}";
+row_type ::= "(" [row | forall_type | type_kinded_atom type_hint] ")";
+
 private type_kinded_atom
     ::= '_'
     | qualified_proper_name
     | qualified_symbol
     | INT
-    | hole_Type
+    | hole_type
     | '{' row '}'
     | '(' row ')'
-    | '(' type1 ')'
+    | '(' forall_type ')'
     | '(' type_kinded_atom type_hint ')'
     ;
 
-hole_Type ::= identifier "?";
+hole_type ::= identifier "?";
 private type_var_binding_plain ::= identifier | "(" value_signature")" ;
 private forall ::= "forall" | "∀" ;
-private type ::= type1 [type_hint]
-private type1 ::= (forall type_var_binding+ ".")* type2
-private type2 ::= (type4 qualified_operator)* type4 [("->" |  "=>") type1];
-private type4 ::= '-' INT | type_atom+ ;
+type ::= hinted_type
+  | forall_type
+  | operator_type
+  | arrow_type
+  | negative_int_type
+  | app_type
+  | atom_type
+
+app_type ::= type (&type) type
+hinted_type ::= type type_hint
+forall_type ::= forall type_var_binding+ "." type
+operator_type ::= type (qualified_operator type)+;
+private arrow_type ::= function_type | constrained_type;
+constrained_type ::= type "=>" type;
+function_type ::= type "->" type;
+negative_int_type ::= '-' INT;
+
 private type_var_binding
     ::= identifier
     | '@' identifier
@@ -291,7 +317,7 @@ type_expression ::= expression type_hint;
 operator_expression ::= expression (qualified_operator  expression) + ;
 backtick_expression ::= expression "`" expression "`" expression ;
 minus_expression ::= "-"  expression;
-at_expression ::= expression ("@"  type_atom);
+at_expression ::= expression ("@"  atom_type);
 call_expression ::= expression (same_line_or_indented &expression) expression ;
 private recover_block ::= <<check_offside>>
 

@@ -34,63 +34,9 @@ public class PurescriptAtExpressionImpl extends PurescriptExpressionImpl impleme
   }
 
   @Override
-  @Nullable
-  public PurescriptHoleType getHoleType() {
-    return findChildByClass(PurescriptHoleType.class);
-  }
-
-  @Override
-  @Nullable
-  public PurescriptIdentifier getIdentifier() {
-    return findChildByClass(PurescriptIdentifier.class);
-  }
-
-  @Override
   @NotNull
-  public List<PurescriptQualifiedOperator> getQualifiedOperatorList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptQualifiedOperator.class);
-  }
-
-  @Override
-  @Nullable
-  public PurescriptQualifiedProperName getQualifiedProperName() {
-    return findChildByClass(PurescriptQualifiedProperName.class);
-  }
-
-  @Override
-  @Nullable
-  public PurescriptQualifiedSymbol getQualifiedSymbol() {
-    return findChildByClass(PurescriptQualifiedSymbol.class);
-  }
-
-  @Override
-  @NotNull
-  public List<PurescriptTypeHint> getTypeHintList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptTypeHint.class);
-  }
-
-  @Override
-  @Nullable
-  public PurescriptWildcard getWildcard() {
-    return findChildByClass(PurescriptWildcard.class);
-  }
-
-  @Override
-  @Nullable
-  public PsiElement getInt() {
-    return findChildByType(INT);
-  }
-
-  @Override
-  @Nullable
-  public PsiElement getRawString() {
-    return findChildByType(RAW_STRING);
-  }
-
-  @Override
-  @Nullable
-  public PsiElement getString() {
-    return findChildByType(STRING);
+  public PurescriptType getType() {
+    return findNotNullChildByClass(PurescriptType.class);
   }
 
 }

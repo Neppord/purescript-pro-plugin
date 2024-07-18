@@ -19,12 +19,20 @@ public class PurescriptVisitor extends PsiElementVisitor {
     visitConstructors(o);
   }
 
+  public void visitAppType(@NotNull PurescriptAppType o) {
+    visitType(o);
+  }
+
   public void visitArrayBinder(@NotNull PurescriptArrayBinder o) {
     visitPsiElement(o);
   }
 
   public void visitArrayExpression(@NotNull PurescriptArrayExpression o) {
     visitExpression(o);
+  }
+
+  public void visitArrowSymbolType(@NotNull PurescriptArrowSymbolType o) {
+    visitType(o);
   }
 
   public void visitAtExpression(@NotNull PurescriptAtExpression o) {
@@ -91,6 +99,14 @@ public class PurescriptVisitor extends PsiElementVisitor {
     visitStatement(o);
   }
 
+  public void visitConstrainedType(@NotNull PurescriptConstrainedType o) {
+    visitType(o);
+  }
+
+  public void visitConstructorType(@NotNull PurescriptConstructorType o) {
+    visitType(o);
+  }
+
   public void visitConstructors(@NotNull PurescriptConstructors o) {
     visitPsiElement(o);
   }
@@ -143,6 +159,10 @@ public class PurescriptVisitor extends PsiElementVisitor {
     visitDeclaration(o);
   }
 
+  public void visitForallType(@NotNull PurescriptForallType o) {
+    visitType(o);
+  }
+
   public void visitForeignImportDataDeclaration(@NotNull PurescriptForeignImportDataDeclaration o) {
     visitDeclaration(o);
   }
@@ -151,16 +171,24 @@ public class PurescriptVisitor extends PsiElementVisitor {
     visitDeclaration(o);
   }
 
+  public void visitFunctionType(@NotNull PurescriptFunctionType o) {
+    visitType(o);
+  }
+
   public void visitGuard(@NotNull PurescriptGuard o) {
     visitPsiElement(o);
   }
 
-  public void visitHoleType(@NotNull PurescriptHoleType o) {
-    visitPsiElement(o);
+  public void visitHintedType(@NotNull PurescriptHintedType o) {
+    visitType(o);
   }
 
   public void visitHoleExpression(@NotNull PurescriptHoleExpression o) {
     visitExpression(o);
+  }
+
+  public void visitHoleType(@NotNull PurescriptHoleType o) {
+    visitType(o);
   }
 
   public void visitIdentifier(@NotNull PurescriptIdentifier o) {
@@ -207,6 +235,10 @@ public class PurescriptVisitor extends PsiElementVisitor {
     visitPsiElement(o);
   }
 
+  public void visitIntType(@NotNull PurescriptIntType o) {
+    visitType(o);
+  }
+
   public void visitLambdaExpression(@NotNull PurescriptLambdaExpression o) {
     visitExpression(o);
   }
@@ -231,6 +263,10 @@ public class PurescriptVisitor extends PsiElementVisitor {
     visitPsiElement(o);
   }
 
+  public void visitNegativeIntType(@NotNull PurescriptNegativeIntType o) {
+    visitType(o);
+  }
+
   public void visitNewtypeDeclaration(@NotNull PurescriptNewtypeDeclaration o) {
     visitDeclaration(o);
   }
@@ -253,6 +289,10 @@ public class PurescriptVisitor extends PsiElementVisitor {
 
   public void visitOperatorExpression(@NotNull PurescriptOperatorExpression o) {
     visitExpression(o);
+  }
+
+  public void visitOperatorType(@NotNull PurescriptOperatorType o) {
+    visitType(o);
   }
 
   public void visitParenthesisExpression(@NotNull PurescriptParenthesisExpression o) {
@@ -291,12 +331,20 @@ public class PurescriptVisitor extends PsiElementVisitor {
     visitExpression(o);
   }
 
+  public void visitRecordType(@NotNull PurescriptRecordType o) {
+    visitType(o);
+  }
+
   public void visitRecordUpdateExpression(@NotNull PurescriptRecordUpdateExpression o) {
     visitExpression(o);
   }
 
   public void visitRoleDeclaration(@NotNull PurescriptRoleDeclaration o) {
     visitDeclaration(o);
+  }
+
+  public void visitRowType(@NotNull PurescriptRowType o) {
+    visitType(o);
   }
 
   public void visitSomeConstructors(@NotNull PurescriptSomeConstructors o) {
@@ -311,6 +359,10 @@ public class PurescriptVisitor extends PsiElementVisitor {
     visitExpression(o);
   }
 
+  public void visitStringType(@NotNull PurescriptStringType o) {
+    visitType(o);
+  }
+
   public void visitSymbolExportItem(@NotNull PurescriptSymbolExportItem o) {
     visitExportItem(o);
   }
@@ -321,6 +373,14 @@ public class PurescriptVisitor extends PsiElementVisitor {
 
   public void visitSymbolImportItem(@NotNull PurescriptSymbolImportItem o) {
     visitImportItem(o);
+  }
+
+  public void visitSymbolType(@NotNull PurescriptSymbolType o) {
+    visitType(o);
+  }
+
+  public void visitType(@NotNull PurescriptType o) {
+    visitPsiElement(o);
   }
 
   public void visitTypeDeclaration(@NotNull PurescriptTypeDeclaration o) {
@@ -375,6 +435,10 @@ public class PurescriptVisitor extends PsiElementVisitor {
     visitDeclaration(o);
   }
 
+  public void visitVariableType(@NotNull PurescriptVariableType o) {
+    visitType(o);
+  }
+
   public void visitWhereBody(@NotNull PurescriptWhereBody o) {
     visitPsiElement(o);
   }
@@ -385,6 +449,10 @@ public class PurescriptVisitor extends PsiElementVisitor {
 
   public void visitWildcardExpression(@NotNull PurescriptWildcardExpression o) {
     visitExpression(o);
+  }
+
+  public void visitWildcardType(@NotNull PurescriptWildcardType o) {
+    visitType(o);
   }
 
   public void visitPsiElement(@NotNull PsiElement o) {

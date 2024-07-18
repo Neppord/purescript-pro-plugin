@@ -48,6 +48,11 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
       FOREIGN_IMPORT_DECLARATION, INSTANCE_DECLARATION, NEWTYPE_DECLARATION, NEWTYPE_SIGNATURE_DECLARATION,
       ROLE_DECLARATION, TYPE_DECLARATION, TYPE_SIGNATURE_DECLARATION, VALUE_DECLARATION,
       VALUE_SIGNATURE_DECLARATION),
+    create_token_set_(APP_TYPE, ARROW_SYMBOL_TYPE, CONSTRAINED_TYPE, CONSTRUCTOR_TYPE,
+      FORALL_TYPE, FUNCTION_TYPE, HINTED_TYPE, HOLE_TYPE,
+      INT_TYPE, NEGATIVE_INT_TYPE, OPERATOR_TYPE, RECORD_TYPE,
+      ROW_TYPE, STRING_TYPE, SYMBOL_TYPE, TYPE,
+      VARIABLE_TYPE, WILDCARD_TYPE),
     create_token_set_(ACCESSOR_EXPRESSION, ADO_EXPRESSION, ARRAY_EXPRESSION, AT_EXPRESSION,
       BACKTICK_EXPRESSION, BOOLEAN_EXPRESSION, CALL_EXPRESSION, CASE_EXPRESSION,
       CHAR_EXPRESSION, DO_EXPRESSION, EXPRESSION, HOLE_EXPRESSION,
@@ -666,7 +671,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // proper_name type_atom*
+  // proper_name atom_type*
   static boolean data_ctor(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "data_ctor")) return false;
     if (!nextTokenIs(builder_, UPPER)) return false;
@@ -678,12 +683,12 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_;
   }
 
-  // type_atom*
+  // atom_type*
   private static boolean data_ctor_1(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "data_ctor_1")) return false;
     while (true) {
       int pos_ = current_position_(builder_);
-      if (!type_atom(builder_, level_ + 1)) break;
+      if (!type(builder_, level_ + 1, 5)) break;
       if (!empty_element_parsed_guard_(builder_, "data_ctor_1", pos_)) break;
     }
     return true;
@@ -1155,18 +1160,6 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // identifier "?"
-  public static boolean hole_Type(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "hole_Type")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_, level_, _NONE_, HOLE_TYPE, "<hole type>");
-    result_ = identifier(builder_, level_ + 1);
-    result_ = result_ && consumeToken(builder_, "?");
-    exit_section_(builder_, level_, marker_, result_, false, null);
-    return result_;
-  }
-
-  /* ********************************************************** */
   // LOWER
   //   | "as"
   //   | "hiding"
@@ -1310,13 +1303,13 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // type_atom*
+  // atom_type*
   public static boolean instance_arguments(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "instance_arguments")) return false;
     Marker marker_ = enter_section_(builder_, level_, _NONE_, INSTANCE_ARGUMENTS, "<instance arguments>");
     while (true) {
       int pos_ = current_position_(builder_);
-      if (!type_atom(builder_, level_ + 1)) break;
+      if (!type(builder_, level_ + 1, 5)) break;
       if (!empty_element_parsed_guard_(builder_, "instance_arguments", pos_)) break;
     }
     exit_section_(builder_, level_, marker_, true, false, null);
@@ -1506,7 +1499,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     if (!result_) result_ = consumeToken(builder_, ROLE);
     if (!result_) result_ = consumeToken(builder_, THEN);
     if (!result_) result_ = consumeToken(builder_, TRUE);
-    if (!result_) result_ = consumeToken(builder_, TYPE);
+    if (!result_) result_ = consumeToken(builder_, TYPE_);
     if (!result_) result_ = consumeToken(builder_, WHERE);
     return result_;
   }
@@ -1662,7 +1655,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // "=" proper_name type_atom
+  // "=" proper_name atom_type
   static boolean newtype_body(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "newtype_body")) return false;
     if (!nextTokenIs(builder_, EQUALS)) return false;
@@ -1671,7 +1664,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     result_ = consumeToken(builder_, EQUALS);
     pinned_ = result_; // pin = 1
     result_ = result_ && report_error_(builder_, proper_name(builder_, level_ + 1));
-    result_ = pinned_ && type_atom(builder_, level_ + 1) && result_;
+    result_ = pinned_ && type(builder_, level_ + 1, 5) && result_;
     exit_section_(builder_, level_, marker_, result_, pinned_, null);
     return result_ || pinned_;
   }
@@ -2257,10 +2250,10 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   // "type" "role" proper_name role+
   public static boolean role_declaration(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "role_declaration")) return false;
-    if (!nextTokenIs(builder_, TYPE)) return false;
+    if (!nextTokenIs(builder_, TYPE_)) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_);
-    result_ = consumeTokens(builder_, 0, TYPE, ROLE);
+    result_ = consumeTokens(builder_, 0, TYPE_, ROLE);
     result_ = result_ && proper_name(builder_, level_ + 1);
     result_ = result_ && role_declaration_3(builder_, level_ + 1);
     exit_section_(builder_, marker_, ROLE_DECLARATION, result_);
@@ -2330,7 +2323,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     boolean result_;
     Marker marker_ = enter_section_(builder_);
     result_ = consumeToken(builder_, PIPE);
-    result_ = result_ && type(builder_, level_ + 1);
+    result_ = result_ && type(builder_, level_ + 1, -1);
     exit_section_(builder_, marker_, null, result_);
     return result_;
   }
@@ -2442,261 +2435,13 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // type1 [type_hint]
-  static boolean type(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "type")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_);
-    result_ = type1(builder_, level_ + 1);
-    result_ = result_ && type_1(builder_, level_ + 1);
-    exit_section_(builder_, marker_, null, result_);
-    return result_;
-  }
-
-  // [type_hint]
-  private static boolean type_1(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "type_1")) return false;
-    type_hint(builder_, level_ + 1);
-    return true;
-  }
-
-  /* ********************************************************** */
-  // (forall type_var_binding+ ".")* type2
-  static boolean type1(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "type1")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_);
-    result_ = type1_0(builder_, level_ + 1);
-    result_ = result_ && type2(builder_, level_ + 1);
-    exit_section_(builder_, marker_, null, result_);
-    return result_;
-  }
-
-  // (forall type_var_binding+ ".")*
-  private static boolean type1_0(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "type1_0")) return false;
-    while (true) {
-      int pos_ = current_position_(builder_);
-      if (!type1_0_0(builder_, level_ + 1)) break;
-      if (!empty_element_parsed_guard_(builder_, "type1_0", pos_)) break;
-    }
-    return true;
-  }
-
-  // forall type_var_binding+ "."
-  private static boolean type1_0_0(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "type1_0_0")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_);
-    result_ = forall(builder_, level_ + 1);
-    result_ = result_ && type1_0_0_1(builder_, level_ + 1);
-    result_ = result_ && consumeToken(builder_, DOT);
-    exit_section_(builder_, marker_, null, result_);
-    return result_;
-  }
-
-  // type_var_binding+
-  private static boolean type1_0_0_1(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "type1_0_0_1")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_);
-    result_ = type_var_binding(builder_, level_ + 1);
-    while (result_) {
-      int pos_ = current_position_(builder_);
-      if (!type_var_binding(builder_, level_ + 1)) break;
-      if (!empty_element_parsed_guard_(builder_, "type1_0_0_1", pos_)) break;
-    }
-    exit_section_(builder_, marker_, null, result_);
-    return result_;
-  }
-
-  /* ********************************************************** */
-  // (type4 qualified_operator)* type4 [("->" |  "=>") type1]
-  static boolean type2(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "type2")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_);
-    result_ = type2_0(builder_, level_ + 1);
-    result_ = result_ && type4(builder_, level_ + 1);
-    result_ = result_ && type2_2(builder_, level_ + 1);
-    exit_section_(builder_, marker_, null, result_);
-    return result_;
-  }
-
-  // (type4 qualified_operator)*
-  private static boolean type2_0(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "type2_0")) return false;
-    while (true) {
-      int pos_ = current_position_(builder_);
-      if (!type2_0_0(builder_, level_ + 1)) break;
-      if (!empty_element_parsed_guard_(builder_, "type2_0", pos_)) break;
-    }
-    return true;
-  }
-
-  // type4 qualified_operator
-  private static boolean type2_0_0(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "type2_0_0")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_);
-    result_ = type4(builder_, level_ + 1);
-    result_ = result_ && qualified_operator(builder_, level_ + 1);
-    exit_section_(builder_, marker_, null, result_);
-    return result_;
-  }
-
-  // [("->" |  "=>") type1]
-  private static boolean type2_2(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "type2_2")) return false;
-    type2_2_0(builder_, level_ + 1);
-    return true;
-  }
-
-  // ("->" |  "=>") type1
-  private static boolean type2_2_0(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "type2_2_0")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_);
-    result_ = type2_2_0_0(builder_, level_ + 1);
-    result_ = result_ && type1(builder_, level_ + 1);
-    exit_section_(builder_, marker_, null, result_);
-    return result_;
-  }
-
-  // "->" |  "=>"
-  private static boolean type2_2_0_0(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "type2_2_0_0")) return false;
-    boolean result_;
-    result_ = consumeToken(builder_, RIGHT_ARROW);
-    if (!result_) result_ = consumeToken(builder_, RIGHT_FAT_ARROW);
-    return result_;
-  }
-
-  /* ********************************************************** */
-  // '-' INT | type_atom+
-  static boolean type4(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "type4")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_);
-    result_ = parseTokens(builder_, 0, MINUS, INT);
-    if (!result_) result_ = type4_1(builder_, level_ + 1);
-    exit_section_(builder_, marker_, null, result_);
-    return result_;
-  }
-
-  // type_atom+
-  private static boolean type4_1(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "type4_1")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_);
-    result_ = type_atom(builder_, level_ + 1);
-    while (result_) {
-      int pos_ = current_position_(builder_);
-      if (!type_atom(builder_, level_ + 1)) break;
-      if (!empty_element_parsed_guard_(builder_, "type4_1", pos_)) break;
-    }
-    exit_section_(builder_, marker_, null, result_);
-    return result_;
-  }
-
-  /* ********************************************************** */
-  // wildcard
-  //   | identifier
-  //   | qualified_proper_name
-  //   | qualified_symbol
-  //   | string
-  //   | INT
-  //   | hole_Type
-  //   | "(->)"
-  //   | "{" [row] "}"
-  //   | "(" [row | type1 | type_kinded_atom type_hint] ")"
-  static boolean type_atom(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "type_atom")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_);
-    result_ = wildcard(builder_, level_ + 1);
-    if (!result_) result_ = identifier(builder_, level_ + 1);
-    if (!result_) result_ = qualified_proper_name(builder_, level_ + 1);
-    if (!result_) result_ = qualified_symbol(builder_, level_ + 1);
-    if (!result_) result_ = string(builder_, level_ + 1);
-    if (!result_) result_ = consumeToken(builder_, INT);
-    if (!result_) result_ = hole_Type(builder_, level_ + 1);
-    if (!result_) result_ = consumeToken(builder_, SYMBOL_ARR);
-    if (!result_) result_ = type_atom_8(builder_, level_ + 1);
-    if (!result_) result_ = type_atom_9(builder_, level_ + 1);
-    exit_section_(builder_, marker_, null, result_);
-    return result_;
-  }
-
-  // "{" [row] "}"
-  private static boolean type_atom_8(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "type_atom_8")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_);
-    result_ = consumeToken(builder_, LEFT_BRACE);
-    result_ = result_ && type_atom_8_1(builder_, level_ + 1);
-    result_ = result_ && consumeToken(builder_, RIGHT_BRACE);
-    exit_section_(builder_, marker_, null, result_);
-    return result_;
-  }
-
-  // [row]
-  private static boolean type_atom_8_1(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "type_atom_8_1")) return false;
-    row(builder_, level_ + 1);
-    return true;
-  }
-
-  // "(" [row | type1 | type_kinded_atom type_hint] ")"
-  private static boolean type_atom_9(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "type_atom_9")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_);
-    result_ = consumeToken(builder_, LEFT_PAREN);
-    result_ = result_ && type_atom_9_1(builder_, level_ + 1);
-    result_ = result_ && consumeToken(builder_, RIGHT_PAREN);
-    exit_section_(builder_, marker_, null, result_);
-    return result_;
-  }
-
-  // [row | type1 | type_kinded_atom type_hint]
-  private static boolean type_atom_9_1(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "type_atom_9_1")) return false;
-    type_atom_9_1_0(builder_, level_ + 1);
-    return true;
-  }
-
-  // row | type1 | type_kinded_atom type_hint
-  private static boolean type_atom_9_1_0(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "type_atom_9_1_0")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_);
-    result_ = row(builder_, level_ + 1);
-    if (!result_) result_ = type1(builder_, level_ + 1);
-    if (!result_) result_ = type_atom_9_1_0_2(builder_, level_ + 1);
-    exit_section_(builder_, marker_, null, result_);
-    return result_;
-  }
-
-  // type_kinded_atom type_hint
-  private static boolean type_atom_9_1_0_2(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "type_atom_9_1_0_2")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_);
-    result_ = type_kinded_atom(builder_, level_ + 1);
-    result_ = result_ && type_hint(builder_, level_ + 1);
-    exit_section_(builder_, marker_, null, result_);
-    return result_;
-  }
-
-  /* ********************************************************** */
-  // "type" proper_name type_var_binding_plain* "=" (type | proper_name type_atom)
+  // "type" proper_name type_var_binding_plain* "=" (type | proper_name atom_type)
   public static boolean type_declaration(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "type_declaration")) return false;
-    if (!nextTokenIs(builder_, TYPE)) return false;
+    if (!nextTokenIs(builder_, TYPE_)) return false;
     boolean result_, pinned_;
     Marker marker_ = enter_section_(builder_, level_, _NONE_, TYPE_DECLARATION, null);
-    result_ = consumeToken(builder_, TYPE);
+    result_ = consumeToken(builder_, TYPE_);
     pinned_ = result_; // pin = 1
     result_ = result_ && report_error_(builder_, proper_name(builder_, level_ + 1));
     result_ = pinned_ && report_error_(builder_, type_declaration_2(builder_, level_ + 1)) && result_;
@@ -2717,24 +2462,24 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return true;
   }
 
-  // type | proper_name type_atom
+  // type | proper_name atom_type
   private static boolean type_declaration_4(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "type_declaration_4")) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_);
-    result_ = type(builder_, level_ + 1);
+    result_ = type(builder_, level_ + 1, -1);
     if (!result_) result_ = type_declaration_4_1(builder_, level_ + 1);
     exit_section_(builder_, marker_, null, result_);
     return result_;
   }
 
-  // proper_name type_atom
+  // proper_name atom_type
   private static boolean type_declaration_4_1(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "type_declaration_4_1")) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_);
     result_ = proper_name(builder_, level_ + 1);
-    result_ = result_ && type_atom(builder_, level_ + 1);
+    result_ = result_ && type(builder_, level_ + 1, 5);
     exit_section_(builder_, marker_, null, result_);
     return result_;
   }
@@ -2768,7 +2513,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     Marker marker_ = enter_section_(builder_, level_, _NONE_, TYPE_HINT, null);
     result_ = consumeToken(builder_, DOUBLE_COLON);
     pinned_ = result_; // pin = 1
-    result_ = result_ && type(builder_, level_ + 1);
+    result_ = result_ && type(builder_, level_ + 1, -1);
     exit_section_(builder_, level_, marker_, result_, pinned_, null);
     return result_ || pinned_;
   }
@@ -2798,10 +2543,10 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   //     | qualified_proper_name
   //     | qualified_symbol
   //     | INT
-  //     | hole_Type
+  //     | hole_type
   //     | '{' row '}'
   //     | '(' row ')'
-  //     | '(' type1 ')'
+  //     | '(' forall_type ')'
   //     | '(' type_kinded_atom type_hint ')'
   static boolean type_kinded_atom(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "type_kinded_atom")) return false;
@@ -2811,7 +2556,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     if (!result_) result_ = qualified_proper_name(builder_, level_ + 1);
     if (!result_) result_ = qualified_symbol(builder_, level_ + 1);
     if (!result_) result_ = consumeToken(builder_, INT);
-    if (!result_) result_ = hole_Type(builder_, level_ + 1);
+    if (!result_) result_ = hole_type(builder_, level_ + 1);
     if (!result_) result_ = type_kinded_atom_5(builder_, level_ + 1);
     if (!result_) result_ = type_kinded_atom_6(builder_, level_ + 1);
     if (!result_) result_ = type_kinded_atom_7(builder_, level_ + 1);
@@ -2844,13 +2589,13 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_;
   }
 
-  // '(' type1 ')'
+  // '(' forall_type ')'
   private static boolean type_kinded_atom_7(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "type_kinded_atom_7")) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_);
     result_ = consumeToken(builder_, LEFT_PAREN);
-    result_ = result_ && type1(builder_, level_ + 1);
+    result_ = result_ && forall_type(builder_, level_ + 1);
     result_ = result_ && consumeToken(builder_, RIGHT_PAREN);
     exit_section_(builder_, marker_, null, result_);
     return result_;
@@ -2873,10 +2618,10 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   // "type" proper_name type_hint
   public static boolean type_signature_declaration(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "type_signature_declaration")) return false;
-    if (!nextTokenIs(builder_, TYPE)) return false;
+    if (!nextTokenIs(builder_, TYPE_)) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_);
-    result_ = consumeToken(builder_, TYPE);
+    result_ = consumeToken(builder_, TYPE_);
     result_ = result_ && proper_name(builder_, level_ + 1);
     result_ = result_ && type_hint(builder_, level_ + 1);
     exit_section_(builder_, marker_, TYPE_SIGNATURE_DECLARATION, result_);
@@ -2887,10 +2632,10 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   // "type" symbol
   public static boolean type_symbol_export_item(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "type_symbol_export_item")) return false;
-    if (!nextTokenIs(builder_, TYPE)) return false;
+    if (!nextTokenIs(builder_, TYPE_)) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_);
-    result_ = consumeToken(builder_, TYPE);
+    result_ = consumeToken(builder_, TYPE_);
     result_ = result_ && symbol(builder_, level_ + 1);
     exit_section_(builder_, marker_, TYPE_SYMBOL_EXPORT_ITEM, result_);
     return result_;
@@ -2900,10 +2645,10 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   // "type" symbol
   public static boolean type_symbol_import_item(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "type_symbol_import_item")) return false;
-    if (!nextTokenIs(builder_, TYPE)) return false;
+    if (!nextTokenIs(builder_, TYPE_)) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_);
-    result_ = consumeToken(builder_, TYPE);
+    result_ = consumeToken(builder_, TYPE_);
     result_ = result_ && symbol(builder_, level_ + 1);
     exit_section_(builder_, marker_, TYPE_SYMBOL_IMPORT_ITEM, result_);
     return result_;
@@ -3210,13 +2955,13 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_ || pinned_;
   }
 
-  // "@"  type_atom
+  // "@"  atom_type
   private static boolean at_expression_0(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "at_expression_0")) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_);
     result_ = consumeTokenSmart(builder_, AT);
-    result_ = result_ && type_atom(builder_, level_ + 1);
+    result_ = result_ && type(builder_, level_ + 1, 5);
     exit_section_(builder_, marker_, null, result_);
     return result_;
   }
@@ -3679,6 +3424,286 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     Marker marker_ = enter_section_(builder_, level_, _AND_);
     result_ = statement(builder_, level_ + 1, -1);
     exit_section_(builder_, level_, marker_, result_, false, null);
+    return result_;
+  }
+
+  /* ********************************************************** */
+  // Expression root: type
+  // Operator priority table:
+  // 0: POSTFIX(hinted_type)
+  // 1: PREFIX(forall_type)
+  // 2: N_ARY(operator_type)
+  // 3: BINARY(function_type) BINARY(constrained_type)
+  // 4: ATOM(negative_int_type)
+  // 5: BINARY(app_type)
+  // 6: ATOM(wildcard_type) ATOM(variable_type) ATOM(constructor_type) ATOM(symbol_type)
+  //    ATOM(string_type) ATOM(int_type) ATOM(hole_type) ATOM(arrow_symbol_type)
+  //    ATOM(record_type) ATOM(row_type)
+  public static boolean type(PsiBuilder builder_, int level_, int priority_) {
+    if (!recursion_guard_(builder_, level_, "type")) return false;
+    addVariant(builder_, "<type>");
+    boolean result_, pinned_;
+    Marker marker_ = enter_section_(builder_, level_, _NONE_, "<type>");
+    result_ = forall_type(builder_, level_ + 1);
+    if (!result_) result_ = negative_int_type(builder_, level_ + 1);
+    if (!result_) result_ = wildcard_type(builder_, level_ + 1);
+    if (!result_) result_ = variable_type(builder_, level_ + 1);
+    if (!result_) result_ = constructor_type(builder_, level_ + 1);
+    if (!result_) result_ = symbol_type(builder_, level_ + 1);
+    if (!result_) result_ = string_type(builder_, level_ + 1);
+    if (!result_) result_ = int_type(builder_, level_ + 1);
+    if (!result_) result_ = hole_type(builder_, level_ + 1);
+    if (!result_) result_ = arrow_symbol_type(builder_, level_ + 1);
+    if (!result_) result_ = record_type(builder_, level_ + 1);
+    if (!result_) result_ = row_type(builder_, level_ + 1);
+    pinned_ = result_;
+    result_ = result_ && type_0(builder_, level_ + 1, priority_);
+    exit_section_(builder_, level_, marker_, null, result_, pinned_, null);
+    return result_ || pinned_;
+  }
+
+  public static boolean type_0(PsiBuilder builder_, int level_, int priority_) {
+    if (!recursion_guard_(builder_, level_, "type_0")) return false;
+    boolean result_ = true;
+    while (true) {
+      Marker marker_ = enter_section_(builder_, level_, _LEFT_, null);
+      if (priority_ < 0 && type_hint(builder_, level_ + 1)) {
+        result_ = true;
+        exit_section_(builder_, level_, marker_, HINTED_TYPE, result_, true, null);
+      }
+      else if (priority_ < 2 && qualified_operator(builder_, level_ + 1)) {
+        while (true) {
+          result_ = report_error_(builder_, type(builder_, level_, 2));
+          if (!qualified_operator(builder_, level_ + 1)) break;
+        }
+        exit_section_(builder_, level_, marker_, OPERATOR_TYPE, result_, true, null);
+      }
+      else if (priority_ < 3 && consumeTokenSmart(builder_, RIGHT_ARROW)) {
+        result_ = type(builder_, level_, 3);
+        exit_section_(builder_, level_, marker_, FUNCTION_TYPE, result_, true, null);
+      }
+      else if (priority_ < 3 && consumeTokenSmart(builder_, RIGHT_FAT_ARROW)) {
+        result_ = type(builder_, level_, 3);
+        exit_section_(builder_, level_, marker_, CONSTRAINED_TYPE, result_, true, null);
+      }
+      else if (priority_ < 5 && app_type_0(builder_, level_ + 1)) {
+        result_ = type(builder_, level_, 5);
+        exit_section_(builder_, level_, marker_, APP_TYPE, result_, true, null);
+      }
+      else {
+        exit_section_(builder_, level_, marker_, null, false, false, null);
+        break;
+      }
+    }
+    return result_;
+  }
+
+  public static boolean forall_type(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "forall_type")) return false;
+    if (!nextTokenIsSmart(builder_, FORALL, FORALLU)) return false;
+    boolean result_, pinned_;
+    Marker marker_ = enter_section_(builder_, level_, _NONE_, null);
+    result_ = forall_type_0(builder_, level_ + 1);
+    pinned_ = result_;
+    result_ = pinned_ && type(builder_, level_, 1);
+    exit_section_(builder_, level_, marker_, FORALL_TYPE, result_, pinned_, null);
+    return result_ || pinned_;
+  }
+
+  // forall type_var_binding+ "."
+  private static boolean forall_type_0(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "forall_type_0")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = forall(builder_, level_ + 1);
+    result_ = result_ && forall_type_0_1(builder_, level_ + 1);
+    result_ = result_ && consumeToken(builder_, DOT);
+    exit_section_(builder_, marker_, null, result_);
+    return result_;
+  }
+
+  // type_var_binding+
+  private static boolean forall_type_0_1(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "forall_type_0_1")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = type_var_binding(builder_, level_ + 1);
+    while (result_) {
+      int pos_ = current_position_(builder_);
+      if (!type_var_binding(builder_, level_ + 1)) break;
+      if (!empty_element_parsed_guard_(builder_, "forall_type_0_1", pos_)) break;
+    }
+    exit_section_(builder_, marker_, null, result_);
+    return result_;
+  }
+
+  // '-' INT
+  public static boolean negative_int_type(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "negative_int_type")) return false;
+    if (!nextTokenIsSmart(builder_, MINUS)) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = consumeTokensSmart(builder_, 0, MINUS, INT);
+    exit_section_(builder_, marker_, NEGATIVE_INT_TYPE, result_);
+    return result_;
+  }
+
+  // &type
+  private static boolean app_type_0(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "app_type_0")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_, level_, _AND_);
+    result_ = type(builder_, level_ + 1, -1);
+    exit_section_(builder_, level_, marker_, result_, false, null);
+    return result_;
+  }
+
+  // "_"
+  public static boolean wildcard_type(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "wildcard_type")) return false;
+    if (!nextTokenIsSmart(builder_, UNDERSCORE)) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = consumeTokenSmart(builder_, UNDERSCORE);
+    exit_section_(builder_, marker_, WILDCARD_TYPE, result_);
+    return result_;
+  }
+
+  // identifier
+  public static boolean variable_type(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "variable_type")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_, level_, _NONE_, VARIABLE_TYPE, "<variable type>");
+    result_ = identifier(builder_, level_ + 1);
+    exit_section_(builder_, level_, marker_, result_, false, null);
+    return result_;
+  }
+
+  // qualified_proper_name
+  public static boolean constructor_type(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "constructor_type")) return false;
+    if (!nextTokenIsSmart(builder_, UPPER)) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = qualified_proper_name(builder_, level_ + 1);
+    exit_section_(builder_, marker_, CONSTRUCTOR_TYPE, result_);
+    return result_;
+  }
+
+  // qualified_symbol
+  public static boolean symbol_type(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "symbol_type")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_, level_, _NONE_, SYMBOL_TYPE, "<symbol type>");
+    result_ = qualified_symbol(builder_, level_ + 1);
+    exit_section_(builder_, level_, marker_, result_, false, null);
+    return result_;
+  }
+
+  // string
+  public static boolean string_type(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "string_type")) return false;
+    if (!nextTokenIsSmart(builder_, RAW_STRING, STRING)) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_, level_, _NONE_, STRING_TYPE, "<string type>");
+    result_ = string(builder_, level_ + 1);
+    exit_section_(builder_, level_, marker_, result_, false, null);
+    return result_;
+  }
+
+  // INT
+  public static boolean int_type(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "int_type")) return false;
+    if (!nextTokenIsSmart(builder_, INT)) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = consumeTokenSmart(builder_, INT);
+    exit_section_(builder_, marker_, INT_TYPE, result_);
+    return result_;
+  }
+
+  // identifier "?"
+  public static boolean hole_type(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "hole_type")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_, level_, _NONE_, HOLE_TYPE, "<hole type>");
+    result_ = identifier(builder_, level_ + 1);
+    result_ = result_ && consumeToken(builder_, "?");
+    exit_section_(builder_, level_, marker_, result_, false, null);
+    return result_;
+  }
+
+  // "(->)"
+  public static boolean arrow_symbol_type(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "arrow_symbol_type")) return false;
+    if (!nextTokenIsSmart(builder_, SYMBOL_ARR)) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = consumeTokenSmart(builder_, SYMBOL_ARR);
+    exit_section_(builder_, marker_, ARROW_SYMBOL_TYPE, result_);
+    return result_;
+  }
+
+  // "{" [row] "}"
+  public static boolean record_type(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "record_type")) return false;
+    if (!nextTokenIsSmart(builder_, LEFT_BRACE)) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = consumeTokenSmart(builder_, LEFT_BRACE);
+    result_ = result_ && record_type_1(builder_, level_ + 1);
+    result_ = result_ && consumeToken(builder_, RIGHT_BRACE);
+    exit_section_(builder_, marker_, RECORD_TYPE, result_);
+    return result_;
+  }
+
+  // [row]
+  private static boolean record_type_1(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "record_type_1")) return false;
+    row(builder_, level_ + 1);
+    return true;
+  }
+
+  // "(" [row | forall_type | type_kinded_atom type_hint] ")"
+  public static boolean row_type(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "row_type")) return false;
+    if (!nextTokenIsSmart(builder_, LEFT_PAREN)) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = consumeTokenSmart(builder_, LEFT_PAREN);
+    result_ = result_ && row_type_1(builder_, level_ + 1);
+    result_ = result_ && consumeToken(builder_, RIGHT_PAREN);
+    exit_section_(builder_, marker_, ROW_TYPE, result_);
+    return result_;
+  }
+
+  // [row | forall_type | type_kinded_atom type_hint]
+  private static boolean row_type_1(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "row_type_1")) return false;
+    row_type_1_0(builder_, level_ + 1);
+    return true;
+  }
+
+  // row | forall_type | type_kinded_atom type_hint
+  private static boolean row_type_1_0(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "row_type_1_0")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = row(builder_, level_ + 1);
+    if (!result_) result_ = forall_type(builder_, level_ + 1);
+    if (!result_) result_ = row_type_1_0_2(builder_, level_ + 1);
+    exit_section_(builder_, marker_, null, result_);
+    return result_;
+  }
+
+  // type_kinded_atom type_hint
+  private static boolean row_type_1_0_2(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "row_type_1_0_2")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = type_kinded_atom(builder_, level_ + 1);
+    result_ = result_ && type_hint(builder_, level_ + 1);
+    exit_section_(builder_, marker_, null, result_);
     return result_;
   }
 

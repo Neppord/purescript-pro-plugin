@@ -29,12 +29,6 @@ public class PurescriptDataDeclarationImpl extends PurescriptDeclarationImpl imp
 
   @Override
   @NotNull
-  public List<PurescriptHoleType> getHoleTypeList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptHoleType.class);
-  }
-
-  @Override
-  @NotNull
   public List<PurescriptIdentifier> getIdentifierList() {
     return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptIdentifier.class);
   }
@@ -47,38 +41,14 @@ public class PurescriptDataDeclarationImpl extends PurescriptDeclarationImpl imp
 
   @Override
   @NotNull
-  public List<PurescriptQualifiedOperator> getQualifiedOperatorList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptQualifiedOperator.class);
-  }
-
-  @Override
-  @NotNull
-  public List<PurescriptQualifiedProperName> getQualifiedProperNameList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptQualifiedProperName.class);
-  }
-
-  @Override
-  @NotNull
-  public List<PurescriptQualifiedSymbol> getQualifiedSymbolList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptQualifiedSymbol.class);
-  }
-
-  @Override
-  @NotNull
-  public List<PurescriptTypeHint> getTypeHintList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptTypeHint.class);
+  public List<PurescriptType> getTypeList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptType.class);
   }
 
   @Override
   @NotNull
   public List<PurescriptValueSignature> getValueSignatureList() {
     return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptValueSignature.class);
-  }
-
-  @Override
-  @NotNull
-  public List<PurescriptWildcard> getWildcardList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptWildcard.class);
   }
 
 }

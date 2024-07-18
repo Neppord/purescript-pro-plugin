@@ -7,25 +7,7 @@ import com.intellij.psi.PsiElement;
 
 public interface PurescriptTypeHint extends PsiElement {
 
-  @NotNull
-  List<PurescriptHoleType> getHoleTypeList();
-
-  @NotNull
-  List<PurescriptIdentifier> getIdentifierList();
-
-  @NotNull
-  List<PurescriptQualifiedOperator> getQualifiedOperatorList();
-
-  @NotNull
-  List<PurescriptQualifiedProperName> getQualifiedProperNameList();
-
-  @NotNull
-  List<PurescriptQualifiedSymbol> getQualifiedSymbolList();
-
-  @NotNull
-  List<PurescriptTypeHint> getTypeHintList();
-
-  @NotNull
-  List<PurescriptWildcard> getWildcardList();
+  @Nullable
+  PurescriptType getType();
 
 }

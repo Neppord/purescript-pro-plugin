@@ -13,8 +13,10 @@ public interface PurescriptTokens {
   IElementType ACCESSOR_EXPRESSION = new PurescriptElementType("ACCESSOR_EXPRESSION");
   IElementType ADO_EXPRESSION = new PurescriptElementType("ADO_EXPRESSION");
   IElementType ALL_CONSTRUCTORS = new PurescriptElementType("ALL_CONSTRUCTORS");
+  IElementType APP_TYPE = new PurescriptElementType("APP_TYPE");
   IElementType ARRAY_BINDER = new PurescriptElementType("ARRAY_BINDER");
   IElementType ARRAY_EXPRESSION = new PurescriptElementType("ARRAY_EXPRESSION");
+  IElementType ARROW_SYMBOL_TYPE = new PurescriptElementType("ARROW_SYMBOL_TYPE");
   IElementType AT_EXPRESSION = new PurescriptElementType("AT_EXPRESSION");
   IElementType BACKTICK_EXPRESSION = new PurescriptElementType("BACKTICK_EXPRESSION");
   IElementType BINDER = new PurescriptElementType("BINDER");
@@ -31,7 +33,9 @@ public interface PurescriptTokens {
   IElementType CLASS_EXPORT_ITEM = new PurescriptElementType("CLASS_EXPORT_ITEM");
   IElementType CLASS_IMPORT_ITEM = new PurescriptElementType("CLASS_IMPORT_ITEM");
   IElementType COMPOUND_STATEMENT = new PurescriptElementType("COMPOUND_STATEMENT");
+  IElementType CONSTRAINED_TYPE = new PurescriptElementType("CONSTRAINED_TYPE");
   IElementType CONSTRUCTORS = new PurescriptElementType("CONSTRUCTORS");
+  IElementType CONSTRUCTOR_TYPE = new PurescriptElementType("CONSTRUCTOR_TYPE");
   IElementType DATA_DECLARATION = new PurescriptElementType("DATA_DECLARATION");
   IElementType DATA_SIGNATURE_DECLARATION = new PurescriptElementType("DATA_SIGNATURE_DECLARATION");
   IElementType DECLARATION = new PurescriptElementType("DECLARATION");
@@ -44,9 +48,12 @@ public interface PurescriptTokens {
   IElementType EXPRESSION = new PurescriptElementType("EXPRESSION");
   IElementType EXPRESSION_STATEMENT = new PurescriptElementType("EXPRESSION_STATEMENT");
   IElementType FIXITY_DECLARATION = new PurescriptElementType("FIXITY_DECLARATION");
+  IElementType FORALL_TYPE = new PurescriptElementType("FORALL_TYPE");
   IElementType FOREIGN_IMPORT_DATA_DECLARATION = new PurescriptElementType("FOREIGN_IMPORT_DATA_DECLARATION");
   IElementType FOREIGN_IMPORT_DECLARATION = new PurescriptElementType("FOREIGN_IMPORT_DECLARATION");
+  IElementType FUNCTION_TYPE = new PurescriptElementType("FUNCTION_TYPE");
   IElementType GUARD = new PurescriptElementType("GUARD");
+  IElementType HINTED_TYPE = new PurescriptElementType("HINTED_TYPE");
   IElementType HOLE_EXPRESSION = new PurescriptElementType("HOLE_EXPRESSION");
   IElementType HOLE_TYPE = new PurescriptElementType("HOLE_TYPE");
   IElementType IDENTIFIER = new PurescriptElementType("IDENTIFIER");
@@ -60,18 +67,21 @@ public interface PurescriptTokens {
   IElementType INSTANCE_DECLARATION = new PurescriptElementType("INSTANCE_DECLARATION");
   IElementType INSTANCE_HEAD = new PurescriptElementType("INSTANCE_HEAD");
   IElementType INSTANCE_NAME = new PurescriptElementType("INSTANCE_NAME");
+  IElementType INT_TYPE = new PurescriptElementType("INT_TYPE");
   IElementType LAMBDA_EXPRESSION = new PurescriptElementType("LAMBDA_EXPRESSION");
   IElementType LET_EXPRESSION = new PurescriptElementType("LET_EXPRESSION");
   IElementType LET_STATEMENT = new PurescriptElementType("LET_STATEMENT");
   IElementType MINUS_EXPRESSION = new PurescriptElementType("MINUS_EXPRESSION");
   IElementType MODULE_EXPORT_ITEM = new PurescriptElementType("MODULE_EXPORT_ITEM");
   IElementType MODULE_NAME = new PurescriptElementType("MODULE_NAME");
+  IElementType NEGATIVE_INT_TYPE = new PurescriptElementType("NEGATIVE_INT_TYPE");
   IElementType NEWTYPE_DECLARATION = new PurescriptElementType("NEWTYPE_DECLARATION");
   IElementType NEWTYPE_SIGNATURE_DECLARATION = new PurescriptElementType("NEWTYPE_SIGNATURE_DECLARATION");
   IElementType NO_CONSTRUCTORS = new PurescriptElementType("NO_CONSTRUCTORS");
   IElementType NUMBER_EXPRESSION = new PurescriptElementType("NUMBER_EXPRESSION");
   IElementType OP = new PurescriptElementType("OP");
   IElementType OPERATOR_EXPRESSION = new PurescriptElementType("OPERATOR_EXPRESSION");
+  IElementType OPERATOR_TYPE = new PurescriptElementType("OPERATOR_TYPE");
   IElementType PARENTHESIS_EXPRESSION = new PurescriptElementType("PARENTHESIS_EXPRESSION");
   IElementType PROPER_NAME = new PurescriptElementType("PROPER_NAME");
   IElementType QUALIFIED_IDENTIFIER_EXPRESSION = new PurescriptElementType("QUALIFIED_IDENTIFIER_EXPRESSION");
@@ -81,14 +91,19 @@ public interface PurescriptTokens {
   IElementType QUALIFIED_SYMBOL = new PurescriptElementType("QUALIFIED_SYMBOL");
   IElementType RECORD_BINDER = new PurescriptElementType("RECORD_BINDER");
   IElementType RECORD_EXPRESSION = new PurescriptElementType("RECORD_EXPRESSION");
+  IElementType RECORD_TYPE = new PurescriptElementType("RECORD_TYPE");
   IElementType RECORD_UPDATE_EXPRESSION = new PurescriptElementType("RECORD_UPDATE_EXPRESSION");
   IElementType ROLE_DECLARATION = new PurescriptElementType("ROLE_DECLARATION");
+  IElementType ROW_TYPE = new PurescriptElementType("ROW_TYPE");
   IElementType SOME_CONSTRUCTORS = new PurescriptElementType("SOME_CONSTRUCTORS");
   IElementType STATEMENT = new PurescriptElementType("STATEMENT");
   IElementType STRING_EXPRESSION = new PurescriptElementType("STRING_EXPRESSION");
+  IElementType STRING_TYPE = new PurescriptElementType("STRING_TYPE");
   IElementType SYMBOL_EXPORT_ITEM = new PurescriptElementType("SYMBOL_EXPORT_ITEM");
   IElementType SYMBOL_EXPRESSION = new PurescriptElementType("SYMBOL_EXPRESSION");
   IElementType SYMBOL_IMPORT_ITEM = new PurescriptElementType("SYMBOL_IMPORT_ITEM");
+  IElementType SYMBOL_TYPE = new PurescriptElementType("SYMBOL_TYPE");
+  IElementType TYPE = new PurescriptElementType("TYPE");
   IElementType TYPE_DECLARATION = new PurescriptElementType("TYPE_DECLARATION");
   IElementType TYPE_EXPORT_ITEM = new PurescriptElementType("TYPE_EXPORT_ITEM");
   IElementType TYPE_EXPRESSION = new PurescriptElementType("TYPE_EXPRESSION");
@@ -102,9 +117,11 @@ public interface PurescriptTokens {
   IElementType VALUE_IMPORT_ITEM = new PurescriptElementType("VALUE_IMPORT_ITEM");
   IElementType VALUE_SIGNATURE = new PurescriptElementType("VALUE_SIGNATURE");
   IElementType VALUE_SIGNATURE_DECLARATION = new PurescriptElementType("VALUE_SIGNATURE_DECLARATION");
+  IElementType VARIABLE_TYPE = new PurescriptElementType("VARIABLE_TYPE");
   IElementType WHERE_BODY = new PurescriptElementType("WHERE_BODY");
   IElementType WILDCARD = new PurescriptElementType("WILDCARD");
   IElementType WILDCARD_EXPRESSION = new PurescriptElementType("WILDCARD_EXPRESSION");
+  IElementType WILDCARD_TYPE = new PurescriptElementType("WILDCARD_TYPE");
 
   IElementType ADO = new PurescriptTokenType("ado");
   IElementType AS = new PurescriptTokenType("as");
@@ -169,7 +186,7 @@ public interface PurescriptTokens {
   IElementType THEN = new PurescriptTokenType("then");
   IElementType TICK = new PurescriptTokenType("`");
   IElementType TRUE = new PurescriptTokenType("true");
-  IElementType TYPE = new PurescriptTokenType("type");
+  IElementType TYPE_ = new PurescriptTokenType("type");
   IElementType UNDERSCORE = new PurescriptTokenType("_");
   IElementType UPPER = new PurescriptTokenType("UPPER");
   IElementType WHERE = new PurescriptTokenType("where");
@@ -186,11 +203,17 @@ public interface PurescriptTokens {
       else if (type == ALL_CONSTRUCTORS) {
         return new PurescriptAllConstructorsImpl(node);
       }
+      else if (type == APP_TYPE) {
+        return new PurescriptAppTypeImpl(node);
+      }
       else if (type == ARRAY_BINDER) {
         return new PurescriptArrayBinderImpl(node);
       }
       else if (type == ARRAY_EXPRESSION) {
         return new PurescriptArrayExpressionImpl(node);
+      }
+      else if (type == ARROW_SYMBOL_TYPE) {
+        return new PurescriptArrowSymbolTypeImpl(node);
       }
       else if (type == AT_EXPRESSION) {
         return new PurescriptAtExpressionImpl(node);
@@ -240,6 +263,12 @@ public interface PurescriptTokens {
       else if (type == COMPOUND_STATEMENT) {
         return new PurescriptCompoundStatementImpl(node);
       }
+      else if (type == CONSTRAINED_TYPE) {
+        return new PurescriptConstrainedTypeImpl(node);
+      }
+      else if (type == CONSTRUCTOR_TYPE) {
+        return new PurescriptConstructorTypeImpl(node);
+      }
       else if (type == DATA_DECLARATION) {
         return new PurescriptDataDeclarationImpl(node);
       }
@@ -267,14 +296,23 @@ public interface PurescriptTokens {
       else if (type == FIXITY_DECLARATION) {
         return new PurescriptFixityDeclarationImpl(node);
       }
+      else if (type == FORALL_TYPE) {
+        return new PurescriptForallTypeImpl(node);
+      }
       else if (type == FOREIGN_IMPORT_DATA_DECLARATION) {
         return new PurescriptForeignImportDataDeclarationImpl(node);
       }
       else if (type == FOREIGN_IMPORT_DECLARATION) {
         return new PurescriptForeignImportDeclarationImpl(node);
       }
+      else if (type == FUNCTION_TYPE) {
+        return new PurescriptFunctionTypeImpl(node);
+      }
       else if (type == GUARD) {
         return new PurescriptGuardImpl(node);
+      }
+      else if (type == HINTED_TYPE) {
+        return new PurescriptHintedTypeImpl(node);
       }
       else if (type == HOLE_EXPRESSION) {
         return new PurescriptHoleExpressionImpl(node);
@@ -312,6 +350,9 @@ public interface PurescriptTokens {
       else if (type == INSTANCE_NAME) {
         return new PurescriptInstanceNameImpl(node);
       }
+      else if (type == INT_TYPE) {
+        return new PurescriptIntTypeImpl(node);
+      }
       else if (type == LAMBDA_EXPRESSION) {
         return new PurescriptLambdaExpressionImpl(node);
       }
@@ -330,6 +371,9 @@ public interface PurescriptTokens {
       else if (type == MODULE_NAME) {
         return new PurescriptModuleNameImpl(node);
       }
+      else if (type == NEGATIVE_INT_TYPE) {
+        return new PurescriptNegativeIntTypeImpl(node);
+      }
       else if (type == NEWTYPE_DECLARATION) {
         return new PurescriptNewtypeDeclarationImpl(node);
       }
@@ -347,6 +391,9 @@ public interface PurescriptTokens {
       }
       else if (type == OPERATOR_EXPRESSION) {
         return new PurescriptOperatorExpressionImpl(node);
+      }
+      else if (type == OPERATOR_TYPE) {
+        return new PurescriptOperatorTypeImpl(node);
       }
       else if (type == PARENTHESIS_EXPRESSION) {
         return new PurescriptParenthesisExpressionImpl(node);
@@ -375,17 +422,26 @@ public interface PurescriptTokens {
       else if (type == RECORD_EXPRESSION) {
         return new PurescriptRecordExpressionImpl(node);
       }
+      else if (type == RECORD_TYPE) {
+        return new PurescriptRecordTypeImpl(node);
+      }
       else if (type == RECORD_UPDATE_EXPRESSION) {
         return new PurescriptRecordUpdateExpressionImpl(node);
       }
       else if (type == ROLE_DECLARATION) {
         return new PurescriptRoleDeclarationImpl(node);
       }
+      else if (type == ROW_TYPE) {
+        return new PurescriptRowTypeImpl(node);
+      }
       else if (type == SOME_CONSTRUCTORS) {
         return new PurescriptSomeConstructorsImpl(node);
       }
       else if (type == STRING_EXPRESSION) {
         return new PurescriptStringExpressionImpl(node);
+      }
+      else if (type == STRING_TYPE) {
+        return new PurescriptStringTypeImpl(node);
       }
       else if (type == SYMBOL_EXPORT_ITEM) {
         return new PurescriptSymbolExportItemImpl(node);
@@ -395,6 +451,9 @@ public interface PurescriptTokens {
       }
       else if (type == SYMBOL_IMPORT_ITEM) {
         return new PurescriptSymbolImportItemImpl(node);
+      }
+      else if (type == SYMBOL_TYPE) {
+        return new PurescriptSymbolTypeImpl(node);
       }
       else if (type == TYPE_DECLARATION) {
         return new PurescriptTypeDeclarationImpl(node);
@@ -435,6 +494,9 @@ public interface PurescriptTokens {
       else if (type == VALUE_SIGNATURE_DECLARATION) {
         return new PurescriptValueSignatureDeclarationImpl(node);
       }
+      else if (type == VARIABLE_TYPE) {
+        return new PurescriptVariableTypeImpl(node);
+      }
       else if (type == WHERE_BODY) {
         return new PurescriptWhereBodyImpl(node);
       }
@@ -443,6 +505,9 @@ public interface PurescriptTokens {
       }
       else if (type == WILDCARD_EXPRESSION) {
         return new PurescriptWildcardExpressionImpl(node);
+      }
+      else if (type == WILDCARD_TYPE) {
+        return new PurescriptWildcardTypeImpl(node);
       }
       throw new AssertionError("Unknown element type: " + type);
     }

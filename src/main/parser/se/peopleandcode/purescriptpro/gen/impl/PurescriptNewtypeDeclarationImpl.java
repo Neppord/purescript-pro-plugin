@@ -28,12 +28,6 @@ public class PurescriptNewtypeDeclarationImpl extends PurescriptDeclarationImpl 
   }
 
   @Override
-  @Nullable
-  public PurescriptHoleType getHoleType() {
-    return findChildByClass(PurescriptHoleType.class);
-  }
-
-  @Override
   @NotNull
   public List<PurescriptIdentifier> getIdentifierList() {
     return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptIdentifier.class);
@@ -46,57 +40,15 @@ public class PurescriptNewtypeDeclarationImpl extends PurescriptDeclarationImpl 
   }
 
   @Override
-  @NotNull
-  public List<PurescriptQualifiedOperator> getQualifiedOperatorList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptQualifiedOperator.class);
-  }
-
-  @Override
   @Nullable
-  public PurescriptQualifiedProperName getQualifiedProperName() {
-    return findChildByClass(PurescriptQualifiedProperName.class);
-  }
-
-  @Override
-  @Nullable
-  public PurescriptQualifiedSymbol getQualifiedSymbol() {
-    return findChildByClass(PurescriptQualifiedSymbol.class);
-  }
-
-  @Override
-  @NotNull
-  public List<PurescriptTypeHint> getTypeHintList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptTypeHint.class);
+  public PurescriptType getType() {
+    return findChildByClass(PurescriptType.class);
   }
 
   @Override
   @NotNull
   public List<PurescriptValueSignature> getValueSignatureList() {
     return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptValueSignature.class);
-  }
-
-  @Override
-  @Nullable
-  public PurescriptWildcard getWildcard() {
-    return findChildByClass(PurescriptWildcard.class);
-  }
-
-  @Override
-  @Nullable
-  public PsiElement getInt() {
-    return findChildByType(INT);
-  }
-
-  @Override
-  @Nullable
-  public PsiElement getRawString() {
-    return findChildByType(RAW_STRING);
-  }
-
-  @Override
-  @Nullable
-  public PsiElement getString() {
-    return findChildByType(STRING);
   }
 
 }
