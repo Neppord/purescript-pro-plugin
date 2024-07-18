@@ -3543,9 +3543,20 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_;
   }
 
-  // &type
+  // same_line_or_indented &type
   private static boolean app_type_0(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "app_type_0")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = same_line_or_indented(builder_, level_ + 1);
+    result_ = result_ && app_type_0_1(builder_, level_ + 1);
+    exit_section_(builder_, marker_, null, result_);
+    return result_;
+  }
+
+  // &type
+  private static boolean app_type_0_1(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "app_type_0_1")) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_, level_, _AND_);
     result_ = type(builder_, level_ + 1, -1);

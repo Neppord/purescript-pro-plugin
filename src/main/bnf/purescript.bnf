@@ -290,7 +290,7 @@ type ::= hinted_type
   | app_type
   | atom_type
 
-app_type ::= type (&type) type
+app_type ::= type (same_line_or_indented &type) type
 hinted_type ::= type type_hint
 forall_type ::= forall type_var_binding+ "." type
 operator_type ::= type (qualified_operator type)+;
