@@ -26,7 +26,7 @@ public interface PurescriptLambdaExpression extends PurescriptExpression {
   List<PurescriptRecordBinder> getRecordBinderList();
 
   @NotNull
-  List<PurescriptTypeHint> getTypeHintList();
+  List<PurescriptType> getTypeList();
 
   @NotNull
   List<PurescriptWildcard> getWildcardList();

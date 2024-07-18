@@ -247,7 +247,8 @@ private atom_type
   | hole_type
   | arrow_symbol_type
   | record_type
-  | row_type ;
+  | type_with_parenthesis
+  ;
 
 
 wildcard_type ::= "_";
@@ -258,7 +259,13 @@ string_type ::= string;
 int_type ::= INT;
 arrow_symbol_type ::= "(->)";
 record_type ::= "{" [row] "}";
-row_type ::= "(" [row | forall_type | type_kinded_atom type_hint] ")";
+private type_with_parenthesis ::= empty_type | row_type | parenthesis_type | kinded_type;
+empty_type ::= "(" ")";
+parenthesis_type ::= "(" type ")";
+row_type ::= "(" row ")";
+kinded_type ::= "(" type_kinded_atom type_hint")";
+
+
 
 private type_kinded_atom
     ::= '_'
@@ -488,7 +495,7 @@ private label ::=
     | 'where'
     )
     ;
-type_hint ::= "::" type { pin=1 };
+private type_hint ::= "::" type { pin=1 };
 private same_line_or_indented ::= <<check_offside>> {
   name="same line or indented"
   pin=1

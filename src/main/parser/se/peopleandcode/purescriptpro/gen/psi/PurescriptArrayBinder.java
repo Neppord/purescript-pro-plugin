@@ -11,6 +11,6 @@ public interface PurescriptArrayBinder extends PsiElement {
   List<PurescriptBinder> getBinderList();
 
   @NotNull
-  List<PurescriptTypeHint> getTypeHintList();
+  List<PurescriptType> getTypeList();
 
 }

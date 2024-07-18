@@ -8,5 +8,8 @@ import se.peopleandcode.purescriptpro.PurescriptParserDefinition
 class TypesTest : ParsingTestCase("types", "purs", PurescriptParserDefinition()) {
     fun testConstructorSimple() = doTest(true, true)
     fun testFunctionSimple() = doTest(true, true)
+    fun testNewType() = doTest(true, true)
+    fun testParenthesis() = doTest(true, true)
+    fun testRecord() = doTest(true, true)
     override fun getTestDataPath() = "src/test/testData"
 }

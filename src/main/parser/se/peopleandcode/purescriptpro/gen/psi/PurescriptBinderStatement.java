@@ -14,6 +14,6 @@ public interface PurescriptBinderStatement extends PurescriptStatement {
   PurescriptExpression getExpression();
 
   @Nullable
-  PurescriptTypeHint getTypeHint();
+  PurescriptType getType();
 
 }

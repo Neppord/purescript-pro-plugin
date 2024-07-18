@@ -10,7 +10,7 @@ public interface PurescriptTypeExpression extends PurescriptExpression {
   @NotNull
   PurescriptExpression getExpression();
 
-  @NotNull
-  PurescriptTypeHint getTypeHint();
+  @Nullable
+  PurescriptType getType();
 
 }

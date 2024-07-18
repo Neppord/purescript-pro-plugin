@@ -10,7 +10,7 @@ public interface PurescriptForeignImportDataDeclaration extends PurescriptDeclar
   @NotNull
   PurescriptProperName getProperName();
 
-  @NotNull
-  PurescriptTypeHint getTypeHint();
+  @Nullable
+  PurescriptType getType();
 
 }

@@ -41,8 +41,8 @@ public class PurescriptBinderStatementImpl extends PurescriptStatementImpl imple
 
   @Override
   @Nullable
-  public PurescriptTypeHint getTypeHint() {
-    return findChildByClass(PurescriptTypeHint.class);
+  public PurescriptType getType() {
+    return findChildByClass(PurescriptType.class);
   }
 
 }

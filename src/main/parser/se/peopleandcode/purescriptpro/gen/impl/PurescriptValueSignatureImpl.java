@@ -34,9 +34,9 @@ public class PurescriptValueSignatureImpl extends ASTWrapperPsiElement implement
   }
 
   @Override
-  @NotNull
-  public PurescriptTypeHint getTypeHint() {
-    return findNotNullChildByClass(PurescriptTypeHint.class);
+  @Nullable
+  public PurescriptType getType() {
+    return findChildByClass(PurescriptType.class);
   }
 
 }

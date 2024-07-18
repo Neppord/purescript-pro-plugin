@@ -139,6 +139,10 @@ public class PurescriptVisitor extends PsiElementVisitor {
     visitExpression(o);
   }
 
+  public void visitEmptyType(@NotNull PurescriptEmptyType o) {
+    visitType(o);
+  }
+
   public void visitExportItem(@NotNull PurescriptExportItem o) {
     visitPsiElement(o);
   }
@@ -239,6 +243,10 @@ public class PurescriptVisitor extends PsiElementVisitor {
     visitType(o);
   }
 
+  public void visitKindedType(@NotNull PurescriptKindedType o) {
+    visitType(o);
+  }
+
   public void visitLambdaExpression(@NotNull PurescriptLambdaExpression o) {
     visitExpression(o);
   }
@@ -297,6 +305,10 @@ public class PurescriptVisitor extends PsiElementVisitor {
 
   public void visitParenthesisExpression(@NotNull PurescriptParenthesisExpression o) {
     visitExpression(o);
+  }
+
+  public void visitParenthesisType(@NotNull PurescriptParenthesisType o) {
+    visitType(o);
   }
 
   public void visitProperName(@NotNull PurescriptProperName o) {
@@ -393,10 +405,6 @@ public class PurescriptVisitor extends PsiElementVisitor {
 
   public void visitTypeExpression(@NotNull PurescriptTypeExpression o) {
     visitExpression(o);
-  }
-
-  public void visitTypeHint(@NotNull PurescriptTypeHint o) {
-    visitPsiElement(o);
   }
 
   public void visitTypeImportItem(@NotNull PurescriptTypeImportItem o) {

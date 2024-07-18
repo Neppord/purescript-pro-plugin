@@ -34,9 +34,9 @@ public class PurescriptForeignImportDataDeclarationImpl extends PurescriptDeclar
   }
 
   @Override
-  @NotNull
-  public PurescriptTypeHint getTypeHint() {
-    return findNotNullChildByClass(PurescriptTypeHint.class);
+  @Nullable
+  public PurescriptType getType() {
+    return findChildByClass(PurescriptType.class);
   }
 
 }

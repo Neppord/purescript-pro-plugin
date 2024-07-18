@@ -29,7 +29,7 @@ public interface PurescriptValueDeclaration extends PurescriptDeclaration {
   List<PurescriptRecordBinder> getRecordBinderList();
 
   @NotNull
-  List<PurescriptTypeHint> getTypeHintList();
+  List<PurescriptType> getTypeList();
 
   @NotNull
   List<PurescriptWhereBody> getWhereBodyList();

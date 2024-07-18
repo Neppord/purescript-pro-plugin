@@ -65,8 +65,8 @@ public class PurescriptBinderImpl extends ASTWrapperPsiElement implements Puresc
 
   @Override
   @NotNull
-  public List<PurescriptTypeHint> getTypeHintList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptTypeHint.class);
+  public List<PurescriptType> getTypeList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptType.class);
   }
 
   @Override

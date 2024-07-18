@@ -7,19 +7,7 @@ import com.intellij.psi.PsiElement;
 
 public interface PurescriptRowType extends PurescriptType {
 
-  @Nullable
-  PurescriptQualifiedProperName getQualifiedProperName();
-
-  @Nullable
-  PurescriptQualifiedSymbol getQualifiedSymbol();
-
-  @Nullable
-  PurescriptType getType();
-
   @NotNull
-  List<PurescriptTypeHint> getTypeHintList();
-
-  @Nullable
-  PsiElement getInt();
+  List<PurescriptType> getTypeList();
 
 }

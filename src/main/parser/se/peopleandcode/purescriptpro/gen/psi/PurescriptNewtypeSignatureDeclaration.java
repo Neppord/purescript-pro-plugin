@@ -10,7 +10,7 @@ public interface PurescriptNewtypeSignatureDeclaration extends PurescriptDeclara
   @NotNull
   PurescriptProperName getProperName();
 
-  @NotNull
-  PurescriptTypeHint getTypeHint();
+  @Nullable
+  PurescriptType getType();
 
 }

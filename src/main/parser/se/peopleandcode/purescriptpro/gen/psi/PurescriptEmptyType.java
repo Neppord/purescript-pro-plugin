@@ -5,9 +5,6 @@ import java.util.List;
 import org.jetbrains.annotations.*;
 import com.intellij.psi.PsiElement;
 
-public interface PurescriptTypeHint extends PsiElement {
-
-  @Nullable
-  PurescriptType getType();
+public interface PurescriptEmptyType extends PurescriptType {
 
 }

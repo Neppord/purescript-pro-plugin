@@ -8,17 +8,17 @@ import com.intellij.psi.PsiElement;
 import com.intellij.psi.PsiElementVisitor;
 import com.intellij.psi.util.PsiTreeUtil;
 import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
-import com.intellij.extapi.psi.ASTWrapperPsiElement;
 import se.peopleandcode.purescriptpro.gen.psi.*;
 
-public class PurescriptTypeHintImpl extends ASTWrapperPsiElement implements PurescriptTypeHint {
+public class PurescriptKindedTypeImpl extends PurescriptTypeImpl implements PurescriptKindedType {
 
-  public PurescriptTypeHintImpl(@NotNull ASTNode node) {
+  public PurescriptKindedTypeImpl(@NotNull ASTNode node) {
     super(node);
   }
 
+  @Override
   public void accept(@NotNull PurescriptVisitor visitor) {
-    visitor.visitTypeHint(this);
+    visitor.visitKindedType(this);
   }
 
   @Override
@@ -29,8 +29,26 @@ public class PurescriptTypeHintImpl extends ASTWrapperPsiElement implements Pure
 
   @Override
   @Nullable
-  public PurescriptType getType() {
-    return findChildByClass(PurescriptType.class);
+  public PurescriptQualifiedProperName getQualifiedProperName() {
+    return findChildByClass(PurescriptQualifiedProperName.class);
+  }
+
+  @Override
+  @Nullable
+  public PurescriptQualifiedSymbol getQualifiedSymbol() {
+    return findChildByClass(PurescriptQualifiedSymbol.class);
+  }
+
+  @Override
+  @NotNull
+  public List<PurescriptType> getTypeList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptType.class);
+  }
+
+  @Override
+  @Nullable
+  public PsiElement getInt() {
+    return findChildByType(INT);
   }
 
 }

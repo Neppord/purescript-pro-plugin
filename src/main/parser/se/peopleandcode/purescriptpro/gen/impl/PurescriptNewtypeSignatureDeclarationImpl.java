@@ -34,9 +34,9 @@ public class PurescriptNewtypeSignatureDeclarationImpl extends PurescriptDeclara
   }
 
   @Override
-  @NotNull
-  public PurescriptTypeHint getTypeHint() {
-    return findNotNullChildByClass(PurescriptTypeHint.class);
+  @Nullable
+  public PurescriptType getType() {
+    return findChildByClass(PurescriptType.class);
   }
 
 }

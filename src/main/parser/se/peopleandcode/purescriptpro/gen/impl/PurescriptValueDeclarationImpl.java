@@ -71,8 +71,8 @@ public class PurescriptValueDeclarationImpl extends PurescriptDeclarationImpl im
 
   @Override
   @NotNull
-  public List<PurescriptTypeHint> getTypeHintList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptTypeHint.class);
+  public List<PurescriptType> getTypeList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptType.class);
   }
 
   @Override

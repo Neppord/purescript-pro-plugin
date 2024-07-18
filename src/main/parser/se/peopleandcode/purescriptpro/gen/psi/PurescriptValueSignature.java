@@ -10,7 +10,7 @@ public interface PurescriptValueSignature extends PsiElement {
   @NotNull
   PurescriptIdentifier getIdentifier();
 
-  @NotNull
-  PurescriptTypeHint getTypeHint();
+  @Nullable
+  PurescriptType getType();
 
 }

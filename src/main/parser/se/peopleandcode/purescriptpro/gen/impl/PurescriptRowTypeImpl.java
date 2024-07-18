@@ -28,33 +28,9 @@ public class PurescriptRowTypeImpl extends PurescriptTypeImpl implements Purescr
   }
 
   @Override
-  @Nullable
-  public PurescriptQualifiedProperName getQualifiedProperName() {
-    return findChildByClass(PurescriptQualifiedProperName.class);
-  }
-
-  @Override
-  @Nullable
-  public PurescriptQualifiedSymbol getQualifiedSymbol() {
-    return findChildByClass(PurescriptQualifiedSymbol.class);
-  }
-
-  @Override
-  @Nullable
-  public PurescriptType getType() {
-    return findChildByClass(PurescriptType.class);
-  }
-
-  @Override
   @NotNull
-  public List<PurescriptTypeHint> getTypeHintList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptTypeHint.class);
-  }
-
-  @Override
-  @Nullable
-  public PsiElement getInt() {
-    return findChildByType(INT);
+  public List<PurescriptType> getTypeList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptType.class);
   }
 
 }
