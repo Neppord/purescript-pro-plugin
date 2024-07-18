@@ -1,0 +1,12 @@
+package se.peopleandcode.purescriptpro.parser
+
+import com.intellij.testFramework.ParsingTestCase
+import com.intellij.testFramework.TestDataPath
+import se.peopleandcode.purescriptpro.PurescriptParserDefinition
+
+@TestDataPath("\$CONTENT_ROOT/testData/types")
+class TypesTest : ParsingTestCase("types", "purs", PurescriptParserDefinition()) {
+    fun testConstructorSimple() = doTest(true, true)
+    fun testFunctionSimple() = doTest(true, true)
+    override fun getTestDataPath() = "src/test/testData"
+}
