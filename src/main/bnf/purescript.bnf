@@ -307,19 +307,20 @@ private type_var_binding
     | '(' '@' identifier type_hint ')'
     ;
 
-expression ::= (type_expression
-  | operator_expression
+expression ::=
+  ( type_expression
   | backtick_expression
   | minus_expression
   | at_expression
   | call_expression
   | control_flow_expression
+  | operator_expression
   | record_update_expression
   | accessor_expression
   | ado_expression
   | do_expression
-  | atom_expression)
-  ;
+  | atom_expression
+  ) ;
 
 type_expression ::= expression type_hint;
 operator_expression ::= expression (qualified_operator  expression) + ;
