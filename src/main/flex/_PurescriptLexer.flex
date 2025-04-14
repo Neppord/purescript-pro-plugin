@@ -96,7 +96,7 @@ LINE_COMMENT=--[^\n]*\n
   "role"                   { return ROLE; }
   "then"                   { return THEN; }
   "true"                   { return TRUE; }
-  "type"                   { return TYPE; }
+  "type"                   { return TYPE_; }
   "where"                  { return WHERE; }
   "(->)"                   { return SYMBOL_ARR; }
   "(..)"                   { return SYMBOL_DOT_DOT; }

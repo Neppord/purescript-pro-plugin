@@ -42,7 +42,8 @@ object ParserUtil : PurescriptPsiBuilderInjector() {
 
     @JvmStatic
     fun on_offside(builder: PsiBuilder, level: Int): Boolean = when (builder) {
-        is PurescriptPsiBuilder -> builder.offside == builder.column
+        is PurescriptPsiBuilder ->
+            builder.offside == builder.column
         else -> error("Unknown PSI builder type `${builder::class.java}`")
     }
 }

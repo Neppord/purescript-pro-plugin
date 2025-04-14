@@ -1049,7 +1049,7 @@ public class _PurescriptLexer implements FlexLexer {
           // fall through
           case 118: break;
           case 49:
-            { return TYPE;
+            { return TYPE_;
             }
           // fall through
           case 119: break;
