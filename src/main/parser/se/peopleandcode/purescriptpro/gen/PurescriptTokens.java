@@ -163,6 +163,7 @@ public interface PurescriptTokens {
   IElementType LEFT_PAREN = new PurescriptTokenType("(");
   IElementType LEFT_SQUARE = new PurescriptTokenType("[");
   IElementType LET = new PurescriptTokenType("let");
+  IElementType LINE_COMMENT = new PurescriptTokenType("LINE_COMMENT");
   IElementType LOWER = new PurescriptTokenType("LOWER");
   IElementType MINUS = new PurescriptTokenType("-");
   IElementType MODULE = new PurescriptTokenType("module");

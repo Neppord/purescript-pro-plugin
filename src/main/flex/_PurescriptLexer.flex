@@ -39,6 +39,7 @@ STRING=\"([^\"\\\n]|\\.)*\"
 RAW_STRING=\"\"\"~\"\"\"
 INT=[0-9]+
 NUMBER=[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?
+LINE_COMMENT=--[^\n]*\n
 
 %%
 <YYINITIAL> {
@@ -112,6 +113,7 @@ NUMBER=[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?
   {RAW_STRING}             { return RAW_STRING; }
   {INT}                    { return INT; }
   {NUMBER}                 { return NUMBER; }
+  {LINE_COMMENT}           { return LINE_COMMENT; }
 
 }
 
