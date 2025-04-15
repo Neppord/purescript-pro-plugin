@@ -103,6 +103,14 @@ public class PurescriptVisitor extends PsiElementVisitor {
     visitType(o);
   }
 
+  public void visitConstraint(@NotNull PurescriptConstraint o) {
+    visitPsiElement(o);
+  }
+
+  public void visitConstraints(@NotNull PurescriptConstraints o) {
+    visitPsiElement(o);
+  }
+
   public void visitConstructorType(@NotNull PurescriptConstructorType o) {
     visitType(o);
   }

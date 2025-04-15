@@ -10,5 +10,6 @@ class ExpressionsTest : ParsingTestCase("expressions", "purs", PurescriptParserD
     fun testConstructor() = doTest(true, true)
     fun testParenthesis() = doTest(true, true)
     fun testOperator() = doTest(true, true)
+    fun testCallWithinParenthesis() = doTest(true, true)
     override fun getTestDataPath() = "src/test/testData"
 }

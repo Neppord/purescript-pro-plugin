@@ -8,6 +8,9 @@ import com.intellij.psi.PsiElement;
 public interface PurescriptInstanceHead extends PsiElement {
 
   @Nullable
+  PurescriptConstraints getConstraints();
+
+  @Nullable
   PurescriptIdentifier getIdentifier();
 
   @Nullable

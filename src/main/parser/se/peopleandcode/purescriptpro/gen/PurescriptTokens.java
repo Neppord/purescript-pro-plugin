@@ -34,6 +34,8 @@ public interface PurescriptTokens {
   IElementType CLASS_IMPORT_ITEM = new PurescriptElementType("CLASS_IMPORT_ITEM");
   IElementType COMPOUND_STATEMENT = new PurescriptElementType("COMPOUND_STATEMENT");
   IElementType CONSTRAINED_TYPE = new PurescriptElementType("CONSTRAINED_TYPE");
+  IElementType CONSTRAINT = new PurescriptElementType("CONSTRAINT");
+  IElementType CONSTRAINTS = new PurescriptElementType("CONSTRAINTS");
   IElementType CONSTRUCTORS = new PurescriptElementType("CONSTRUCTORS");
   IElementType CONSTRUCTOR_TYPE = new PurescriptElementType("CONSTRUCTOR_TYPE");
   IElementType DATA_DECLARATION = new PurescriptElementType("DATA_DECLARATION");
@@ -134,7 +136,6 @@ public interface PurescriptTokens {
   IElementType CLASS = new PurescriptTokenType("class");
   IElementType COLON = new PurescriptTokenType(":");
   IElementType COMMA = new PurescriptTokenType(",");
-  IElementType CONSTRAINTS = new PurescriptTokenType("constraints");
   IElementType CONSTRINTS = new PurescriptTokenType("constrints");
   IElementType DATA = new PurescriptTokenType("data");
   IElementType DERIVE = new PurescriptTokenType("derive");
@@ -268,6 +269,12 @@ public interface PurescriptTokens {
       }
       else if (type == CONSTRAINED_TYPE) {
         return new PurescriptConstrainedTypeImpl(node);
+      }
+      else if (type == CONSTRAINT) {
+        return new PurescriptConstraintImpl(node);
+      }
+      else if (type == CONSTRAINTS) {
+        return new PurescriptConstraintsImpl(node);
       }
       else if (type == CONSTRUCTOR_TYPE) {
         return new PurescriptConstructorTypeImpl(node);

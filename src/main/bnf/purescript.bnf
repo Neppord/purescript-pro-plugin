@@ -229,6 +229,8 @@ private record_item_binder ::= label [('=' | ':') possibly_typed_binder] ;
 
 instance_declaration ::= instance_head [instance_body];
 instance_head ::= "instance" [identifier "::"] [constraints "=>"] instance_name instance_arguments  { pin=1 };
+constraints ::= constraint | "(" constraint ("," constraint)* ")"
+constraint ::= qualified_proper_name atom_type* | "(" constraint ")"
 instance_name ::= qualified_proper_name;
 instance_arguments ::= atom_type*;
 instance_body ::= "where" instance_binding+ { pin=1 };
@@ -312,8 +314,8 @@ expression ::=
   | backtick_expression
   | minus_expression
   | at_expression
-  | call_expression
   | control_flow_expression
+  | call_expression
   | operator_expression
   | record_update_expression
   | accessor_expression
