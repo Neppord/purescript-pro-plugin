@@ -30,7 +30,7 @@ import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
 EOL=\R
 WHITE_SPACE=\s+
 
-LOWER=[a-z][a-zA-Z0-9_']*
+LOWER=[a-z_][a-zA-Z0-9_']*
 UPPER=[A-Z][a-zA-Z0-9_]*
 SYMBOL=\([!#$%&*+./<=>?@\^|-~]+\)
 OPERATOR=[:!#$%&*+./<=>?@\^|-~]+

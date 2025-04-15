@@ -65,7 +65,7 @@
              WHERE="where"
              SYMBOL_ARR="(->)"
              SYMBOL_DOT_DOT="(..)"
-             LOWER="regexp:[a-z][a-zA-Z0-9_']*"
+             LOWER="regexp:[a-z_][a-zA-Z0-9_']*"
              UPPER="regexp:[A-Z][a-zA-Z0-9_]*"
              SYMBOL="regexp:\([!#$%&*+./<=>?@\^|-~]+\)"
              OPERATOR="regexp:[:!#$%&*+./<=>?@\^|-~]+"
