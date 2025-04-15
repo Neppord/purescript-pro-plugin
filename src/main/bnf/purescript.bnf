@@ -176,7 +176,8 @@ derive_new_type_declaration ::= "derive" "newtype" instance_head;
 derive_declaration ::= "derive" instance_head;
 
 class_declaration ::=
-  "class" (constrints "<=")* class_name_and_fun_deps ["where" class_member+]
+  "class" (constrints "<=")* class_name_and_fun_deps
+  ["where" class_member+]
   {pin=1}
   ;
 
@@ -240,7 +241,7 @@ instance_arguments ::= atom_type*;
 instance_body ::= "where" instance_binding+ { pin=1 };
 private instance_binding ::= value_signature | value_declaration;
 private class_member ::= value_signature;
-private class_name_and_fun_deps ::= proper_name type_var_binding_plain ["|" fundep ( "," fundep)*];
+private class_name_and_fun_deps ::= proper_name type_var_binding_plain* ["|" fundep ( "," fundep)*];
 private fundep ::= identifier* "->" identifier+
 
 private data_ctor ::= proper_name atom_type*;

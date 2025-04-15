@@ -501,7 +501,8 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // "class" (constrints "<=")* class_name_and_fun_deps ["where" class_member+]
+  // "class" (constrints "<=")* class_name_and_fun_deps
+  //   ["where" class_member+]
   public static boolean class_declaration(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "class_declaration")) return false;
     if (!nextTokenIs(builder_, CLASS)) return false;
@@ -603,17 +604,28 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // proper_name type_var_binding_plain ["|" fundep ( "," fundep)*]
+  // proper_name type_var_binding_plain* ["|" fundep ( "," fundep)*]
   static boolean class_name_and_fun_deps(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "class_name_and_fun_deps")) return false;
     if (!nextTokenIs(builder_, UPPER)) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_);
     result_ = proper_name(builder_, level_ + 1);
-    result_ = result_ && type_var_binding_plain(builder_, level_ + 1);
+    result_ = result_ && class_name_and_fun_deps_1(builder_, level_ + 1);
     result_ = result_ && class_name_and_fun_deps_2(builder_, level_ + 1);
     exit_section_(builder_, marker_, null, result_);
     return result_;
+  }
+
+  // type_var_binding_plain*
+  private static boolean class_name_and_fun_deps_1(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "class_name_and_fun_deps_1")) return false;
+    while (true) {
+      int pos_ = current_position_(builder_);
+      if (!type_var_binding_plain(builder_, level_ + 1)) break;
+      if (!empty_element_parsed_guard_(builder_, "class_name_and_fun_deps_1", pos_)) break;
+    }
+    return true;
   }
 
   // ["|" fundep ( "," fundep)*]
