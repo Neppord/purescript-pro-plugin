@@ -1184,7 +1184,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     Marker marker_ = enter_section_(builder_, level_, _NONE_, GUARD, null);
     result_ = consumeToken(builder_, PIPE);
     pinned_ = result_; // pin = 1
-    result_ = result_ && report_error_(builder_, expression(builder_, level_ + 1, 5));
+    result_ = result_ && report_error_(builder_, expression(builder_, level_ + 1, 4));
     result_ = pinned_ && guard_2(builder_, level_ + 1) && result_;
     exit_section_(builder_, level_, marker_, result_, pinned_, null);
     return result_ || pinned_;
@@ -1207,7 +1207,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     boolean result_;
     Marker marker_ = enter_section_(builder_);
     result_ = consumeToken(builder_, COMMA);
-    result_ = result_ && expression(builder_, level_ + 1, 5);
+    result_ = result_ && expression(builder_, level_ + 1, 4);
     exit_section_(builder_, marker_, null, result_);
     return result_;
   }
@@ -2974,8 +2974,8 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   //    ATOM(hole_expression) ATOM(qualified_identifier_expression) ATOM(qualified_proper_name_expression) ATOM(symbol_expression)
   //    ATOM(boolean_expression) ATOM(char_expression) ATOM(string_expression) ATOM(number_expression)
   //    ATOM(array_expression) ATOM(record_expression) PREFIX(parenthesis_expression)
-  // 5: BINARY(call_expression)
-  // 6: N_ARY(operator_expression)
+  // 5: N_ARY(operator_expression)
+  // 6: BINARY(call_expression)
   // 7: POSTFIX(accessor_expression)
   public static boolean expression(PsiBuilder builder_, int level_, int priority_) {
     if (!recursion_guard_(builder_, level_, "expression")) return false;
@@ -3029,16 +3029,16 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
         result_ = true;
         exit_section_(builder_, level_, marker_, RECORD_UPDATE_EXPRESSION, result_, true, null);
       }
-      else if (priority_ < 5 && call_expression_0(builder_, level_ + 1)) {
-        result_ = expression(builder_, level_, 5);
-        exit_section_(builder_, level_, marker_, CALL_EXPRESSION, result_, true, null);
-      }
-      else if (priority_ < 6 && qualified_operator(builder_, level_ + 1)) {
+      else if (priority_ < 5 && qualified_operator(builder_, level_ + 1)) {
         while (true) {
-          result_ = report_error_(builder_, expression(builder_, level_, 6));
+          result_ = report_error_(builder_, expression(builder_, level_, 5));
           if (!qualified_operator(builder_, level_ + 1)) break;
         }
         exit_section_(builder_, level_, marker_, OPERATOR_EXPRESSION, result_, true, null);
+      }
+      else if (priority_ < 6 && call_expression_0(builder_, level_ + 1)) {
+        result_ = expression(builder_, level_, 6);
+        exit_section_(builder_, level_, marker_, CALL_EXPRESSION, result_, true, null);
       }
       else if (priority_ < 7 && accessor_expression_0(builder_, level_ + 1)) {
         result_ = true;

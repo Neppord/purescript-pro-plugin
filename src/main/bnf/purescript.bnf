@@ -319,8 +319,8 @@ expression ::=
   | minus_expression
   | at_expression
   | control_flow_expression
-  | call_expression
   | operator_expression
+  | call_expression
   | record_update_expression
   | accessor_expression
   | ado_expression

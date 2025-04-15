@@ -7,6 +7,7 @@ import se.peopleandcode.purescriptpro.PurescriptParserDefinition
 @TestDataPath("/testData/value")
 class ValueTest : ParsingTestCase("value", "purs", PurescriptParserDefinition()) {
     fun testGuarded() = doTest(true, true)
+    fun testGuarded2() = doTest(true, true)
     fun testMultiple() = doTest(true, true)
     fun testWithLargeWhere() = doTest(true, true)
     override fun getTestDataPath() = "src/test/testData"
