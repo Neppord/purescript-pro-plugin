@@ -315,8 +315,7 @@ private type_var_binding
     ;
 
 expression ::=
-  ( type_expression
-  | backtick_expression
+  ( backtick_expression
   | minus_expression
   | at_expression
   | control_flow_expression
@@ -326,6 +325,7 @@ expression ::=
   | accessor_expression
   | ado_expression
   | do_expression
+  | type_expression
   | atom_expression
   ) ;
 

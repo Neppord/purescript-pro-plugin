@@ -8,6 +8,11 @@ import se.peopleandcode.purescriptpro.PurescriptParserDefinition
 class ExpressionsTest : ParsingTestCase("expressions", "purs", PurescriptParserDefinition()) {
     fun testAccessor() = doTest(true, true)
     fun testConstructor() = doTest(true, true)
+    fun testDataConstructorCall() = doTest(true, true)
+    fun testDataConstructorCallWithinParenthesis() = doTest(true, true)
+    fun testTypedDataConstructor() = doTest(true, true)
+    fun testTypedInt() = doTest(true, true)
+    fun testTypedIntWithinParenthesis() = doTest(true, true)
     fun testParenthesis() = doTest(true, true)
     fun testOperator() = doTest(true, true)
     fun testCallWithinParenthesis() = doTest(true, true)
