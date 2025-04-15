@@ -27,34 +27,4 @@ public class PurescriptWhereBodyImpl extends ASTWrapperPsiElement implements Pur
     else super.accept(visitor);
   }
 
-  @Override
-  @NotNull
-  public List<PurescriptBinder> getBinderList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptBinder.class);
-  }
-
-  @Override
-  @NotNull
-  public List<PurescriptExpression> getExpressionList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptExpression.class);
-  }
-
-  @Override
-  @NotNull
-  public List<PurescriptValueDeclaration> getValueDeclarationList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptValueDeclaration.class);
-  }
-
-  @Override
-  @NotNull
-  public List<PurescriptValueSignature> getValueSignatureList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptValueSignature.class);
-  }
-
-  @Override
-  @NotNull
-  public List<PurescriptWhereBody> getWhereBodyList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptWhereBody.class);
-  }
-
 }

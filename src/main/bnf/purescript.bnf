@@ -196,9 +196,13 @@ private no_guard ::= '=' expr_where { pin=1 };
 private guarded_decl_expr ::= guard '=' expr_where {pin=2};
 
 private expr_where ::= expression [where_body];
-where_body ::= "where" let_binding+ {pin=1};
+where_body ::= "where" <<set_offside (<<on_offside>> let_binding)+ >> {pin=1};
 
-private let_binding ::= value_signature | value_declaration | naked_binder ;
+private let_binding
+  ::= value_signature
+  | value_declaration
+  | naked_binder
+  ;
 private naked_binder ::= binder '=' expr_where {pin=2};
 
 

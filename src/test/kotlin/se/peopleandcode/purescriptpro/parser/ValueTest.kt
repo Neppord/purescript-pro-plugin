@@ -1,0 +1,13 @@
+package se.peopleandcode.purescriptpro.parser
+
+import com.intellij.testFramework.ParsingTestCase
+import com.intellij.testFramework.TestDataPath
+import se.peopleandcode.purescriptpro.PurescriptParserDefinition
+
+@TestDataPath("/testData/value")
+class ValueTest : ParsingTestCase("value", "purs", PurescriptParserDefinition()) {
+    fun testGuarded() = doTest(true, true)
+    fun testMultiple() = doTest(true, true)
+    fun testWithLargeWhere() = doTest(true, true)
+    override fun getTestDataPath() = "src/test/testData"
+}

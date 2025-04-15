@@ -7,19 +7,4 @@ import com.intellij.psi.PsiElement;
 
 public interface PurescriptWhereBody extends PsiElement {
 
-  @NotNull
-  List<PurescriptBinder> getBinderList();
-
-  @NotNull
-  List<PurescriptExpression> getExpressionList();
-
-  @NotNull
-  List<PurescriptValueDeclaration> getValueDeclarationList();
-
-  @NotNull
-  List<PurescriptValueSignature> getValueSignatureList();
-
-  @NotNull
-  List<PurescriptWhereBody> getWhereBodyList();
-
 }

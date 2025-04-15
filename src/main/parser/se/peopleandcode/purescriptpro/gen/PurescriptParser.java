@@ -1612,7 +1612,9 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // value_signature | value_declaration | naked_binder
+  // value_signature
+  //   | value_declaration
+  //   | naked_binder
   static boolean let_binding(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "let_binding")) return false;
     boolean result_;
@@ -2909,7 +2911,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // "where" let_binding+
+  // "where" <<set_offside (<<on_offside>> let_binding)+ >>
   public static boolean where_body(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "where_body")) return false;
     if (!nextTokenIs(builder_, WHERE)) return false;
@@ -2917,22 +2919,33 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     Marker marker_ = enter_section_(builder_, level_, _NONE_, WHERE_BODY, null);
     result_ = consumeToken(builder_, WHERE);
     pinned_ = result_; // pin = 1
-    result_ = result_ && where_body_1(builder_, level_ + 1);
+    result_ = result_ && set_offside(builder_, level_ + 1, PurescriptParser::where_body_1_0);
     exit_section_(builder_, level_, marker_, result_, pinned_, null);
     return result_ || pinned_;
   }
 
-  // let_binding+
-  private static boolean where_body_1(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "where_body_1")) return false;
+  // (<<on_offside>> let_binding)+
+  private static boolean where_body_1_0(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "where_body_1_0")) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_);
-    result_ = let_binding(builder_, level_ + 1);
+    result_ = where_body_1_0_0(builder_, level_ + 1);
     while (result_) {
       int pos_ = current_position_(builder_);
-      if (!let_binding(builder_, level_ + 1)) break;
-      if (!empty_element_parsed_guard_(builder_, "where_body_1", pos_)) break;
+      if (!where_body_1_0_0(builder_, level_ + 1)) break;
+      if (!empty_element_parsed_guard_(builder_, "where_body_1_0", pos_)) break;
     }
+    exit_section_(builder_, marker_, null, result_);
+    return result_;
+  }
+
+  // <<on_offside>> let_binding
+  private static boolean where_body_1_0_0(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "where_body_1_0_0")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = on_offside(builder_, level_ + 1);
+    result_ = result_ && let_binding(builder_, level_ + 1);
     exit_section_(builder_, marker_, null, result_);
     return result_;
   }
