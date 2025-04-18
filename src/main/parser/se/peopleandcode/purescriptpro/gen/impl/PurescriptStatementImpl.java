@@ -11,7 +11,7 @@ import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
 import com.intellij.extapi.psi.ASTWrapperPsiElement;
 import se.peopleandcode.purescriptpro.gen.psi.*;
 
-public abstract class PurescriptStatementImpl extends ASTWrapperPsiElement implements PurescriptStatement {
+public class PurescriptStatementImpl extends ASTWrapperPsiElement implements PurescriptStatement {
 
   public PurescriptStatementImpl(@NotNull ASTNode node) {
     super(node);

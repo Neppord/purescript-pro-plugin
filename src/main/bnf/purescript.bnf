@@ -199,11 +199,12 @@ private guarded_decl_expr ::= guard '=' expr_where {pin=2};
 private expr_where ::= expression [where_body];
 where_body ::= "where" <<set_offside (<<on_offside>> let_binding)+ >> {pin=1};
 
-private let_binding
-  ::= value_signature
+private let_binding ::=
+  ( value_signature
   | value_declaration
   | naked_binder
-  ;
+  ) { recoverWhile=recover_block} ;
+
 private naked_binder ::= binder '=' expr_where {pin=2};
 
 
@@ -375,20 +376,17 @@ case_branch_body ::= "->" expr_where {pin=1};
 guard ::= "|" operator_expression ("," operator_expression)* {pin=1} ;
 
 
-private do_block ::= "do" <<set_offside statement >> {
-  pin=1
-  recoverWhile=recover_block
-};
-statement ::= let_statement
+private do_block ::= "do" <<set_offside (<<on_offside>> statement) >> { pin=1 };
+statement ::=
+  ( let_statement
   | binder_statement
   | expression_statement
   | compound_statement
-  ;
+  ) { recoverWhile=recover_block } ;
 
-compound_statement ::= statement (<<on_offside>> &statement) statement;
+compound_statement ::= statement <<on_offside>> statement;
 let_statement ::= "let" let_block {
   pin=1
-  recoverWhile=recover_block
 };
 private let_block ::= <<set_offside (<<on_offside>> let_binding)+ >>;
 
@@ -431,7 +429,7 @@ wildcard_expression ::= '_';
 parenthesis_expression ::= '(' expression ')';
 
 record_expression ::= '{' (record_label ',')* '}';
-array_expression ::= '[' (expression ',')* ']';
+array_expression ::= '[' (expression ',')* expression?']' ;
 number_expression ::= number;
 string_expression ::= string;
 char_expression ::= CHAR;

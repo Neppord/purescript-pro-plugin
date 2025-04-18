@@ -985,16 +985,28 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // "do" <<set_offside statement >>
+  // "do" <<set_offside (<<on_offside>> statement) >>
   static boolean do_block(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "do_block")) return false;
+    if (!nextTokenIs(builder_, DO)) return false;
     boolean result_, pinned_;
     Marker marker_ = enter_section_(builder_, level_, _NONE_);
     result_ = consumeToken(builder_, DO);
     pinned_ = result_; // pin = 1
-    result_ = result_ && set_offside(builder_, level_ + 1, statement_parser_);
-    exit_section_(builder_, level_, marker_, result_, pinned_, PurescriptParser::recover_block);
+    result_ = result_ && set_offside(builder_, level_ + 1, PurescriptParser::do_block_1_0);
+    exit_section_(builder_, level_, marker_, result_, pinned_, null);
     return result_ || pinned_;
+  }
+
+  // <<on_offside>> statement
+  private static boolean do_block_1_0(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "do_block_1_0")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = on_offside(builder_, level_ + 1);
+    result_ = result_ && statement(builder_, level_ + 1, -1);
+    exit_section_(builder_, marker_, null, result_);
+    return result_;
   }
 
   /* ********************************************************** */
@@ -1630,9 +1642,11 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   static boolean let_binding(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "let_binding")) return false;
     boolean result_;
+    Marker marker_ = enter_section_(builder_, level_, _NONE_);
     result_ = value_signature(builder_, level_ + 1);
     if (!result_) result_ = value_declaration(builder_, level_ + 1);
     if (!result_) result_ = naked_binder(builder_, level_ + 1);
+    exit_section_(builder_, level_, marker_, result_, false, PurescriptParser::recover_block);
     return result_;
   }
 
@@ -3335,7 +3349,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_;
   }
 
-  // '[' (expression ',')* ']'
+  // '[' (expression ',')* expression?']'
   public static boolean array_expression(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "array_expression")) return false;
     if (!nextTokenIsSmart(builder_, LEFT_SQUARE)) return false;
@@ -3343,6 +3357,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     Marker marker_ = enter_section_(builder_);
     result_ = consumeTokenSmart(builder_, LEFT_SQUARE);
     result_ = result_ && array_expression_1(builder_, level_ + 1);
+    result_ = result_ && array_expression_2(builder_, level_ + 1);
     result_ = result_ && consumeToken(builder_, RIGHT_SQUARE);
     exit_section_(builder_, marker_, ARRAY_EXPRESSION, result_);
     return result_;
@@ -3368,6 +3383,13 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     result_ = result_ && consumeToken(builder_, COMMA);
     exit_section_(builder_, marker_, null, result_);
     return result_;
+  }
+
+  // expression?
+  private static boolean array_expression_2(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "array_expression_2")) return false;
+    expression(builder_, level_ + 1, -1);
+    return true;
   }
 
   // '{' (record_label ',')* '}'
@@ -3491,7 +3513,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     boolean result_ = true;
     while (true) {
       Marker marker_ = enter_section_(builder_, level_, _LEFT_, null);
-      if (priority_ < 3 && compound_statement_0(builder_, level_ + 1)) {
+      if (priority_ < 3 && on_offside(builder_, level_ + 1)) {
         result_ = statement(builder_, level_, 3);
         exit_section_(builder_, level_, marker_, COMPOUND_STATEMENT, result_, true, null);
       }
@@ -3506,12 +3528,13 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   // "let" let_block
   public static boolean let_statement(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "let_statement")) return false;
+    if (!nextTokenIsSmart(builder_, LET)) return false;
     boolean result_, pinned_;
-    Marker marker_ = enter_section_(builder_, level_, _NONE_, LET_STATEMENT, "<let statement>");
+    Marker marker_ = enter_section_(builder_, level_, _NONE_, LET_STATEMENT, null);
     result_ = consumeTokenSmart(builder_, LET);
     pinned_ = result_; // pin = 1
     result_ = result_ && let_block(builder_, level_ + 1);
-    exit_section_(builder_, level_, marker_, result_, pinned_, PurescriptParser::recover_block);
+    exit_section_(builder_, level_, marker_, result_, pinned_, null);
     return result_ || pinned_;
   }
 
@@ -3534,27 +3557,6 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     boolean result_;
     Marker marker_ = enter_section_(builder_, level_, _NONE_, EXPRESSION_STATEMENT, "<expression statement>");
     result_ = expression(builder_, level_ + 1, -1);
-    exit_section_(builder_, level_, marker_, result_, false, null);
-    return result_;
-  }
-
-  // <<on_offside>> &statement
-  private static boolean compound_statement_0(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "compound_statement_0")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_);
-    result_ = on_offside(builder_, level_ + 1);
-    result_ = result_ && compound_statement_0_1(builder_, level_ + 1);
-    exit_section_(builder_, marker_, null, result_);
-    return result_;
-  }
-
-  // &statement
-  private static boolean compound_statement_0_1(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "compound_statement_0_1")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_, level_, _AND_);
-    result_ = statement(builder_, level_ + 1, -1);
     exit_section_(builder_, level_, marker_, result_, false, null);
     return result_;
   }
@@ -3852,5 +3854,4 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_;
   }
 
-  static final Parser statement_parser_ = (builder_, level_) -> statement(builder_, level_ + 1, -1);
 }

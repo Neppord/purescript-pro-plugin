@@ -7,6 +7,7 @@ import se.peopleandcode.purescriptpro.PurescriptParserDefinition
 @TestDataPath("\$CONTENT_ROOT/testData/layout")
 class LayoutTest : ParsingTestCase("layout", "purs", PurescriptParserDefinition()) {
     fun testCaseOfTwoBranches() = doTest(true, true)
+    fun testDoInThen() = doTest(true, true)
     fun testDoBlock() = doTest(true, true)
     fun testDoBlockNested() = doTest(true, true)
     fun testDoSingleton() = doTest(true, true)

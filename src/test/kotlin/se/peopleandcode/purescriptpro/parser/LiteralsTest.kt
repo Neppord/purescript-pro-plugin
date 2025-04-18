@@ -8,5 +8,6 @@ import se.peopleandcode.purescriptpro.PurescriptParserDefinition
 class LiteralsTest : ParsingTestCase("literals", "purs", PurescriptParserDefinition()) {
     fun testRawString() = doTest(true, true)
     fun testLambda() = doTest(true, true)
+    fun testArray() = doTest(true, true)
     override fun getTestDataPath() = "src/test/testData"
 }
