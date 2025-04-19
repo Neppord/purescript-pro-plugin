@@ -771,7 +771,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // proper_name atom_type*
+  // proper_name (same_line_or_indented atom_type)*
   static boolean data_ctor(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "data_ctor")) return false;
     if (!nextTokenIs(builder_, UPPER)) return false;
@@ -783,15 +783,26 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_;
   }
 
-  // atom_type*
+  // (same_line_or_indented atom_type)*
   private static boolean data_ctor_1(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "data_ctor_1")) return false;
     while (true) {
       int pos_ = current_position_(builder_);
-      if (!type(builder_, level_ + 1, 5)) break;
+      if (!data_ctor_1_0(builder_, level_ + 1)) break;
       if (!empty_element_parsed_guard_(builder_, "data_ctor_1", pos_)) break;
     }
     return true;
+  }
+
+  // same_line_or_indented atom_type
+  private static boolean data_ctor_1_0(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "data_ctor_1_0")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = same_line_or_indented(builder_, level_ + 1);
+    result_ = result_ && type(builder_, level_ + 1, 5);
+    exit_section_(builder_, marker_, null, result_);
+    return result_;
   }
 
   /* ********************************************************** */

@@ -260,7 +260,7 @@ private class_member ::= value_signature;
 private class_name_and_fun_deps ::= proper_name type_var_binding_plain* ["|" fundep ( "," fundep)*];
 private fundep ::= identifier* "->" identifier+
 
-private data_ctor ::= proper_name atom_type*;
+private data_ctor ::= proper_name (same_line_or_indented atom_type)*;
 private atom_type
   ::= wildcard_type
   | variable_type
