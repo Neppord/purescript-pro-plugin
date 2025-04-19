@@ -891,9 +891,8 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   // data_declaration
   //     | class_declaration
   //     | instance_declaration
-  //     | newtype_declaration
+  //     | declarations_starting_with_newtype
   //     | data_signature_declaration
-  //     | newtype_signature_declaration
   //     | derive_declaration
   //     | derive_new_type_declaration
   //     | value_signature_declaration
@@ -909,9 +908,8 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     result_ = data_declaration(builder_, level_ + 1);
     if (!result_) result_ = class_declaration(builder_, level_ + 1);
     if (!result_) result_ = instance_declaration(builder_, level_ + 1);
-    if (!result_) result_ = newtype_declaration(builder_, level_ + 1);
+    if (!result_) result_ = declarations_starting_with_newtype(builder_, level_ + 1);
     if (!result_) result_ = data_signature_declaration(builder_, level_ + 1);
-    if (!result_) result_ = newtype_signature_declaration(builder_, level_ + 1);
     if (!result_) result_ = derive_declaration(builder_, level_ + 1);
     if (!result_) result_ = derive_new_type_declaration(builder_, level_ + 1);
     if (!result_) result_ = value_signature_declaration(builder_, level_ + 1);
@@ -955,6 +953,43 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     if (!recursion_guard_(builder_, level_, "declarations_0_2")) return false;
     consumeToken(builder_, ELSE);
     return true;
+  }
+
+  /* ********************************************************** */
+  // &"newtype"
+  //     ( newtype_declaration
+  //     | newtype_signature_declaration
+  //     )
+  static boolean declarations_starting_with_newtype(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "declarations_starting_with_newtype")) return false;
+    if (!nextTokenIs(builder_, NEWTYPE)) return false;
+    boolean result_, pinned_;
+    Marker marker_ = enter_section_(builder_, level_, _NONE_);
+    result_ = declarations_starting_with_newtype_0(builder_, level_ + 1);
+    pinned_ = result_; // pin = 1
+    result_ = result_ && declarations_starting_with_newtype_1(builder_, level_ + 1);
+    exit_section_(builder_, level_, marker_, result_, pinned_, null);
+    return result_ || pinned_;
+  }
+
+  // &"newtype"
+  private static boolean declarations_starting_with_newtype_0(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "declarations_starting_with_newtype_0")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_, level_, _AND_);
+    result_ = consumeToken(builder_, NEWTYPE);
+    exit_section_(builder_, level_, marker_, result_, false, null);
+    return result_;
+  }
+
+  // newtype_declaration
+  //     | newtype_signature_declaration
+  private static boolean declarations_starting_with_newtype_1(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "declarations_starting_with_newtype_1")) return false;
+    boolean result_;
+    result_ = newtype_declaration(builder_, level_ + 1);
+    if (!result_) result_ = newtype_signature_declaration(builder_, level_ + 1);
+    return result_;
   }
 
   /* ********************************************************** */
@@ -1893,15 +1928,14 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   public static boolean newtype_declaration(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "newtype_declaration")) return false;
     if (!nextTokenIs(builder_, NEWTYPE)) return false;
-    boolean result_, pinned_;
-    Marker marker_ = enter_section_(builder_, level_, _NONE_, NEWTYPE_DECLARATION, null);
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
     result_ = consumeToken(builder_, NEWTYPE);
-    pinned_ = result_; // pin = 1
-    result_ = result_ && report_error_(builder_, proper_name(builder_, level_ + 1));
-    result_ = pinned_ && report_error_(builder_, newtype_declaration_2(builder_, level_ + 1)) && result_;
-    result_ = pinned_ && newtype_body(builder_, level_ + 1) && result_;
-    exit_section_(builder_, level_, marker_, result_, pinned_, null);
-    return result_ || pinned_;
+    result_ = result_ && proper_name(builder_, level_ + 1);
+    result_ = result_ && newtype_declaration_2(builder_, level_ + 1);
+    result_ = result_ && newtype_body(builder_, level_ + 1);
+    exit_section_(builder_, marker_, NEWTYPE_DECLARATION, result_);
+    return result_;
   }
 
   // type_var_binding_plain*

@@ -137,9 +137,8 @@ declaration
     ::= data_declaration
     | class_declaration
     | instance_declaration
-    | newtype_declaration
+    | declarations_starting_with_newtype
     | data_signature_declaration
-    | newtype_signature_declaration
     | derive_declaration
     | derive_new_type_declaration
     | value_signature_declaration
@@ -149,6 +148,11 @@ declaration
     | foreign_import_data_declaration
     | declarations_starting_with_type
     ;
+
+private declarations_starting_with_newtype ::= &"newtype"
+    ( newtype_declaration
+    | newtype_signature_declaration
+    ) {pin=1}
 
 private declarations_starting_with_type ::= &"type"
     ( role_declaration
@@ -176,10 +180,7 @@ data_signature_declaration ::= "data" proper_name type_hint;
 foreign_import_data_declaration ::= "foreign" "import" "data" proper_name type_hint;
 foreign_import_declaration ::= "foreign" "import" value_signature;
 value_signature_declaration ::= value_signature;
-newtype_declaration
-  ::= "newtype" proper_name type_var_binding_plain* newtype_body
-  {pin=1 }
-  ;
+newtype_declaration ::= "newtype" proper_name type_var_binding_plain* newtype_body ;
 private newtype_body ::= "=" proper_name atom_type {pin=1};
 
 
