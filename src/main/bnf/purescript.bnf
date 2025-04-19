@@ -240,8 +240,8 @@ private binder_atom
      |   "(" possibly_typed_binder ")"
      ;
 
-record_binder ::= "{" record_item_binder ("," record_item_binder)* "}";
-array_binder ::= "[" possibly_typed_binder ("," possibly_typed_binder)*  "]";
+record_binder ::= "{" (record_item_binder ",")* record_item_binder? "}";
+array_binder ::= "[" (possibly_typed_binder ",")* possibly_typed_binder?  "]";
 
 wildcard ::= "_";
 
