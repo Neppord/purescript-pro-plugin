@@ -3538,7 +3538,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_;
   }
 
-  // same_line_or_indented &expression
+  // same_line_or_indented &atom_expression
   private static boolean call_expression_0(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "call_expression_0")) return false;
     boolean result_;
@@ -3549,7 +3549,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_;
   }
 
-  // &expression
+  // &atom_expression
   private static boolean call_expression_0_1(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "call_expression_0_1")) return false;
     boolean result_;
@@ -3667,7 +3667,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_;
   }
 
-  // <<on_offside>> &statement
+  // <<on_offside>> &(let_statement | binder_statement | expression_statement)
   private static boolean compound_statement_0(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "compound_statement_0")) return false;
     boolean result_;
@@ -3678,13 +3678,23 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_;
   }
 
-  // &statement
+  // &(let_statement | binder_statement | expression_statement)
   private static boolean compound_statement_0_1(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "compound_statement_0_1")) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_, level_, _AND_);
-    result_ = statement(builder_, level_ + 1, -1);
+    result_ = compound_statement_0_1_0(builder_, level_ + 1);
     exit_section_(builder_, level_, marker_, result_, false, null);
+    return result_;
+  }
+
+  // let_statement | binder_statement | expression_statement
+  private static boolean compound_statement_0_1_0(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "compound_statement_0_1_0")) return false;
+    boolean result_;
+    result_ = let_statement(builder_, level_ + 1);
+    if (!result_) result_ = binder_statement(builder_, level_ + 1);
+    if (!result_) result_ = expression_statement(builder_, level_ + 1);
     return result_;
   }
 

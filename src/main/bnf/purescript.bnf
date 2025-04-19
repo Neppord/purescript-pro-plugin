@@ -355,7 +355,7 @@ operator_expression ::= expression (qualified_operator  expression) + ;
 backtick_expression ::= expression "`" expression "`" expression ;
 minus_expression ::= "-"  expression;
 at_expression ::= expression ("@"  atom_type);
-call_expression ::= expression (same_line_or_indented &expression) expression ;
+call_expression ::= expression (same_line_or_indented &atom_expression) expression ;
 private recover_block ::= <<check_offside>>
 
 
@@ -397,14 +397,8 @@ guard ::= "|" operator_expression ("," operator_expression)* {pin=1} ;
 
 
 private do_block ::= "do" <<set_offside (<<on_offside>> statement) >> { pin=1 };
-statement ::=
-  ( let_statement
-  | binder_statement
-  | expression_statement
-  | compound_statement
-  );
-
-compound_statement ::= statement (<<on_offside>> &statement) statement;
+statement ::= ( let_statement | binder_statement | expression_statement | compound_statement )
+compound_statement ::= statement (<<on_offside>> &(let_statement | binder_statement | expression_statement)) statement;
 binder_statement ::= possibly_typed_binder "<-" expression {pin=2};
 expression_statement ::= expression;
 let_statement ::= "let" let_block { pin=1 };
