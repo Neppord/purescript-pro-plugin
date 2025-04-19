@@ -1238,14 +1238,14 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
 
   /* ********************************************************** */
   // no_guard | guarded_decl_expr+
-  static boolean guarded_decl(PsiBuilder builder_, int level_) {
+  public static boolean guarded_decl(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "guarded_decl")) return false;
-    if (!nextTokenIs(builder_, "", EQUALS, PIPE)) return false;
+    if (!nextTokenIs(builder_, "<guarded decl>", EQUALS, PIPE)) return false;
     boolean result_;
-    Marker marker_ = enter_section_(builder_);
+    Marker marker_ = enter_section_(builder_, level_, _NONE_, GUARDED_DECL, "<guarded decl>");
     result_ = no_guard(builder_, level_ + 1);
     if (!result_) result_ = guarded_decl_1(builder_, level_ + 1);
-    exit_section_(builder_, marker_, null, result_);
+    exit_section_(builder_, level_, marker_, result_, false, null);
     return result_;
   }
 
@@ -1266,11 +1266,11 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
 
   /* ********************************************************** */
   // guard '=' expr_where
-  static boolean guarded_decl_expr(PsiBuilder builder_, int level_) {
+  public static boolean guarded_decl_expr(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "guarded_decl_expr")) return false;
     if (!nextTokenIs(builder_, PIPE)) return false;
     boolean result_, pinned_;
-    Marker marker_ = enter_section_(builder_, level_, _NONE_);
+    Marker marker_ = enter_section_(builder_, level_, _NONE_, GUARDED_DECL_EXPR, null);
     result_ = guard(builder_, level_ + 1);
     result_ = result_ && consumeToken(builder_, EQUALS);
     pinned_ = result_; // pin = 2

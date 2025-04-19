@@ -191,6 +191,14 @@ public class PurescriptVisitor extends PsiElementVisitor {
     visitPsiElement(o);
   }
 
+  public void visitGuardedDecl(@NotNull PurescriptGuardedDecl o) {
+    visitPsiElement(o);
+  }
+
+  public void visitGuardedDeclExpr(@NotNull PurescriptGuardedDeclExpr o) {
+    visitPsiElement(o);
+  }
+
   public void visitHintedType(@NotNull PurescriptHintedType o) {
     visitType(o);
   }

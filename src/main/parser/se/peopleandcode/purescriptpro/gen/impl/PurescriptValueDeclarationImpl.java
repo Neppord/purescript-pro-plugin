@@ -41,14 +41,8 @@ public class PurescriptValueDeclarationImpl extends PurescriptDeclarationImpl im
 
   @Override
   @NotNull
-  public List<PurescriptExpression> getExpressionList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptExpression.class);
-  }
-
-  @Override
-  @NotNull
-  public List<PurescriptGuard> getGuardList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptGuard.class);
+  public PurescriptGuardedDecl getGuardedDecl() {
+    return findNotNullChildByClass(PurescriptGuardedDecl.class);
   }
 
   @Override
@@ -73,12 +67,6 @@ public class PurescriptValueDeclarationImpl extends PurescriptDeclarationImpl im
   @NotNull
   public List<PurescriptType> getTypeList() {
     return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptType.class);
-  }
-
-  @Override
-  @NotNull
-  public List<PurescriptWhereBody> getWhereBodyList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptWhereBody.class);
   }
 
   @Override

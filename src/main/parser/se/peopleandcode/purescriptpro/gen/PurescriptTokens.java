@@ -56,6 +56,8 @@ public interface PurescriptTokens {
   IElementType FOREIGN_IMPORT_DECLARATION = new PurescriptElementType("FOREIGN_IMPORT_DECLARATION");
   IElementType FUNCTION_TYPE = new PurescriptElementType("FUNCTION_TYPE");
   IElementType GUARD = new PurescriptElementType("GUARD");
+  IElementType GUARDED_DECL = new PurescriptElementType("GUARDED_DECL");
+  IElementType GUARDED_DECL_EXPR = new PurescriptElementType("GUARDED_DECL_EXPR");
   IElementType HINTED_TYPE = new PurescriptElementType("HINTED_TYPE");
   IElementType HOLE_EXPRESSION = new PurescriptElementType("HOLE_EXPRESSION");
   IElementType HOLE_TYPE = new PurescriptElementType("HOLE_TYPE");
@@ -325,6 +327,12 @@ public interface PurescriptTokens {
       }
       else if (type == GUARD) {
         return new PurescriptGuardImpl(node);
+      }
+      else if (type == GUARDED_DECL) {
+        return new PurescriptGuardedDeclImpl(node);
+      }
+      else if (type == GUARDED_DECL_EXPR) {
+        return new PurescriptGuardedDeclExprImpl(node);
       }
       else if (type == HINTED_TYPE) {
         return new PurescriptHintedTypeImpl(node);

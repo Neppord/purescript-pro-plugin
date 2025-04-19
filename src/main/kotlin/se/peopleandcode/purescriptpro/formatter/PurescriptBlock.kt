@@ -47,12 +47,13 @@ class PurescriptBlock(private val node: ASTNode, private val spacingBuilder: Spa
      */
     override fun getIndent(): Indent? = when {
         psi is PurescriptDeclarations -> Indent.getNoneIndent()
+        psi is PurescriptGuardedDecl -> Indent.getNoneIndent()
         psi is PurescriptImports -> Indent.getNoneIndent()
         psi is PurescriptModuleHead -> Indent.getNoneIndent()
         psi is PurescriptModuleBody -> Indent.getNoneIndent()
         psi.parent is PurescriptDeclarations -> Indent.getNoneIndent()
         psi.parent is PurescriptImports -> Indent.getNoneIndent()
-        psi.parent is PurescriptDeclaration && psi is PurescriptExpression -> Indent.getNormalIndent()
+        psi.parent is PurescriptGuardedDecl -> Indent.getNormalIndent()
 
         psi is PurescriptImportItemList -> Indent.getNoneIndent()
         psi.parent is PurescriptImportItemList -> Indent.getNormalIndent()
@@ -73,7 +74,7 @@ class PurescriptBlock(private val node: ASTNode, private val spacingBuilder: Spa
         /*identifier in itself should not have indentation*/
         psi is PurescriptIdentifier -> Indent.getNoneIndent()
 
-        /*no indents for expressions for now, this needs tp be last since do_statement is an expression*/
+        /*no indents for expressions for now, this needs to be last since do_statement is an expression*/
         psi.parent is PurescriptExpressionStatement -> Indent.getNoneIndent()
         psi.parent is PurescriptExpression -> Indent.getNoneIndent()
         else -> null
@@ -87,6 +88,7 @@ class PurescriptBlock(private val node: ASTNode, private val spacingBuilder: Spa
             is PurescriptModuleHead,
             is PurescriptModuleBody,
             is PurescriptDeclarations,
+            is PurescriptGuardedDecl,
 
             is PurescriptImports,
             is PurescriptFile

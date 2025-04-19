@@ -14,10 +14,7 @@ public interface PurescriptValueDeclaration extends PurescriptDeclaration {
   List<PurescriptBinder> getBinderList();
 
   @NotNull
-  List<PurescriptExpression> getExpressionList();
-
-  @NotNull
-  List<PurescriptGuard> getGuardList();
+  PurescriptGuardedDecl getGuardedDecl();
 
   @NotNull
   List<PurescriptIdentifier> getIdentifierList();
@@ -30,9 +27,6 @@ public interface PurescriptValueDeclaration extends PurescriptDeclaration {
 
   @NotNull
   List<PurescriptType> getTypeList();
-
-  @NotNull
-  List<PurescriptWhereBody> getWhereBodyList();
 
   @NotNull
   List<PurescriptWildcard> getWildcardList();

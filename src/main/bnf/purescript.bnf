@@ -192,9 +192,9 @@ type_declaration ::=
   ;
 
 private role ::= 'nominal' | 'representational' | 'phantom' ;
-private guarded_decl ::= no_guard | guarded_decl_expr+ ;
+guarded_decl ::= no_guard | guarded_decl_expr+ ;
 private no_guard ::= '=' expr_where { pin=1 };
-private guarded_decl_expr ::= guard '=' expr_where {pin=2};
+guarded_decl_expr ::= guard '=' expr_where {pin=2};
 
 private expr_where ::= expression [where_body];
 where_body ::= "where" <<set_offside (<<on_offside>> let_binding)+ >> {pin=1};
