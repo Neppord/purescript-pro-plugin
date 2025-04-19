@@ -1,1 +1,1 @@
-module Operator ((+), (:)) where
+module Operator ((+), (:), (\\)) where
