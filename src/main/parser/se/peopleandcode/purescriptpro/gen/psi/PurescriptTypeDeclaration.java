@@ -13,7 +13,7 @@ public interface PurescriptTypeDeclaration extends PurescriptDeclaration {
   @NotNull
   List<PurescriptProperName> getProperNameList();
 
-  @Nullable
+  @NotNull
   PurescriptType getType();
 
   @NotNull

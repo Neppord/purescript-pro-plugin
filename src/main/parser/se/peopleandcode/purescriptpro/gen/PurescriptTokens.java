@@ -289,6 +289,9 @@ public interface PurescriptTokens {
       else if (type == DATA_SIGNATURE_DECLARATION) {
         return new PurescriptDataSignatureDeclarationImpl(node);
       }
+      else if (type == DECLARATION) {
+        return new PurescriptDeclarationImpl(node);
+      }
       else if (type == DECLARATIONS) {
         return new PurescriptDeclarationsImpl(node);
       }

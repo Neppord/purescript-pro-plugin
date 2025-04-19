@@ -13,5 +13,6 @@ class TypesTest : ParsingTestCase("types", "purs", PurescriptParserDefinition())
     fun testRecord() = doTest(true, true)
     fun testValueWithSignature() = doTest(true, true)
     fun testTypeDeclaration() = doTest(true, true)
+    fun testTypeRole() = doTest(true, true)
     override fun getTestDataPath() = "src/test/testData"
 }

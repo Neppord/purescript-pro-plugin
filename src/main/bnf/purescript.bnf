@@ -135,13 +135,11 @@ no_constructors ::= "(" ")";
 declarations ::= (<<on_offside>> declaration ["else"])*;
 declaration
     ::= data_declaration
-    | type_declaration
     | class_declaration
     | instance_declaration
     | newtype_declaration
     | data_signature_declaration
     | newtype_signature_declaration
-    | type_signature_declaration
     | derive_declaration
     | derive_new_type_declaration
     | value_signature_declaration
@@ -149,8 +147,14 @@ declaration
     | fixity_declaration
     | foreign_import_declaration
     | foreign_import_data_declaration
-    | role_declaration
+    | declarations_starting_with_type
     ;
+
+private declarations_starting_with_type ::= &"type"
+    ( role_declaration
+    | type_declaration
+    | type_signature_declaration
+    ) {pin=1};
 
 role_declaration ::= "type" "role" proper_name role+;
 fixity_declaration ::= fixity;
@@ -188,7 +192,6 @@ data_declaration ::=
   ;
 type_declaration ::=
   "type" proper_name type_var_binding_plain* "=" (type | proper_name atom_type)
-  {pin=1}
   ;
 
 private role ::= 'nominal' | 'representational' | 'phantom' ;

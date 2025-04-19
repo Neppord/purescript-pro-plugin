@@ -886,13 +886,11 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
 
   /* ********************************************************** */
   // data_declaration
-  //     | type_declaration
   //     | class_declaration
   //     | instance_declaration
   //     | newtype_declaration
   //     | data_signature_declaration
   //     | newtype_signature_declaration
-  //     | type_signature_declaration
   //     | derive_declaration
   //     | derive_new_type_declaration
   //     | value_signature_declaration
@@ -900,19 +898,17 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   //     | fixity_declaration
   //     | foreign_import_declaration
   //     | foreign_import_data_declaration
-  //     | role_declaration
+  //     | pine_on_type
   public static boolean declaration(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "declaration")) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_, level_, _COLLAPSE_, DECLARATION, "<declaration>");
     result_ = data_declaration(builder_, level_ + 1);
-    if (!result_) result_ = type_declaration(builder_, level_ + 1);
     if (!result_) result_ = class_declaration(builder_, level_ + 1);
     if (!result_) result_ = instance_declaration(builder_, level_ + 1);
     if (!result_) result_ = newtype_declaration(builder_, level_ + 1);
     if (!result_) result_ = data_signature_declaration(builder_, level_ + 1);
     if (!result_) result_ = newtype_signature_declaration(builder_, level_ + 1);
-    if (!result_) result_ = type_signature_declaration(builder_, level_ + 1);
     if (!result_) result_ = derive_declaration(builder_, level_ + 1);
     if (!result_) result_ = derive_new_type_declaration(builder_, level_ + 1);
     if (!result_) result_ = value_signature_declaration(builder_, level_ + 1);
@@ -920,7 +916,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     if (!result_) result_ = fixity_declaration(builder_, level_ + 1);
     if (!result_) result_ = foreign_import_declaration(builder_, level_ + 1);
     if (!result_) result_ = foreign_import_data_declaration(builder_, level_ + 1);
-    if (!result_) result_ = role_declaration(builder_, level_ + 1);
+    if (!result_) result_ = pine_on_type(builder_, level_ + 1);
     exit_section_(builder_, level_, marker_, result_, false, null);
     return result_;
   }
@@ -1892,6 +1888,46 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
+  // &"type"
+  //     ( role_declaration
+  //     | type_declaration
+  //     | type_signature_declaration
+  //     )
+  static boolean pine_on_type(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "pine_on_type")) return false;
+    if (!nextTokenIs(builder_, TYPE_)) return false;
+    boolean result_, pinned_;
+    Marker marker_ = enter_section_(builder_, level_, _NONE_);
+    result_ = pine_on_type_0(builder_, level_ + 1);
+    pinned_ = result_; // pin = 1
+    result_ = result_ && pine_on_type_1(builder_, level_ + 1);
+    exit_section_(builder_, level_, marker_, result_, pinned_, null);
+    return result_ || pinned_;
+  }
+
+  // &"type"
+  private static boolean pine_on_type_0(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "pine_on_type_0")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_, level_, _AND_);
+    result_ = consumeToken(builder_, TYPE_);
+    exit_section_(builder_, level_, marker_, result_, false, null);
+    return result_;
+  }
+
+  // role_declaration
+  //     | type_declaration
+  //     | type_signature_declaration
+  private static boolean pine_on_type_1(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "pine_on_type_1")) return false;
+    boolean result_;
+    result_ = role_declaration(builder_, level_ + 1);
+    if (!result_) result_ = type_declaration(builder_, level_ + 1);
+    if (!result_) result_ = type_signature_declaration(builder_, level_ + 1);
+    return result_;
+  }
+
+  /* ********************************************************** */
   // binder [type_hint]
   static boolean possibly_typed_binder(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "possibly_typed_binder")) return false;
@@ -2569,16 +2605,15 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   public static boolean type_declaration(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "type_declaration")) return false;
     if (!nextTokenIs(builder_, TYPE_)) return false;
-    boolean result_, pinned_;
-    Marker marker_ = enter_section_(builder_, level_, _NONE_, TYPE_DECLARATION, null);
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
     result_ = consumeToken(builder_, TYPE_);
-    pinned_ = result_; // pin = 1
-    result_ = result_ && report_error_(builder_, proper_name(builder_, level_ + 1));
-    result_ = pinned_ && report_error_(builder_, type_declaration_2(builder_, level_ + 1)) && result_;
-    result_ = pinned_ && report_error_(builder_, consumeToken(builder_, EQUALS)) && result_;
-    result_ = pinned_ && type_declaration_4(builder_, level_ + 1) && result_;
-    exit_section_(builder_, level_, marker_, result_, pinned_, null);
-    return result_ || pinned_;
+    result_ = result_ && proper_name(builder_, level_ + 1);
+    result_ = result_ && type_declaration_2(builder_, level_ + 1);
+    result_ = result_ && consumeToken(builder_, EQUALS);
+    result_ = result_ && type_declaration_4(builder_, level_ + 1);
+    exit_section_(builder_, marker_, TYPE_DECLARATION, result_);
+    return result_;
   }
 
   // type_var_binding_plain*

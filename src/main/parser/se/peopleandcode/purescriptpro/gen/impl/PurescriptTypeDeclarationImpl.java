@@ -40,9 +40,9 @@ public class PurescriptTypeDeclarationImpl extends PurescriptDeclarationImpl imp
   }
 
   @Override
-  @Nullable
+  @NotNull
   public PurescriptType getType() {
-    return findChildByClass(PurescriptType.class);
+    return findNotNullChildByClass(PurescriptType.class);
   }
 
   @Override
