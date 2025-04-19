@@ -27,4 +27,10 @@ public class PurescriptFixityDeclarationImpl extends PurescriptDeclarationImpl i
     else super.accept(visitor);
   }
 
+  @Override
+  @NotNull
+  public PurescriptFixity getFixity() {
+    return findNotNullChildByClass(PurescriptFixity.class);
+  }
+
 }

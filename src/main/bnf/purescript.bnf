@@ -158,6 +158,18 @@ private declarations_starting_with_type ::= &"type"
 
 role_declaration ::= "type" "role" proper_name role+;
 fixity_declaration ::= fixity;
+fixity ::=
+  ( "infix"
+  | "infixl"
+  | "infixr"
+  )
+  number
+  (qualified_identifier_expression
+  | "type" ? qualified_proper_name_expression
+  )
+  "as"
+  op
+  ;
 type_signature_declaration ::= "type" proper_name type_hint;
 newtype_signature_declaration ::= "newtype" proper_name type_hint;
 data_signature_declaration ::= "data" proper_name type_hint;

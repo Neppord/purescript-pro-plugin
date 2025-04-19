@@ -167,6 +167,10 @@ public class PurescriptVisitor extends PsiElementVisitor {
     visitStatement(o);
   }
 
+  public void visitFixity(@NotNull PurescriptFixity o) {
+    visitPsiElement(o);
+  }
+
   public void visitFixityDeclaration(@NotNull PurescriptFixityDeclaration o) {
     visitDeclaration(o);
   }

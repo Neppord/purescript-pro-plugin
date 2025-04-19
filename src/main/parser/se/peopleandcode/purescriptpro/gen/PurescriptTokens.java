@@ -50,6 +50,7 @@ public interface PurescriptTokens {
   IElementType EXPORT_ITEM = new PurescriptElementType("EXPORT_ITEM");
   IElementType EXPRESSION = new PurescriptElementType("EXPRESSION");
   IElementType EXPRESSION_STATEMENT = new PurescriptElementType("EXPRESSION_STATEMENT");
+  IElementType FIXITY = new PurescriptElementType("FIXITY");
   IElementType FIXITY_DECLARATION = new PurescriptElementType("FIXITY_DECLARATION");
   IElementType FORALL_TYPE = new PurescriptElementType("FORALL_TYPE");
   IElementType FOREIGN_IMPORT_DATA_DECLARATION = new PurescriptElementType("FOREIGN_IMPORT_DATA_DECLARATION");
@@ -149,7 +150,6 @@ public interface PurescriptTokens {
   IElementType ELSE = new PurescriptTokenType("else");
   IElementType EQUALS = new PurescriptTokenType("=");
   IElementType FALSE = new PurescriptTokenType("false");
-  IElementType FIXITY = new PurescriptTokenType("fixity");
   IElementType FORALL = new PurescriptTokenType("forall");
   IElementType FORALLU = new PurescriptTokenType("∀");
   IElementType FOREIGN = new PurescriptTokenType("foreign");
@@ -312,6 +312,9 @@ public interface PurescriptTokens {
       }
       else if (type == EXPRESSION_STATEMENT) {
         return new PurescriptExpressionStatementImpl(node);
+      }
+      else if (type == FIXITY) {
+        return new PurescriptFixityImpl(node);
       }
       else if (type == FIXITY_DECLARATION) {
         return new PurescriptFixityDeclarationImpl(node);

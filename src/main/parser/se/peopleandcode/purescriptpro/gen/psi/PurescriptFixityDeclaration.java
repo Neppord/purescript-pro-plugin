@@ -7,4 +7,7 @@ import com.intellij.psi.PsiElement;
 
 public interface PurescriptFixityDeclaration extends PurescriptDeclaration {
 
+  @NotNull
+  PurescriptFixity getFixity();
+
 }

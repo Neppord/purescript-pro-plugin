@@ -1132,14 +1132,79 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
+  // ( "infix"
+  //   | "infixl"
+  //   | "infixr"
+  //   )
+  //   number
+  //   (qualified_identifier_expression
+  //   | "type" ? qualified_proper_name_expression
+  //   )
+  //   "as"
+  //   op
+  public static boolean fixity(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "fixity")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_, level_, _NONE_, FIXITY, "<fixity>");
+    result_ = fixity_0(builder_, level_ + 1);
+    result_ = result_ && number(builder_, level_ + 1);
+    result_ = result_ && fixity_2(builder_, level_ + 1);
+    result_ = result_ && consumeToken(builder_, AS);
+    result_ = result_ && op(builder_, level_ + 1);
+    exit_section_(builder_, level_, marker_, result_, false, null);
+    return result_;
+  }
+
+  // "infix"
+  //   | "infixl"
+  //   | "infixr"
+  private static boolean fixity_0(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "fixity_0")) return false;
+    boolean result_;
+    result_ = consumeToken(builder_, INFIX);
+    if (!result_) result_ = consumeToken(builder_, INFIXL);
+    if (!result_) result_ = consumeToken(builder_, INFIXR);
+    return result_;
+  }
+
+  // qualified_identifier_expression
+  //   | "type" ? qualified_proper_name_expression
+  private static boolean fixity_2(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "fixity_2")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = qualified_identifier_expression(builder_, level_ + 1);
+    if (!result_) result_ = fixity_2_1(builder_, level_ + 1);
+    exit_section_(builder_, marker_, null, result_);
+    return result_;
+  }
+
+  // "type" ? qualified_proper_name_expression
+  private static boolean fixity_2_1(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "fixity_2_1")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = fixity_2_1_0(builder_, level_ + 1);
+    result_ = result_ && qualified_proper_name_expression(builder_, level_ + 1);
+    exit_section_(builder_, marker_, null, result_);
+    return result_;
+  }
+
+  // "type" ?
+  private static boolean fixity_2_1_0(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "fixity_2_1_0")) return false;
+    consumeToken(builder_, TYPE_);
+    return true;
+  }
+
+  /* ********************************************************** */
   // fixity
   public static boolean fixity_declaration(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "fixity_declaration")) return false;
-    if (!nextTokenIs(builder_, FIXITY)) return false;
     boolean result_;
-    Marker marker_ = enter_section_(builder_);
-    result_ = consumeToken(builder_, FIXITY);
-    exit_section_(builder_, marker_, FIXITY_DECLARATION, result_);
+    Marker marker_ = enter_section_(builder_, level_, _NONE_, FIXITY_DECLARATION, "<fixity declaration>");
+    result_ = fixity(builder_, level_ + 1);
+    exit_section_(builder_, level_, marker_, result_, false, null);
     return result_;
   }
 
