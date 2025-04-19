@@ -76,7 +76,9 @@ public interface PurescriptTokens {
   IElementType LET_EXPRESSION = new PurescriptElementType("LET_EXPRESSION");
   IElementType LET_STATEMENT = new PurescriptElementType("LET_STATEMENT");
   IElementType MINUS_EXPRESSION = new PurescriptElementType("MINUS_EXPRESSION");
+  IElementType MODULE_BODY = new PurescriptElementType("MODULE_BODY");
   IElementType MODULE_EXPORT_ITEM = new PurescriptElementType("MODULE_EXPORT_ITEM");
+  IElementType MODULE_HEAD = new PurescriptElementType("MODULE_HEAD");
   IElementType MODULE_NAME = new PurescriptElementType("MODULE_NAME");
   IElementType NEGATIVE_INT_TYPE = new PurescriptElementType("NEGATIVE_INT_TYPE");
   IElementType NEWTYPE_DECLARATION = new PurescriptElementType("NEWTYPE_DECLARATION");
@@ -381,8 +383,14 @@ public interface PurescriptTokens {
       else if (type == MINUS_EXPRESSION) {
         return new PurescriptMinusExpressionImpl(node);
       }
+      else if (type == MODULE_BODY) {
+        return new PurescriptModuleBodyImpl(node);
+      }
       else if (type == MODULE_EXPORT_ITEM) {
         return new PurescriptModuleExportItemImpl(node);
+      }
+      else if (type == MODULE_HEAD) {
+        return new PurescriptModuleHeadImpl(node);
       }
       else if (type == MODULE_NAME) {
         return new PurescriptModuleNameImpl(node);

@@ -271,8 +271,16 @@ public class PurescriptVisitor extends PsiElementVisitor {
     visitExpression(o);
   }
 
+  public void visitModuleBody(@NotNull PurescriptModuleBody o) {
+    visitPsiElement(o);
+  }
+
   public void visitModuleExportItem(@NotNull PurescriptModuleExportItem o) {
     visitExportItem(o);
+  }
+
+  public void visitModuleHead(@NotNull PurescriptModuleHead o) {
+    visitPsiElement(o);
   }
 
   public void visitModuleName(@NotNull PurescriptModuleName o) {

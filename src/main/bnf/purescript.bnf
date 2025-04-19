@@ -88,7 +88,7 @@
 purescript_file ::= module_head module_body ;
 
 
-private module_head ::= "module" module_name [exports] "where";
+module_head ::= "module" module_name [exports] "where" <<set_offside [imports]>>;
 
 exports ::= "(" <<ignore_offside (export_item ("," export_item)*) >>")";
 export_item ::= value_export_item
@@ -106,7 +106,7 @@ class_export_item ::= "class" proper_name;
 module_export_item ::= "module" module_name;
 
 
-private module_body ::= << set_offside ([imports] declarations) >>;
+module_body ::= << set_offside declarations >>;
 
 imports ::= (<<on_offside>> import_decl)+;
 import_decl ::= "import" module_name ["hiding"] [import_item_list] [alias] ;

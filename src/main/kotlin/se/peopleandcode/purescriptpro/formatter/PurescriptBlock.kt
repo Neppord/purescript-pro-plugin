@@ -35,7 +35,7 @@ class PurescriptBlock(private val node: ASTNode, private val spacingBuilder: Spa
      * -- imports section should have no indent
      * -- import_decl in imports should have no indent
      * import Prelude
-     * -- declarations section should have n o indent
+     * -- declarations section should have no indent
      * -- declaration in declarations should have no indent
      * x = do
      *      let y = 1
@@ -48,6 +48,8 @@ class PurescriptBlock(private val node: ASTNode, private val spacingBuilder: Spa
     override fun getIndent(): Indent? = when {
         psi is PurescriptDeclarations -> Indent.getNoneIndent()
         psi is PurescriptImports -> Indent.getNoneIndent()
+        psi is PurescriptModuleHead -> Indent.getNoneIndent()
+        psi is PurescriptModuleBody -> Indent.getNoneIndent()
         psi.parent is PurescriptDeclarations -> Indent.getNoneIndent()
         psi.parent is PurescriptImports -> Indent.getNoneIndent()
         psi.parent is PurescriptDeclaration && psi is PurescriptExpression -> Indent.getNormalIndent()
@@ -82,6 +84,8 @@ class PurescriptBlock(private val node: ASTNode, private val spacingBuilder: Spa
      */
     override fun getChildIndent(): Indent? {
         return when( psi ) {
+            is PurescriptModuleHead,
+            is PurescriptModuleBody,
             is PurescriptDeclarations,
 
             is PurescriptImports,
