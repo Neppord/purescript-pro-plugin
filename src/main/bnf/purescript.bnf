@@ -331,19 +331,23 @@ private type_var_binding
     ;
 
 expression ::=
-  ( backtick_expression
-  | minus_expression
-  | at_expression
-  | control_flow_expression
+  ( control_flow_expression
   | operator_expression
-  | call_expression
   | record_update_expression
   | accessor_expression
   | ado_expression
   | do_expression
-  | type_expression
   | atom_expression
+  | expr4
+  | expr3
+  | expr2
+  | expr1
   ) ;
+
+private expr1 ::= type_expression;
+private expr2 ::= backtick_expression;
+private expr3 ::= minus_expression;
+private expr4 ::= call_expression | at_expression;
 
 type_expression ::= expression type_hint;
 operator_expression ::= expression (qualified_operator  expression) + ;
