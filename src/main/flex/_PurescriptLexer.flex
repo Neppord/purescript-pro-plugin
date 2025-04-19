@@ -32,7 +32,7 @@ WHITE_SPACE=\s+
 
 LOWER=[a-z_][a-zA-Z0-9_']*
 UPPER=[A-Z][a-zA-Z0-9_]*
-SYMBOL=\([!#$%&*+./<=>?@\^|-~]+\)
+SYMBOL=\([:!#$%&*+./<=>?@\^|-~]+\)
 OPERATOR=[:!#$%&*+./<=>?@\^|-~]+
 CHAR='([^'\\\n]|\\['\"\\bnrtf]|\\x[0-9a-fA-F]{2}|\\u[0-9a-fA-F]{4})'
 STRING=\"([^\"\\\n]|\\.)*\"
@@ -102,7 +102,6 @@ LINE_COMMENT=--[^\n]*\n
   "(..)"                   { return SYMBOL_DOT_DOT; }
   "fixity"                 { return FIXITY; }
   "constrints"             { return CONSTRINTS; }
-  "constraints"            { return CONSTRAINTS; }
 
   {LOWER}                  { return LOWER; }
   {UPPER}                  { return UPPER; }

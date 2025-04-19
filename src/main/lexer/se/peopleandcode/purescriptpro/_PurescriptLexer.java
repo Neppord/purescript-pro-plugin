@@ -115,12 +115,12 @@ public class _PurescriptLexer implements FlexLexer {
     "\2\23\1\54\1\23\1\55\15\23\1\56\1\57\1\60"+
     "\1\61\1\23\1\0\1\62\2\23\1\63\5\23\1\64"+
     "\6\23\1\65\1\66\1\23\1\67\1\70\1\71\1\23"+
-    "\1\72\1\73\1\74\1\75\1\23\1\76\6\23\1\77"+
-    "\1\23\1\100\1\101\1\102\3\23\1\103\5\23\1\104"+
-    "\1\23\1\105\5\23\1\106";
+    "\1\72\1\73\1\74\1\75\1\23\1\76\5\23\1\77"+
+    "\1\23\1\100\1\101\1\102\2\23\1\103\3\23\1\104"+
+    "\6\23\1\105";
 
   private static int [] zzUnpackAction() {
-    int [] result = new int[211];
+    int [] result = new int[206];
     int offset = 0;
     offset = zzUnpackAction(ZZ_ACTION_PACKED_0, offset, result);
     return result;
@@ -168,13 +168,12 @@ public class _PurescriptLexer implements FlexLexer {
     "\0\u19c8\0\u19ff\0\u1a36\0\u1a6d\0\u1aa4\0\u1adb\0\u1b12\0\u1b49"+
     "\0\u1b80\0\u02cb\0\67\0\u1bb7\0\u02cb\0\u02cb\0\u02cb\0\u1bee"+
     "\0\u02cb\0\u02cb\0\u02cb\0\u02cb\0\u1c25\0\u02cb\0\u1c5c\0\u1c93"+
-    "\0\u1cca\0\u1d01\0\u1d38\0\u1d6f\0\u02cb\0\u1da6\0\u02cb\0\u02cb"+
-    "\0\u02cb\0\u1ddd\0\u1e14\0\u1e4b\0\u02cb\0\u1e82\0\u1eb9\0\u1ef0"+
-    "\0\u1f27\0\u1f5e\0\u02cb\0\u1f95\0\u02cb\0\u1fcc\0\u2003\0\u203a"+
-    "\0\u2071\0\u20a8\0\u02cb";
+    "\0\u1cca\0\u1d01\0\u1d38\0\u02cb\0\u1d6f\0\u02cb\0\u02cb\0\u02cb"+
+    "\0\u1da6\0\u1ddd\0\u02cb\0\u1e14\0\u1e4b\0\u1e82\0\u02cb\0\u1eb9"+
+    "\0\u1ef0\0\u1f27\0\u1f5e\0\u1f95\0\u1fcc\0\u02cb";
 
   private static int [] zzUnpackRowMap() {
-    int [] result = new int[211];
+    int [] result = new int[206];
     int offset = 0;
     offset = zzUnpackRowMap(ZZ_ROWMAP_PACKED_0, offset, result);
     return result;
@@ -207,7 +206,7 @@ public class _PurescriptLexer implements FlexLexer {
     "\1\4\1\0\5\4\40\0\2\4\2\0\2\53\1\0"+
     "\2\53\1\54\21\53\1\55\37\53\2\56\1\0\3\56"+
     "\1\0\20\56\1\57\37\56\4\0\1\60\4\0\1\60"+
-    "\1\0\1\61\1\62\2\0\4\60\40\0\2\60\15\0"+
+    "\1\0\1\61\1\62\1\0\5\60\40\0\2\60\15\0"+
     "\1\63\5\0\1\64\61\0\1\65\1\14\6\0\1\66"+
     "\12\0\1\66\33\0\1\4\4\0\1\4\2\0\1\4"+
     "\1\0\1\67\4\4\40\0\2\4\6\0\1\4\4\0"+
@@ -246,8 +245,8 @@ public class _PurescriptLexer implements FlexLexer {
     "\1\131\65\0\2\56\20\0\1\56\4\0\1\56\3\0"+
     "\1\56\6\0\1\56\2\0\1\56\1\0\1\56\1\132"+
     "\2\0\1\133\12\0\1\60\3\0\1\134\1\60\2\0"+
-    "\1\60\2\0\4\60\40\0\2\60\23\0\1\135\51\0"+
-    "\1\60\3\0\1\134\1\60\2\0\1\136\2\0\4\60"+
+    "\1\60\1\0\5\60\40\0\2\60\23\0\1\135\51\0"+
+    "\1\60\3\0\1\134\1\60\2\0\1\136\1\0\5\60"+
     "\40\0\2\60\2\0\2\63\1\137\64\63\15\0\1\140"+
     "\62\0\1\141\1\0\1\141\1\0\1\142\57\0\1\30"+
     "\6\0\1\30\5\0\3\30\3\0\1\30\1\0\15\30"+
@@ -288,8 +287,8 @@ public class _PurescriptLexer implements FlexLexer {
     "\3\0\1\30\1\0\4\30\1\173\22\30\5\0\5\130"+
     "\1\174\61\130\15\0\1\175\5\0\2\175\6\0\6\175"+
     "\43\0\1\176\5\0\2\176\6\0\6\176\36\0\1\177"+
-    "\62\0\1\60\3\0\1\200\1\60\2\0\1\60\2\0"+
-    "\4\60\40\0\2\60\17\0\1\140\6\0\1\66\12\0"+
+    "\62\0\1\60\3\0\1\200\1\60\2\0\1\60\1\0"+
+    "\5\60\40\0\2\60\17\0\1\140\6\0\1\66\12\0"+
     "\1\66\44\0\1\142\57\0\1\30\6\0\1\30\5\0"+
     "\3\30\3\0\1\30\1\0\4\30\1\201\22\30\13\0"+
     "\1\30\6\0\1\30\5\0\3\30\3\0\1\30\1\0"+
@@ -374,45 +373,38 @@ public class _PurescriptLexer implements FlexLexer {
     "\1\30\1\0\15\30\1\271\11\30\13\0\1\30\6\0"+
     "\1\30\5\0\3\30\3\0\1\30\1\0\20\30\1\272"+
     "\6\30\13\0\1\30\6\0\1\30\5\0\3\30\3\0"+
-    "\1\30\1\0\1\273\7\30\1\274\16\30\13\0\1\30"+
-    "\6\0\1\30\5\0\3\30\3\0\1\30\1\0\14\30"+
-    "\1\275\12\30\13\0\1\30\6\0\1\30\5\0\3\30"+
-    "\3\0\1\30\1\0\2\30\1\276\24\30\13\0\1\30"+
-    "\6\0\1\30\5\0\3\30\3\0\1\30\1\0\4\30"+
-    "\1\277\22\30\13\0\1\30\6\0\1\30\5\0\3\30"+
-    "\3\0\1\30\1\0\12\30\1\300\14\30\13\0\1\30"+
-    "\6\0\1\30\5\0\3\30\3\0\1\30\1\0\13\30"+
-    "\1\301\13\30\13\0\1\30\6\0\1\30\5\0\3\30"+
-    "\3\0\1\30\1\0\4\30\1\302\22\30\13\0\1\30"+
-    "\6\0\1\30\5\0\3\30\3\0\1\30\1\0\10\30"+
-    "\1\303\16\30\13\0\1\30\6\0\1\30\5\0\3\30"+
-    "\3\0\1\30\1\0\14\30\1\304\12\30\13\0\1\30"+
-    "\6\0\1\30\5\0\3\30\3\0\1\30\1\0\4\30"+
-    "\1\305\22\30\13\0\1\30\6\0\1\30\5\0\3\30"+
-    "\3\0\1\30\1\0\14\30\1\306\12\30\13\0\1\30"+
-    "\6\0\1\30\5\0\3\30\3\0\1\30\1\0\14\30"+
-    "\1\307\12\30\13\0\1\30\6\0\1\30\5\0\3\30"+
-    "\3\0\1\30\1\0\21\30\1\310\5\30\13\0\1\30"+
-    "\6\0\1\30\5\0\3\30\3\0\1\30\1\0\21\30"+
-    "\1\311\5\30\13\0\1\30\6\0\1\30\5\0\3\30"+
-    "\3\0\1\30\1\0\21\30\1\312\5\30\13\0\1\30"+
-    "\6\0\1\30\5\0\3\30\3\0\1\30\1\0\20\30"+
-    "\1\313\6\30\13\0\1\30\6\0\1\30\5\0\3\30"+
-    "\3\0\1\30\1\0\1\314\26\30\13\0\1\30\6\0"+
-    "\1\30\5\0\3\30\3\0\1\30\1\0\20\30\1\315"+
-    "\6\30\13\0\1\30\6\0\1\30\5\0\3\30\3\0"+
-    "\1\30\1\0\21\30\1\316\5\30\13\0\1\30\6\0"+
-    "\1\30\5\0\3\30\3\0\1\30\1\0\10\30\1\317"+
-    "\16\30\13\0\1\30\6\0\1\30\5\0\3\30\3\0"+
-    "\1\30\1\0\15\30\1\320\11\30\13\0\1\30\6\0"+
-    "\1\30\5\0\3\30\3\0\1\30\1\0\14\30\1\321"+
+    "\1\30\1\0\10\30\1\273\16\30\13\0\1\30\6\0"+
+    "\1\30\5\0\3\30\3\0\1\30\1\0\14\30\1\274"+
     "\12\30\13\0\1\30\6\0\1\30\5\0\3\30\3\0"+
-    "\1\30\1\0\1\322\26\30\13\0\1\30\6\0\1\30"+
-    "\5\0\3\30\3\0\1\30\1\0\12\30\1\323\14\30"+
-    "\5\0";
+    "\1\30\1\0\2\30\1\275\24\30\13\0\1\30\6\0"+
+    "\1\30\5\0\3\30\3\0\1\30\1\0\4\30\1\276"+
+    "\22\30\13\0\1\30\6\0\1\30\5\0\3\30\3\0"+
+    "\1\30\1\0\12\30\1\277\14\30\13\0\1\30\6\0"+
+    "\1\30\5\0\3\30\3\0\1\30\1\0\13\30\1\300"+
+    "\13\30\13\0\1\30\6\0\1\30\5\0\3\30\3\0"+
+    "\1\30\1\0\4\30\1\301\22\30\13\0\1\30\6\0"+
+    "\1\30\5\0\3\30\3\0\1\30\1\0\14\30\1\302"+
+    "\12\30\13\0\1\30\6\0\1\30\5\0\3\30\3\0"+
+    "\1\30\1\0\4\30\1\303\22\30\13\0\1\30\6\0"+
+    "\1\30\5\0\3\30\3\0\1\30\1\0\14\30\1\304"+
+    "\12\30\13\0\1\30\6\0\1\30\5\0\3\30\3\0"+
+    "\1\30\1\0\21\30\1\305\5\30\13\0\1\30\6\0"+
+    "\1\30\5\0\3\30\3\0\1\30\1\0\21\30\1\306"+
+    "\5\30\13\0\1\30\6\0\1\30\5\0\3\30\3\0"+
+    "\1\30\1\0\20\30\1\307\6\30\13\0\1\30\6\0"+
+    "\1\30\5\0\3\30\3\0\1\30\1\0\1\310\26\30"+
+    "\13\0\1\30\6\0\1\30\5\0\3\30\3\0\1\30"+
+    "\1\0\21\30\1\311\5\30\13\0\1\30\6\0\1\30"+
+    "\5\0\3\30\3\0\1\30\1\0\10\30\1\312\16\30"+
+    "\13\0\1\30\6\0\1\30\5\0\3\30\3\0\1\30"+
+    "\1\0\15\30\1\313\11\30\13\0\1\30\6\0\1\30"+
+    "\5\0\3\30\3\0\1\30\1\0\14\30\1\314\12\30"+
+    "\13\0\1\30\6\0\1\30\5\0\3\30\3\0\1\30"+
+    "\1\0\1\315\26\30\13\0\1\30\6\0\1\30\5\0"+
+    "\3\30\3\0\1\30\1\0\12\30\1\316\14\30\5\0";
 
   private static int [] zzUnpacktrans() {
-    int [] result = new int[8415];
+    int [] result = new int[8195];
     int offset = 0;
     offset = zzUnpacktrans(ZZ_TRANS_PACKED_0, offset, result);
     return result;
@@ -454,10 +446,10 @@ public class _PurescriptLexer implements FlexLexer {
     "\20\1\1\11\2\1\1\11\1\0\1\1\7\0\1\11"+
     "\2\0\1\1\1\11\36\1\1\11\1\0\1\11\2\0"+
     "\1\11\2\0\1\11\1\1\1\0\32\1\3\0\2\11"+
-    "\30\1\1\0\21\1\1\11\50\1";
+    "\30\1\1\0\21\1\1\11\43\1";
 
   private static int [] zzUnpackAttribute() {
-    int [] result = new int[211];
+    int [] result = new int[206];
     int offset = 0;
     offset = zzUnpackAttribute(ZZ_ATTRIBUTE_PACKED_0, offset, result);
     return result;
@@ -812,352 +804,347 @@ public class _PurescriptLexer implements FlexLexer {
             { return BAD_CHARACTER;
             }
           // fall through
-          case 71: break;
+          case 70: break;
           case 2:
             { return WHITE_SPACE;
             }
           // fall through
-          case 72: break;
+          case 71: break;
           case 3:
             { return OPERATOR;
             }
           // fall through
-          case 73: break;
+          case 72: break;
           case 4:
             { return LEFT_PAREN;
             }
           // fall through
-          case 74: break;
+          case 73: break;
           case 5:
             { return RIGHT_PAREN;
             }
           // fall through
-          case 75: break;
+          case 74: break;
           case 6:
             { return COMMA;
             }
           // fall through
-          case 76: break;
+          case 75: break;
           case 7:
             { return MINUS;
             }
           // fall through
-          case 77: break;
+          case 76: break;
           case 8:
             { return DOT;
             }
           // fall through
-          case 78: break;
+          case 77: break;
           case 9:
             { return INT;
             }
           // fall through
-          case 79: break;
+          case 78: break;
           case 10:
             { return COLON;
             }
           // fall through
-          case 80: break;
+          case 79: break;
           case 11:
             { return EQUALS;
             }
           // fall through
-          case 81: break;
+          case 80: break;
           case 12:
             { return AT;
             }
           // fall through
-          case 82: break;
+          case 81: break;
           case 13:
             { return UPPER;
             }
           // fall through
-          case 83: break;
+          case 82: break;
           case 14:
             { return LEFT_SQUARE;
             }
           // fall through
-          case 84: break;
+          case 83: break;
           case 15:
             { return BACKSLASH;
             }
           // fall through
-          case 85: break;
+          case 84: break;
           case 16:
             { return RIGHT_SQUARE;
             }
           // fall through
-          case 86: break;
+          case 85: break;
           case 17:
             { return UNDERSCORE;
             }
           // fall through
-          case 87: break;
+          case 86: break;
           case 18:
             { return TICK;
             }
           // fall through
-          case 88: break;
+          case 87: break;
           case 19:
             { return LOWER;
             }
           // fall through
-          case 89: break;
+          case 88: break;
           case 20:
             { return LEFT_BRACE;
             }
           // fall through
-          case 90: break;
+          case 89: break;
           case 21:
             { return PIPE;
             }
           // fall through
-          case 91: break;
+          case 90: break;
           case 22:
             { return RIGHT_BRACE;
             }
           // fall through
-          case 92: break;
+          case 91: break;
           case 23:
             { return FORALLU;
             }
           // fall through
-          case 93: break;
+          case 92: break;
           case 24:
             { return STRING;
             }
           // fall through
-          case 94: break;
+          case 93: break;
           case 25:
             { return RIGHT_ARROW;
             }
           // fall through
-          case 95: break;
+          case 94: break;
           case 26:
             { return DOUBLE_COLON;
             }
           // fall through
-          case 96: break;
+          case 95: break;
           case 27:
             { return LEFT_ARROW;
             }
           // fall through
-          case 97: break;
+          case 96: break;
           case 28:
             { return LEFT_FAT_ARROW;
             }
           // fall through
-          case 98: break;
+          case 97: break;
           case 29:
             { return RIGHT_FAT_ARROW;
             }
           // fall through
-          case 99: break;
+          case 98: break;
           case 30:
             { return AS;
             }
           // fall through
-          case 100: break;
+          case 99: break;
           case 31:
             { return DO;
             }
           // fall through
-          case 101: break;
+          case 100: break;
           case 32:
             { return IF;
             }
           // fall through
-          case 102: break;
+          case 101: break;
           case 33:
             { return IN;
             }
           // fall through
-          case 103: break;
+          case 102: break;
           case 34:
             { return OF;
             }
           // fall through
-          case 104: break;
+          case 103: break;
           case 35:
             { return CHAR;
             }
           // fall through
-          case 105: break;
+          case 104: break;
           case 36:
             { return SYMBOL;
             }
           // fall through
-          case 106: break;
+          case 105: break;
           case 37:
             { return LINE_COMMENT;
             }
           // fall through
-          case 107: break;
+          case 106: break;
           case 38:
             { return NUMBER;
             }
           // fall through
-          case 108: break;
+          case 107: break;
           case 39:
             { return ADO;
             }
           // fall through
-          case 109: break;
+          case 108: break;
           case 40:
             { return LET;
             }
           // fall through
-          case 110: break;
+          case 109: break;
           case 41:
             { return SYMBOL_ARR;
             }
           // fall through
-          case 111: break;
+          case 110: break;
           case 42:
             { return SYMBOL_DOT_DOT;
             }
           // fall through
-          case 112: break;
+          case 111: break;
           case 43:
             { return CASE;
             }
           // fall through
-          case 113: break;
+          case 112: break;
           case 44:
             { return DATA;
             }
           // fall through
-          case 114: break;
+          case 113: break;
           case 45:
             { return ELSE;
             }
           // fall through
-          case 115: break;
+          case 114: break;
           case 46:
             { return ROLE;
             }
           // fall through
-          case 116: break;
+          case 115: break;
           case 47:
             { return THEN;
             }
           // fall through
-          case 117: break;
+          case 116: break;
           case 48:
             { return TRUE;
             }
           // fall through
-          case 118: break;
+          case 117: break;
           case 49:
             { return TYPE_;
             }
           // fall through
-          case 119: break;
+          case 118: break;
           case 50:
             { return CLASS;
             }
           // fall through
-          case 120: break;
+          case 119: break;
           case 51:
             { return FALSE;
             }
           // fall through
-          case 121: break;
+          case 120: break;
           case 52:
             { return INFIX;
             }
           // fall through
-          case 122: break;
+          case 121: break;
           case 53:
             { return WHERE;
             }
           // fall through
-          case 123: break;
+          case 122: break;
           case 54:
             { return RAW_STRING;
             }
           // fall through
-          case 124: break;
+          case 123: break;
           case 55:
             { return DERIVE;
             }
           // fall through
-          case 125: break;
+          case 124: break;
           case 56:
             { return FIXITY;
             }
           // fall through
-          case 126: break;
+          case 125: break;
           case 57:
             { return FORALL;
             }
           // fall through
-          case 127: break;
+          case 126: break;
           case 58:
             { return HIDING;
             }
           // fall through
-          case 128: break;
+          case 127: break;
           case 59:
             { return IMPORT;
             }
           // fall through
-          case 129: break;
+          case 128: break;
           case 60:
             { return INFIXL;
             }
           // fall through
-          case 130: break;
+          case 129: break;
           case 61:
             { return INFIXR;
             }
           // fall through
-          case 131: break;
+          case 130: break;
           case 62:
             { return MODULE;
             }
           // fall through
-          case 132: break;
+          case 131: break;
           case 63:
             { return FOREIGN;
             }
           // fall through
-          case 133: break;
+          case 132: break;
           case 64:
             { return NEWTYPE;
             }
           // fall through
-          case 134: break;
+          case 133: break;
           case 65:
             { return NOMINAL;
             }
           // fall through
-          case 135: break;
+          case 134: break;
           case 66:
             { return PHANTOM;
             }
           // fall through
-          case 136: break;
+          case 135: break;
           case 67:
             { return INSTANCE_;
             }
           // fall through
-          case 137: break;
+          case 136: break;
           case 68:
             { return CONSTRINTS;
             }
           // fall through
-          case 138: break;
+          case 137: break;
           case 69:
-            { return CONSTRAINTS;
-            }
-          // fall through
-          case 139: break;
-          case 70:
             { return REPRESENTATIONAL;
             }
           // fall through
-          case 140: break;
+          case 138: break;
           default:
             zzScanError(ZZ_NO_MATCH);
           }
