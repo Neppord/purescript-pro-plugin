@@ -3431,7 +3431,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return true;
   }
 
-  // '{' (record_label ',')* '}'
+  // '{' (record_label ',')* record_label? '}'
   public static boolean record_expression(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "record_expression")) return false;
     if (!nextTokenIsSmart(builder_, LEFT_BRACE)) return false;
@@ -3439,6 +3439,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     Marker marker_ = enter_section_(builder_);
     result_ = consumeTokenSmart(builder_, LEFT_BRACE);
     result_ = result_ && record_expression_1(builder_, level_ + 1);
+    result_ = result_ && record_expression_2(builder_, level_ + 1);
     result_ = result_ && consumeToken(builder_, RIGHT_BRACE);
     exit_section_(builder_, marker_, RECORD_EXPRESSION, result_);
     return result_;
@@ -3464,6 +3465,13 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     result_ = result_ && consumeToken(builder_, COMMA);
     exit_section_(builder_, marker_, null, result_);
     return result_;
+  }
+
+  // record_label?
+  private static boolean record_expression_2(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "record_expression_2")) return false;
+    record_label(builder_, level_ + 1);
+    return true;
   }
 
   public static boolean parenthesis_expression(PsiBuilder builder_, int level_) {
