@@ -29,6 +29,12 @@ public class PurescriptClassDeclarationImpl extends PurescriptDeclarationImpl im
 
   @Override
   @NotNull
+  public List<PurescriptConstraints> getConstraintsList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptConstraints.class);
+  }
+
+  @Override
+  @NotNull
   public List<PurescriptIdentifier> getIdentifierList() {
     return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptIdentifier.class);
   }

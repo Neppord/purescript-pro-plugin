@@ -508,7 +508,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // "class" (constrints "<=")* class_name_and_fun_deps
+  // "class" (constraints  "<=")* class_name_and_fun_deps
   //   ["where" <<block class_member>>]
   public static boolean class_declaration(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "class_declaration")) return false;
@@ -524,7 +524,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_ || pinned_;
   }
 
-  // (constrints "<=")*
+  // (constraints  "<=")*
   private static boolean class_declaration_1(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "class_declaration_1")) return false;
     while (true) {
@@ -535,12 +535,13 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return true;
   }
 
-  // constrints "<="
+  // constraints  "<="
   private static boolean class_declaration_1_0(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "class_declaration_1_0")) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_);
-    result_ = consumeTokens(builder_, 0, CONSTRINTS, LEFT_FAT_ARROW);
+    result_ = constraints(builder_, level_ + 1);
+    result_ = result_ && consumeToken(builder_, LEFT_FAT_ARROW);
     exit_section_(builder_, marker_, null, result_);
     return result_;
   }

@@ -193,7 +193,7 @@ derive_new_type_declaration ::= "derive" "newtype" instance_head;
 derive_declaration ::= "derive" instance_head;
 
 class_declaration ::=
-  "class" (constrints "<=")* class_name_and_fun_deps
+  "class" (constraints  "<=")* class_name_and_fun_deps
   ["where" <<block class_member>>]
   {pin=1}
   ;

@@ -8,6 +8,9 @@ import com.intellij.psi.PsiElement;
 public interface PurescriptClassDeclaration extends PurescriptDeclaration {
 
   @NotNull
+  List<PurescriptConstraints> getConstraintsList();
+
+  @NotNull
   List<PurescriptIdentifier> getIdentifierList();
 
   @Nullable

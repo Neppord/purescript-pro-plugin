@@ -141,7 +141,6 @@ public interface PurescriptTokens {
   IElementType CLASS = new PurescriptTokenType("class");
   IElementType COLON = new PurescriptTokenType(":");
   IElementType COMMA = new PurescriptTokenType(",");
-  IElementType CONSTRINTS = new PurescriptTokenType("constrints");
   IElementType DATA = new PurescriptTokenType("data");
   IElementType DERIVE = new PurescriptTokenType("derive");
   IElementType DO = new PurescriptTokenType("do");

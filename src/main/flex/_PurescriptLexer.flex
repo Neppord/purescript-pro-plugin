@@ -101,7 +101,6 @@ LINE_COMMENT=--[^\n]*\n
   "(->)"                   { return SYMBOL_ARR; }
   "(..)"                   { return SYMBOL_DOT_DOT; }
   "fixity"                 { return FIXITY; }
-  "constrints"             { return CONSTRINTS; }
 
   {LOWER}                  { return LOWER; }
   {UPPER}                  { return UPPER; }
