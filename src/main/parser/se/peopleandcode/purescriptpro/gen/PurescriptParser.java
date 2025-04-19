@@ -3513,7 +3513,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     boolean result_ = true;
     while (true) {
       Marker marker_ = enter_section_(builder_, level_, _LEFT_, null);
-      if (priority_ < 3 && on_offside(builder_, level_ + 1)) {
+      if (priority_ < 3 && compound_statement_0(builder_, level_ + 1)) {
         result_ = statement(builder_, level_, 3);
         exit_section_(builder_, level_, marker_, COMPOUND_STATEMENT, result_, true, null);
       }
@@ -3557,6 +3557,27 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     boolean result_;
     Marker marker_ = enter_section_(builder_, level_, _NONE_, EXPRESSION_STATEMENT, "<expression statement>");
     result_ = expression(builder_, level_ + 1, -1);
+    exit_section_(builder_, level_, marker_, result_, false, null);
+    return result_;
+  }
+
+  // <<on_offside>> &statement
+  private static boolean compound_statement_0(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "compound_statement_0")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = on_offside(builder_, level_ + 1);
+    result_ = result_ && compound_statement_0_1(builder_, level_ + 1);
+    exit_section_(builder_, marker_, null, result_);
+    return result_;
+  }
+
+  // &statement
+  private static boolean compound_statement_0_1(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "compound_statement_0_1")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_, level_, _AND_);
+    result_ = statement(builder_, level_ + 1, -1);
     exit_section_(builder_, level_, marker_, result_, false, null);
     return result_;
   }

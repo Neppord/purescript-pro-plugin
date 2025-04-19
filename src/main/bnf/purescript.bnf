@@ -382,16 +382,13 @@ statement ::=
   | binder_statement
   | expression_statement
   | compound_statement
-  ) { recoverWhile=recover_block } ;
+  );
 
-compound_statement ::= statement <<on_offside>> statement;
-let_statement ::= "let" let_block {
-  pin=1
-};
-private let_block ::= <<set_offside (<<on_offside>> let_binding)+ >>;
-
+compound_statement ::= statement (<<on_offside>> &statement) statement;
 binder_statement ::= possibly_typed_binder "<-" expression {pin=2};
-expression_statement ::= expression ;
+expression_statement ::= expression;
+let_statement ::= "let" let_block { pin=1 };
+private let_block ::= <<set_offside (<<on_offside>> let_binding)+ >>;
 
 
 private ado_block ::= "ado" (<<on_offside>> statement)+ {pin=1};

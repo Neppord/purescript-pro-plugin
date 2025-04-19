@@ -456,9 +456,6 @@ public interface PurescriptTokens {
       else if (type == SOME_CONSTRUCTORS) {
         return new PurescriptSomeConstructorsImpl(node);
       }
-      else if (type == STATEMENT) {
-        return new PurescriptStatementImpl(node);
-      }
       else if (type == STRING_EXPRESSION) {
         return new PurescriptStringExpressionImpl(node);
       }
