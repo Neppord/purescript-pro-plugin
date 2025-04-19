@@ -181,7 +181,7 @@ derive_declaration ::= "derive" instance_head;
 
 class_declaration ::=
   "class" (constrints "<=")* class_name_and_fun_deps
-  ["where" class_member+]
+  ["where" <<block class_member>>]
   {pin=1}
   ;
 
@@ -200,7 +200,7 @@ private no_guard ::= '=' expr_where { pin=1 };
 guarded_decl_expr ::= guard '=' expr_where {pin=2};
 
 private expr_where ::= expression [where_body];
-where_body ::= "where" <<set_offside (<<on_offside>> let_binding)+ >> {pin=1};
+where_body ::= "where" <<block let_binding >> {pin=1};
 
 private let_binding ::=
   ( value_signature
@@ -242,7 +242,7 @@ constraints ::= constraint | "(" constraint ("," constraint)* ")"
 constraint ::= qualified_proper_name atom_type* | "(" constraint ")"
 instance_name ::= qualified_proper_name;
 instance_arguments ::= atom_type*;
-instance_body ::= "where" instance_binding+ { pin=1 };
+instance_body ::= "where" <<block instance_binding>> { pin=1 };
 private instance_binding ::= value_signature | value_declaration;
 private class_member ::= value_signature;
 private class_name_and_fun_deps ::= proper_name type_var_binding_plain* ["|" fundep ( "," fundep)*];

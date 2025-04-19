@@ -27,16 +27,4 @@ public class PurescriptInstanceBodyImpl extends ASTWrapperPsiElement implements 
     else super.accept(visitor);
   }
 
-  @Override
-  @NotNull
-  public List<PurescriptValueDeclaration> getValueDeclarationList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptValueDeclaration.class);
-  }
-
-  @Override
-  @NotNull
-  public List<PurescriptValueSignature> getValueSignatureList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptValueSignature.class);
-  }
-
 }

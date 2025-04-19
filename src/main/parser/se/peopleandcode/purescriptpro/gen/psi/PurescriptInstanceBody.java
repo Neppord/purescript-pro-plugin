@@ -7,10 +7,4 @@ import com.intellij.psi.PsiElement;
 
 public interface PurescriptInstanceBody extends PsiElement {
 
-  @NotNull
-  List<PurescriptValueDeclaration> getValueDeclarationList();
-
-  @NotNull
-  List<PurescriptValueSignature> getValueSignatureList();
-
 }

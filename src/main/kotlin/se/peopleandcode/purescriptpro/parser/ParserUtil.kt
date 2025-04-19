@@ -44,7 +44,15 @@ object ParserUtil : PurescriptPsiBuilderInjector() {
     fun on_offside(builder: PsiBuilder, level: Int): Boolean = when (builder) {
         is PurescriptPsiBuilder ->
             builder.offside == builder.column
+
         else -> error("Unknown PSI builder type `${builder::class.java}`")
+    }
+
+    @JvmStatic
+    fun block(builder: PsiBuilder, level: Int, block: Parser): Boolean = set_offside(builder, level + 1) { builder, level ->
+        val result = on_offside(builder, level + 1) && block.parse(builder, level)
+        while (on_offside(builder, level + 1) && block.parse(builder, level)) {continue}
+        result
     }
 }
 
@@ -57,5 +65,6 @@ val PsiBuilder.column: Byte
             tokenType
             (this.lexer as PurescriptLexer).getColumn(this.currentOffset)
         }
+
         else -> kotlin.error("cant get column from builder of type ${this::class.java}")
     }

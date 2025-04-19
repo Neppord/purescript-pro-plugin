@@ -502,7 +502,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
 
   /* ********************************************************** */
   // "class" (constrints "<=")* class_name_and_fun_deps
-  //   ["where" class_member+]
+  //   ["where" <<block class_member>>]
   public static boolean class_declaration(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "class_declaration")) return false;
     if (!nextTokenIs(builder_, CLASS)) return false;
@@ -538,35 +538,20 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_;
   }
 
-  // ["where" class_member+]
+  // ["where" <<block class_member>>]
   private static boolean class_declaration_3(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "class_declaration_3")) return false;
     class_declaration_3_0(builder_, level_ + 1);
     return true;
   }
 
-  // "where" class_member+
+  // "where" <<block class_member>>
   private static boolean class_declaration_3_0(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "class_declaration_3_0")) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_);
     result_ = consumeToken(builder_, WHERE);
-    result_ = result_ && class_declaration_3_0_1(builder_, level_ + 1);
-    exit_section_(builder_, marker_, null, result_);
-    return result_;
-  }
-
-  // class_member+
-  private static boolean class_declaration_3_0_1(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "class_declaration_3_0_1")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_);
-    result_ = class_member(builder_, level_ + 1);
-    while (result_) {
-      int pos_ = current_position_(builder_);
-      if (!class_member(builder_, level_ + 1)) break;
-      if (!empty_element_parsed_guard_(builder_, "class_declaration_3_0_1", pos_)) break;
-    }
+    result_ = result_ && block(builder_, level_ + 1, PurescriptParser::class_member);
     exit_section_(builder_, marker_, null, result_);
     return result_;
   }
@@ -898,7 +883,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   //     | fixity_declaration
   //     | foreign_import_declaration
   //     | foreign_import_data_declaration
-  //     | pine_on_type
+  //     | declarations_starting_with_type
   public static boolean declaration(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "declaration")) return false;
     boolean result_;
@@ -916,7 +901,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     if (!result_) result_ = fixity_declaration(builder_, level_ + 1);
     if (!result_) result_ = foreign_import_declaration(builder_, level_ + 1);
     if (!result_) result_ = foreign_import_data_declaration(builder_, level_ + 1);
-    if (!result_) result_ = pine_on_type(builder_, level_ + 1);
+    if (!result_) result_ = declarations_starting_with_type(builder_, level_ + 1);
     exit_section_(builder_, level_, marker_, result_, false, null);
     return result_;
   }
@@ -952,6 +937,46 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     if (!recursion_guard_(builder_, level_, "declarations_0_2")) return false;
     consumeToken(builder_, ELSE);
     return true;
+  }
+
+  /* ********************************************************** */
+  // &"type"
+  //     ( role_declaration
+  //     | type_declaration
+  //     | type_signature_declaration
+  //     )
+  static boolean declarations_starting_with_type(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "declarations_starting_with_type")) return false;
+    if (!nextTokenIs(builder_, TYPE_)) return false;
+    boolean result_, pinned_;
+    Marker marker_ = enter_section_(builder_, level_, _NONE_);
+    result_ = declarations_starting_with_type_0(builder_, level_ + 1);
+    pinned_ = result_; // pin = 1
+    result_ = result_ && declarations_starting_with_type_1(builder_, level_ + 1);
+    exit_section_(builder_, level_, marker_, result_, pinned_, null);
+    return result_ || pinned_;
+  }
+
+  // &"type"
+  private static boolean declarations_starting_with_type_0(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "declarations_starting_with_type_0")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_, level_, _AND_);
+    result_ = consumeToken(builder_, TYPE_);
+    exit_section_(builder_, level_, marker_, result_, false, null);
+    return result_;
+  }
+
+  // role_declaration
+  //     | type_declaration
+  //     | type_signature_declaration
+  private static boolean declarations_starting_with_type_1(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "declarations_starting_with_type_1")) return false;
+    boolean result_;
+    result_ = role_declaration(builder_, level_ + 1);
+    if (!result_) result_ = type_declaration(builder_, level_ + 1);
+    if (!result_) result_ = type_signature_declaration(builder_, level_ + 1);
+    return result_;
   }
 
   /* ********************************************************** */
@@ -1443,7 +1468,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // "where" instance_binding+
+  // "where" <<block instance_binding>>
   public static boolean instance_body(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "instance_body")) return false;
     if (!nextTokenIs(builder_, WHERE)) return false;
@@ -1451,24 +1476,9 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     Marker marker_ = enter_section_(builder_, level_, _NONE_, INSTANCE_BODY, null);
     result_ = consumeToken(builder_, WHERE);
     pinned_ = result_; // pin = 1
-    result_ = result_ && instance_body_1(builder_, level_ + 1);
+    result_ = result_ && block(builder_, level_ + 1, PurescriptParser::instance_binding);
     exit_section_(builder_, level_, marker_, result_, pinned_, null);
     return result_ || pinned_;
-  }
-
-  // instance_binding+
-  private static boolean instance_body_1(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "instance_body_1")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_);
-    result_ = instance_binding(builder_, level_ + 1);
-    while (result_) {
-      int pos_ = current_position_(builder_);
-      if (!instance_binding(builder_, level_ + 1)) break;
-      if (!empty_element_parsed_guard_(builder_, "instance_body_1", pos_)) break;
-    }
-    exit_section_(builder_, marker_, null, result_);
-    return result_;
   }
 
   /* ********************************************************** */
@@ -1884,46 +1894,6 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     if (!result_) result_ = consumeToken(builder_, MINUS);
     if (!result_) result_ = consumeToken(builder_, COLON);
     exit_section_(builder_, level_, marker_, result_, false, null);
-    return result_;
-  }
-
-  /* ********************************************************** */
-  // &"type"
-  //     ( role_declaration
-  //     | type_declaration
-  //     | type_signature_declaration
-  //     )
-  static boolean pine_on_type(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "pine_on_type")) return false;
-    if (!nextTokenIs(builder_, TYPE_)) return false;
-    boolean result_, pinned_;
-    Marker marker_ = enter_section_(builder_, level_, _NONE_);
-    result_ = pine_on_type_0(builder_, level_ + 1);
-    pinned_ = result_; // pin = 1
-    result_ = result_ && pine_on_type_1(builder_, level_ + 1);
-    exit_section_(builder_, level_, marker_, result_, pinned_, null);
-    return result_ || pinned_;
-  }
-
-  // &"type"
-  private static boolean pine_on_type_0(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "pine_on_type_0")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_, level_, _AND_);
-    result_ = consumeToken(builder_, TYPE_);
-    exit_section_(builder_, level_, marker_, result_, false, null);
-    return result_;
-  }
-
-  // role_declaration
-  //     | type_declaration
-  //     | type_signature_declaration
-  private static boolean pine_on_type_1(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "pine_on_type_1")) return false;
-    boolean result_;
-    result_ = role_declaration(builder_, level_ + 1);
-    if (!result_) result_ = type_declaration(builder_, level_ + 1);
-    if (!result_) result_ = type_signature_declaration(builder_, level_ + 1);
     return result_;
   }
 
@@ -2967,7 +2937,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // "where" <<set_offside (<<on_offside>> let_binding)+ >>
+  // "where" <<block let_binding >>
   public static boolean where_body(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "where_body")) return false;
     if (!nextTokenIs(builder_, WHERE)) return false;
@@ -2975,35 +2945,9 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     Marker marker_ = enter_section_(builder_, level_, _NONE_, WHERE_BODY, null);
     result_ = consumeToken(builder_, WHERE);
     pinned_ = result_; // pin = 1
-    result_ = result_ && set_offside(builder_, level_ + 1, PurescriptParser::where_body_1_0);
+    result_ = result_ && block(builder_, level_ + 1, PurescriptParser::let_binding);
     exit_section_(builder_, level_, marker_, result_, pinned_, null);
     return result_ || pinned_;
-  }
-
-  // (<<on_offside>> let_binding)+
-  private static boolean where_body_1_0(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "where_body_1_0")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_);
-    result_ = where_body_1_0_0(builder_, level_ + 1);
-    while (result_) {
-      int pos_ = current_position_(builder_);
-      if (!where_body_1_0_0(builder_, level_ + 1)) break;
-      if (!empty_element_parsed_guard_(builder_, "where_body_1_0", pos_)) break;
-    }
-    exit_section_(builder_, marker_, null, result_);
-    return result_;
-  }
-
-  // <<on_offside>> let_binding
-  private static boolean where_body_1_0_0(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "where_body_1_0_0")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_);
-    result_ = on_offside(builder_, level_ + 1);
-    result_ = result_ && let_binding(builder_, level_ + 1);
-    exit_section_(builder_, marker_, null, result_);
-    return result_;
   }
 
   /* ********************************************************** */
