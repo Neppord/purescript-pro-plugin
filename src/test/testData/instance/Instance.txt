@@ -16,7 +16,7 @@ PurescriptIFileElement
           PurescriptIdentifierImpl(IDENTIFIER)
             PsiElement(LOWER)('readArray')
           PsiWhiteSpace(' ')
-          PsiElement(::)('::')
+          PsiElement(DOUBLE_COLON)('::')
           PsiWhiteSpace(' ')
           PurescriptConstraintsImpl(CONSTRAINTS)
             PurescriptConstraintImpl(CONSTRAINT)

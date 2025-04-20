@@ -10,4 +10,7 @@ public interface PurescriptHintedType extends PurescriptType {
   @NotNull
   List<PurescriptType> getTypeList();
 
+  @NotNull
+  PsiElement getDoubleColon();
+
 }

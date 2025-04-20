@@ -51,4 +51,10 @@ public class PurescriptInstanceHeadImpl extends ASTWrapperPsiElement implements 
     return findChildByClass(PurescriptInstanceName.class);
   }
 
+  @Override
+  @Nullable
+  public PsiElement getDoubleColon() {
+    return findChildByType(DOUBLE_COLON);
+  }
+
 }

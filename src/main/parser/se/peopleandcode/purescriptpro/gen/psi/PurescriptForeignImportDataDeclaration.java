@@ -13,4 +13,7 @@ public interface PurescriptForeignImportDataDeclaration extends PurescriptDeclar
   @Nullable
   PurescriptType getType();
 
+  @NotNull
+  PsiElement getDoubleColon();
+
 }

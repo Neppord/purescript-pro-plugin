@@ -25,7 +25,7 @@ PurescriptIFileElement
           PsiWhiteSpace(' ')
           PsiElement(LOWER)('int')
           PsiWhiteSpace(' ')
-          PsiElement(::)('::')
+          PsiElement(DOUBLE_COLON)('::')
           PsiWhiteSpace(' ')
           PurescriptConstructorTypeImpl(CONSTRUCTOR_TYPE)
             PurescriptQualifiedProperNameImpl(QUALIFIED_PROPER_NAME)

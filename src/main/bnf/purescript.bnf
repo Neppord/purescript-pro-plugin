@@ -21,7 +21,7 @@
              LEFT_FAT_ARROW="<="
              RIGHT_FAT_ARROW="=>"
              COLON=":"
-             DOUBLE_COLON="::"
+             DOUBLE_COLON="regexp:::|∷"
              EQUALS="="
              PIPE="|"
              TICK="`"
@@ -250,7 +250,7 @@ wildcard ::= "_";
 private record_item_binder ::= label [('=' | ':') possibly_typed_binder] ;
 
 instance_declaration ::= instance_head [instance_body];
-instance_head ::= "instance" [identifier "::"] [constraints "=>"] instance_name instance_arguments  { pin=1 };
+instance_head ::= "instance" [identifier DOUBLE_COLON] [constraints "=>"] instance_name instance_arguments  { pin=1 };
 constraints ::= constraint | "(" constraint ("," constraint)* ")"
 constraint ::= qualified_proper_name atom_type* | "(" constraint ")"
 instance_name ::= qualified_proper_name;
@@ -513,7 +513,7 @@ private label ::=
     | 'where'
     )
     ;
-private type_hint ::= "::" type { pin=1 };
+private type_hint ::= DOUBLE_COLON type { pin=1 };
 private same_line_or_indented ::= <<check_offside>> {
   name="same line or indented"
   pin=1

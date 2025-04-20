@@ -18,7 +18,7 @@ PurescriptIFileElement
           PurescriptIdentifierImpl(IDENTIFIER)
             PsiElement(LOWER)('_unsafeStringify')
           PsiWhiteSpace(' ')
-          PsiElement(::)('::')
+          PsiElement(DOUBLE_COLON)('::')
           PsiWhiteSpace(' ')
           PurescriptForallTypeImpl(FORALL_TYPE)
             PsiElement(forall)('forall')

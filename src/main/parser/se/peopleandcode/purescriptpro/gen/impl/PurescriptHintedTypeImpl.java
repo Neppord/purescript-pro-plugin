@@ -33,4 +33,10 @@ public class PurescriptHintedTypeImpl extends PurescriptTypeImpl implements Pure
     return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptType.class);
   }
 
+  @Override
+  @NotNull
+  public PsiElement getDoubleColon() {
+    return findNotNullChildByType(DOUBLE_COLON);
+  }
+
 }

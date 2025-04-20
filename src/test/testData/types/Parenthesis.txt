@@ -14,7 +14,7 @@ PurescriptIFileElement
           PurescriptIdentifierImpl(IDENTIFIER)
             PsiElement(LOWER)('x')
           PsiWhiteSpace(' ')
-          PsiElement(::)('::')
+          PsiElement(DOUBLE_COLON)('::')
           PsiWhiteSpace(' ')
           PurescriptAppTypeImpl(APP_TYPE)
             PurescriptConstructorTypeImpl(CONSTRUCTOR_TYPE)

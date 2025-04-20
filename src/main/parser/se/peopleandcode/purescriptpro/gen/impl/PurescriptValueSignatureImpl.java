@@ -39,4 +39,10 @@ public class PurescriptValueSignatureImpl extends ASTWrapperPsiElement implement
     return findChildByClass(PurescriptType.class);
   }
 
+  @Override
+  @NotNull
+  public PsiElement getDoubleColon() {
+    return findNotNullChildByType(DOUBLE_COLON);
+  }
+
 }

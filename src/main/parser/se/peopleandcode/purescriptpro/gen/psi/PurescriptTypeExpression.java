@@ -13,4 +13,7 @@ public interface PurescriptTypeExpression extends PurescriptExpression {
   @Nullable
   PurescriptType getType();
 
+  @NotNull
+  PsiElement getDoubleColon();
+
 }

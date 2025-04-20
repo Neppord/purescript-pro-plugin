@@ -39,4 +39,10 @@ public class PurescriptNewtypeSignatureDeclarationImpl extends PurescriptDeclara
     return findChildByClass(PurescriptType.class);
   }
 
+  @Override
+  @NotNull
+  public PsiElement getDoubleColon() {
+    return findNotNullChildByType(DOUBLE_COLON);
+  }
+
 }

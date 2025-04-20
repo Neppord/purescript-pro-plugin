@@ -10,5 +10,6 @@ class ValueTest : ParsingTestCase("value", "purs", PurescriptParserDefinition())
     fun testGuarded2() = doTest(true, true)
     fun testMultiple() = doTest(true, true)
     fun testWithLargeWhere() = doTest(true, true)
+    fun testSignature() = doTest(true, true)
     override fun getTestDataPath() = "src/test/testData"
 }

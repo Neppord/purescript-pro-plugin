@@ -30,6 +30,7 @@ import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
 EOL=\R
 WHITE_SPACE=\s+
 
+DOUBLE_COLON=::|∷
 LOWER=[\p{Ll}_][\p{L}\p{M}\p{N}_']*
 UPPER=[\p{Lu}_][\p{L}\p{M}\p{N}_']*
 SYMBOL=\([:!#$%&*+./<=>?@\\\^|\-~\p{S}]+\)
@@ -56,7 +57,6 @@ LINE_COMMENT=--[^\n]*\n
   "<="                     { return LEFT_FAT_ARROW; }
   "=>"                     { return RIGHT_FAT_ARROW; }
   ":"                      { return COLON; }
-  "::"                     { return DOUBLE_COLON; }
   "="                      { return EQUALS; }
   "|"                      { return PIPE; }
   "`"                      { return TICK; }
@@ -101,6 +101,7 @@ LINE_COMMENT=--[^\n]*\n
   "(->)"                   { return SYMBOL_ARR; }
   "(..)"                   { return SYMBOL_DOT_DOT; }
 
+  {DOUBLE_COLON}           { return DOUBLE_COLON; }
   {LOWER}                  { return LOWER; }
   {UPPER}                  { return UPPER; }
   {SYMBOL}                 { return SYMBOL; }

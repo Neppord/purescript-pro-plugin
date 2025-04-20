@@ -145,7 +145,7 @@ public interface PurescriptTokens {
   IElementType DERIVE = new PurescriptTokenType("derive");
   IElementType DO = new PurescriptTokenType("do");
   IElementType DOT = new PurescriptTokenType(".");
-  IElementType DOUBLE_COLON = new PurescriptTokenType("::");
+  IElementType DOUBLE_COLON = new PurescriptTokenType("DOUBLE_COLON");
   IElementType ELSE = new PurescriptTokenType("else");
   IElementType EQUALS = new PurescriptTokenType("=");
   IElementType FALSE = new PurescriptTokenType("false");

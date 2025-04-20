@@ -24,7 +24,7 @@ PurescriptIFileElement
                   PurescriptProperNameImpl(PROPER_NAME)
                     PsiElement(UPPER)('Just')
               PsiWhiteSpace(' ')
-              PsiElement(::)('::')
+              PsiElement(DOUBLE_COLON)('::')
               PsiWhiteSpace(' ')
               PurescriptFunctionTypeImpl(FUNCTION_TYPE)
                 PurescriptVariableTypeImpl(VARIABLE_TYPE)

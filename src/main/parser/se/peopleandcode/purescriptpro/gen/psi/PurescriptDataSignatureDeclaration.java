@@ -13,4 +13,7 @@ public interface PurescriptDataSignatureDeclaration extends PurescriptDeclaratio
   @Nullable
   PurescriptType getType();
 
+  @NotNull
+  PsiElement getDoubleColon();
+
 }
