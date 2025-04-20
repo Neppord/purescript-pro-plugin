@@ -7,6 +7,7 @@ import se.peopleandcode.purescriptpro.PurescriptParserDefinition
 @TestDataPath("\$CONTENT_ROOT/testData/expressions")
 class ExpressionsTest : ParsingTestCase("expressions", "purs", PurescriptParserDefinition()) {
     fun testAccessor() = doTest(true, true)
+    fun testAdo() = doTest(true, true)
     fun testBacktick() = doTest(true, true)
     fun testIfThenElse() = doTest(true, true)
     fun testConstructor() = doTest(true, true)

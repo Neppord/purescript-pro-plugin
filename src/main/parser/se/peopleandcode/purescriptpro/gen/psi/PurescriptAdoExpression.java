@@ -8,9 +8,9 @@ import com.intellij.psi.PsiElement;
 public interface PurescriptAdoExpression extends PurescriptExpression {
 
   @Nullable
-  PurescriptExpression getExpression();
+  PurescriptDoBlock getDoBlock();
 
-  @NotNull
-  List<PurescriptStatement> getStatementList();
+  @Nullable
+  PurescriptExpression getExpression();
 
 }

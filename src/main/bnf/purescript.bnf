@@ -388,9 +388,9 @@ private control_flow_expression
 
 let_expression ::= 'let' let_block 'in' expression {pin=1 pin=3};
 lambda_expression ::= '\\' binder_atom+ RIGHT_ARROW expression;
-do_expression ::= do_block;
-ado_expression ::= ado_block 'in' expression;
-
+do_expression ::= "do" do_block {pin=1};
+ado_expression ::=  "ado" do_block 'in' expression {pin=1};
+do_block ::= <<block statement>>;
 
 if_expression ::= 'if' expression 'then' expression 'else' expression {
   pin=1
@@ -410,8 +410,6 @@ case_branch_body ::= RIGHT_ARROW expr_where {pin=1};
 
 guard ::= "|" operator_expression ("," operator_expression)* {pin=1} ;
 
-
-private do_block ::= "do" <<set_offside (<<on_offside>> statement) >> { pin=1 };
 statement ::= ( let_statement | binder_statement | expression_statement | compound_statement )
 compound_statement ::= statement (<<on_offside>> &(let_statement | binder_statement | expression_statement)) statement;
 binder_statement ::= possibly_typed_binder "<-" expression {pin=2};
@@ -420,7 +418,6 @@ let_statement ::= "let" let_block { pin=1 };
 let_block ::= <<block let_binding>>;
 
 
-private ado_block ::= "ado" (<<on_offside>> statement)+ {pin=1};
 
 record_update_expression ::= expression record_update;
 private record_update ::= "{" record_update_or_lable ("," record_update_or_lable)* "}";

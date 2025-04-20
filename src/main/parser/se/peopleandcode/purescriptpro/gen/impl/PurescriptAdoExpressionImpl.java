@@ -29,14 +29,14 @@ public class PurescriptAdoExpressionImpl extends PurescriptExpressionImpl implem
 
   @Override
   @Nullable
-  public PurescriptExpression getExpression() {
-    return findChildByClass(PurescriptExpression.class);
+  public PurescriptDoBlock getDoBlock() {
+    return findChildByClass(PurescriptDoBlock.class);
   }
 
   @Override
-  @NotNull
-  public List<PurescriptStatement> getStatementList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptStatement.class);
+  @Nullable
+  public PurescriptExpression getExpression() {
+    return findChildByClass(PurescriptExpression.class);
   }
 
 }

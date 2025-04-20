@@ -27,4 +27,10 @@ public class PurescriptDoExpressionImpl extends PurescriptExpressionImpl impleme
     else super.accept(visitor);
   }
 
+  @Override
+  @Nullable
+  public PurescriptDoBlock getDoBlock() {
+    return findChildByClass(PurescriptDoBlock.class);
+  }
+
 }
