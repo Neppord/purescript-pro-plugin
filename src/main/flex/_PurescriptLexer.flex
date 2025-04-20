@@ -32,8 +32,8 @@ WHITE_SPACE=\s+
 
 LOWER=[a-z_][a-zA-Z0-9_']*
 UPPER=[A-Z][a-zA-Z0-9_]*
-SYMBOL=\([:!#$%&*+./<=>?@\\\^|-~]+\)
-OPERATOR=[:!#$%&*+./<=>?@\\\^|-~]+
+SYMBOL=\([:!#$%&*+./<=>?@\\\^|\-~]+\)
+OPERATOR=[:!#$%&*+./<=>?@\\\^|\-~]+
 CHAR='([^'\\\n]|\\['\"\\bnrtf]|\\x[0-9a-fA-F]{2}|\\u[0-9a-fA-F]{4})'
 STRING=\"([^\"\\\n]|\\.)*\"
 RAW_STRING=\"\"\"~\"\"\"
@@ -100,7 +100,6 @@ LINE_COMMENT=--[^\n]*\n
   "where"                  { return WHERE; }
   "(->)"                   { return SYMBOL_ARR; }
   "(..)"                   { return SYMBOL_DOT_DOT; }
-  "fixity"                 { return FIXITY; }
 
   {LOWER}                  { return LOWER; }
   {UPPER}                  { return UPPER; }
