@@ -259,7 +259,7 @@ instance_head ::= "instance" [identifier DOUBLE_COLON] [constraints "=>"] instan
 constraints ::= constraint | "(" constraint ("," constraint)* ")"
 constraint ::= qualified_proper_name atom_type* | "(" constraint ")"
 instance_name ::= qualified_proper_name;
-instance_arguments ::= atom_type*;
+instance_arguments ::= (same_line_or_indented atom_type)*;
 instance_body ::= "where" <<block instance_binding>> { pin=1 };
 private instance_binding ::= value_signature | value_declaration;
 private class_member ::= value_signature;

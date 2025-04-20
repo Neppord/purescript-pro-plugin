@@ -1614,17 +1614,28 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // atom_type*
+  // (same_line_or_indented atom_type)*
   public static boolean instance_arguments(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "instance_arguments")) return false;
     Marker marker_ = enter_section_(builder_, level_, _NONE_, INSTANCE_ARGUMENTS, "<instance arguments>");
     while (true) {
       int pos_ = current_position_(builder_);
-      if (!type(builder_, level_ + 1, 5)) break;
+      if (!instance_arguments_0(builder_, level_ + 1)) break;
       if (!empty_element_parsed_guard_(builder_, "instance_arguments", pos_)) break;
     }
     exit_section_(builder_, level_, marker_, true, false, null);
     return true;
+  }
+
+  // same_line_or_indented atom_type
+  private static boolean instance_arguments_0(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "instance_arguments_0")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = same_line_or_indented(builder_, level_ + 1);
+    result_ = result_ && type(builder_, level_ + 1, 5);
+    exit_section_(builder_, marker_, null, result_);
+    return result_;
   }
 
   /* ********************************************************** */
