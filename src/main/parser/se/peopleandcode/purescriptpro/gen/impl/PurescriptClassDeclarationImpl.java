@@ -40,9 +40,9 @@ public class PurescriptClassDeclarationImpl extends PurescriptDeclarationImpl im
   }
 
   @Override
-  @Nullable
+  @NotNull
   public PurescriptProperName getProperName() {
-    return findChildByClass(PurescriptProperName.class);
+    return findNotNullChildByClass(PurescriptProperName.class);
   }
 
   @Override

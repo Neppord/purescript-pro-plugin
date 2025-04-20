@@ -29,6 +29,12 @@ public class PurescriptDeclarationImpl extends ASTWrapperPsiElement implements P
 
   @Override
   @Nullable
+  public PurescriptClassSignature getClassSignature() {
+    return findChildByClass(PurescriptClassSignature.class);
+  }
+
+  @Override
+  @Nullable
   public PurescriptDeclaration getDeclaration() {
     return findChildByClass(PurescriptDeclaration.class);
   }

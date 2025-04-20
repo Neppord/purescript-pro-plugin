@@ -8,6 +8,9 @@ import com.intellij.psi.PsiElement;
 public interface PurescriptDeclaration extends PsiElement {
 
   @Nullable
+  PurescriptClassSignature getClassSignature();
+
+  @Nullable
   PurescriptDeclaration getDeclaration();
 
 }

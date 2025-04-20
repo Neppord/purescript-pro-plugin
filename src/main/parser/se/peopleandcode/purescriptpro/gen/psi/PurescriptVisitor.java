@@ -95,6 +95,10 @@ public class PurescriptVisitor extends PsiElementVisitor {
     visitImportItem(o);
   }
 
+  public void visitClassSignature(@NotNull PurescriptClassSignature o) {
+    visitPsiElement(o);
+  }
+
   public void visitCompoundStatement(@NotNull PurescriptCompoundStatement o) {
     visitStatement(o);
   }

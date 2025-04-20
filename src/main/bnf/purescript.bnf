@@ -135,7 +135,7 @@ no_constructors ::= "(" ")";
 declarations ::= (<<on_offside>> declaration ["else"])*;
 declaration
     ::= data_declaration
-    | class_declaration
+    | declarations_class
     | instance_declaration
     | declarations_starting_with_newtype
     | data_signature_declaration
@@ -148,6 +148,11 @@ declaration
     | foreign_import_data_declaration
     | declarations_starting_with_type
     ;
+
+private declarations_class ::= &"class"
+    ( class_signature
+    | class_declaration
+    ) {pin=1}
 
 private declarations_starting_with_newtype ::= &"newtype"
     ( newtype_declaration
@@ -195,8 +200,8 @@ derive_declaration ::= "derive" instance_head;
 class_declaration ::=
   "class" (constraints  "<=")* class_name_and_fun_deps
   ["where" <<block class_member>>]
-  {pin=1}
   ;
+class_signature ::= "class" proper_name DOUBLE_COLON type ;
 
 
 data_declaration ::=

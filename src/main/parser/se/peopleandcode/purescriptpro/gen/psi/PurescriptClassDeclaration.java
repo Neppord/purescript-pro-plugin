@@ -13,7 +13,7 @@ public interface PurescriptClassDeclaration extends PurescriptDeclaration {
   @NotNull
   List<PurescriptIdentifier> getIdentifierList();
 
-  @Nullable
+  @NotNull
   PurescriptProperName getProperName();
 
   @NotNull

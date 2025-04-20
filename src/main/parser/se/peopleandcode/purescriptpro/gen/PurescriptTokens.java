@@ -32,6 +32,7 @@ public interface PurescriptTokens {
   IElementType CLASS_DECLARATION = new PurescriptElementType("CLASS_DECLARATION");
   IElementType CLASS_EXPORT_ITEM = new PurescriptElementType("CLASS_EXPORT_ITEM");
   IElementType CLASS_IMPORT_ITEM = new PurescriptElementType("CLASS_IMPORT_ITEM");
+  IElementType CLASS_SIGNATURE = new PurescriptElementType("CLASS_SIGNATURE");
   IElementType COMPOUND_STATEMENT = new PurescriptElementType("COMPOUND_STATEMENT");
   IElementType CONSTRAINED_TYPE = new PurescriptElementType("CONSTRAINED_TYPE");
   IElementType CONSTRAINT = new PurescriptElementType("CONSTRAINT");
@@ -266,6 +267,9 @@ public interface PurescriptTokens {
       }
       else if (type == CLASS_IMPORT_ITEM) {
         return new PurescriptClassImportItemImpl(node);
+      }
+      else if (type == CLASS_SIGNATURE) {
+        return new PurescriptClassSignatureImpl(node);
       }
       else if (type == COMPOUND_STATEMENT) {
         return new PurescriptCompoundStatementImpl(node);

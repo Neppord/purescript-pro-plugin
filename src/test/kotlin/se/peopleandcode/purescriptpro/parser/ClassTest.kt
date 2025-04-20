@@ -7,5 +7,6 @@ import se.peopleandcode.purescriptpro.PurescriptParserDefinition
 @TestDataPath("\$CONTENT_ROOT/testData/class")
 class ClassTest : ParsingTestCase("class", "purs", PurescriptParserDefinition()) {
     fun testClass() = doTest(true, true)
+    fun testSignature() = doTest(true, true)
     override fun getTestDataPath() = "src/test/testData"
 }
