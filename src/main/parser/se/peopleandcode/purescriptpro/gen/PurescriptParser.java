@@ -3895,7 +3895,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_;
   }
 
-  // same_line_or_indented &type
+  // same_line_or_indented &(wildcard_type | variable_type | constructor_type | symbol_type | string_type | int_type | hole_type | arrow_symbol_type | "{" | "(" )
   private static boolean app_type_0(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "app_type_0")) return false;
     boolean result_;
@@ -3906,13 +3906,30 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_;
   }
 
-  // &type
+  // &(wildcard_type | variable_type | constructor_type | symbol_type | string_type | int_type | hole_type | arrow_symbol_type | "{" | "(" )
   private static boolean app_type_0_1(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "app_type_0_1")) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_, level_, _AND_);
-    result_ = type(builder_, level_ + 1, -1);
+    result_ = app_type_0_1_0(builder_, level_ + 1);
     exit_section_(builder_, level_, marker_, result_, false, null);
+    return result_;
+  }
+
+  // wildcard_type | variable_type | constructor_type | symbol_type | string_type | int_type | hole_type | arrow_symbol_type | "{" | "("
+  private static boolean app_type_0_1_0(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "app_type_0_1_0")) return false;
+    boolean result_;
+    result_ = wildcard_type(builder_, level_ + 1);
+    if (!result_) result_ = variable_type(builder_, level_ + 1);
+    if (!result_) result_ = constructor_type(builder_, level_ + 1);
+    if (!result_) result_ = symbol_type(builder_, level_ + 1);
+    if (!result_) result_ = string_type(builder_, level_ + 1);
+    if (!result_) result_ = int_type(builder_, level_ + 1);
+    if (!result_) result_ = hole_type(builder_, level_ + 1);
+    if (!result_) result_ = arrow_symbol_type(builder_, level_ + 1);
+    if (!result_) result_ = consumeTokenSmart(builder_, LEFT_BRACE);
+    if (!result_) result_ = consumeTokenSmart(builder_, LEFT_PAREN);
     return result_;
   }
 
