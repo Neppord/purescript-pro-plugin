@@ -38,8 +38,8 @@ UPPER=[\p{Lu}_][\p{L}\p{M}\p{N}_']*
 SYMBOL=\([:!#$%&*+./<=>?@\\\^|\-~\p{S}]+\)
 OPERATOR=[:!#$%&*+./<=>?@\\\^|\-~\p{S}]+
 CHAR='([^'\\\n]|\\['\"\\bnrtf]|\\x[0-9a-fA-F]{2}|\\u[0-9a-fA-F]{4})'
+RAW_STRING=\"\"\"[\s\S]*?\"\"\"
 STRING=\"([^\"\\\n]|\\.)*\"
-RAW_STRING=\"\"\"~\"\"\"
 INT=[0-9]+
 NUMBER=[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?
 LINE_COMMENT=--[^\n]*\n
@@ -109,8 +109,8 @@ LINE_COMMENT=--[^\n]*\n
   {SYMBOL}                 { return SYMBOL; }
   {OPERATOR}               { return OPERATOR; }
   {CHAR}                   { return CHAR; }
-  {STRING}                 { return STRING; }
   {RAW_STRING}             { return RAW_STRING; }
+  {STRING}                 { return STRING; }
   {INT}                    { return INT; }
   {NUMBER}                 { return NUMBER; }
   {LINE_COMMENT}           { return LINE_COMMENT; }

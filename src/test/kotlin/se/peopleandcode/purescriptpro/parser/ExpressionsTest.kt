@@ -17,6 +17,7 @@ class ExpressionsTest : ParsingTestCase("expressions", "purs", PurescriptParserD
     fun testTypedInt() = doTest(true, true)
     fun testTypedIntWithinParenthesis() = doTest(true, true)
     fun testParenthesis() = doTest(true, true)
+    fun testRawString() = doTest(true, true)
     fun testOperator() = doTest(true, true)
     fun testCallWithinParenthesis() = doTest(true, true)
     fun testCallWithOperator() = doTest(true, true)
