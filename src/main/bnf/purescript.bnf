@@ -17,7 +17,7 @@
              LEFT_SQUARE="["
              RIGHT_SQUARE="]"
              LEFT_ARROW="<-"
-             RIGHT_ARROW="->"
+             RIGHT_ARROW="regexp:->|→"
              LEFT_FAT_ARROW="<="
              RIGHT_FAT_ARROW="=>"
              COLON=":"
@@ -63,7 +63,7 @@
              TRUE="true"
              TYPE_="type"
              WHERE="where"
-             SYMBOL_ARR="(->)"
+             SYMBOL_ARR="regexp:\((->|→)\)"
              SYMBOL_DOT_DOT="(..)"
              LOWER="regexp:[\p{Ll}_][\p{L}\p{M}\p{N}_']*"
              UPPER="regexp:[\p{Lu}_][\p{L}\p{M}\p{N}_']*"
@@ -259,7 +259,7 @@ instance_body ::= "where" <<block instance_binding>> { pin=1 };
 private instance_binding ::= value_signature | value_declaration;
 private class_member ::= value_signature;
 private class_name_and_fun_deps ::= proper_name type_var_binding_plain* ["|" fundep ( "," fundep)*];
-private fundep ::= identifier* "->" identifier+
+private fundep ::= identifier* RIGHT_ARROW identifier+
 
 private data_ctor ::= proper_name (same_line_or_indented atom_type)*;
 private atom_type
@@ -282,7 +282,7 @@ constructor_type ::= qualified_proper_name;
 symbol_type ::= qualified_symbol;
 string_type ::= string;
 int_type ::= INT;
-arrow_symbol_type ::= "(->)";
+arrow_symbol_type ::= SYMBOL_ARR;
 record_type ::= "{" [row] "}";
 private type_with_parenthesis ::= empty_type | row_type | parenthesis_type | kinded_type;
 empty_type ::= "(" ")";
@@ -321,7 +321,7 @@ forall_type ::= forall type_var_binding+ "." type
 operator_type ::= type (qualified_operator type)+;
 private arrow_type ::= function_type | constrained_type;
 constrained_type ::= type "=>" type;
-function_type ::= type "->" type;
+function_type ::= type RIGHT_ARROW type;
 negative_int_type ::= '-' INT;
 
 private type_var_binding
@@ -372,7 +372,7 @@ private control_flow_expression
     ;
 
 let_expression ::= 'let' let_block 'in' expression {pin=1 pin=3};
-lambda_expression ::= '\\' binder_atom+ '->' expression;
+lambda_expression ::= '\\' binder_atom+ RIGHT_ARROW expression;
 do_expression ::= do_block;
 ado_expression ::= ado_block 'in' expression;
 
@@ -391,7 +391,7 @@ private expression_tail ::= ',' expression {pin=1};
 case_body ::= 'of' <<set_offside case_branch+>> {pin=1};
 case_branch ::= (<<on_offside>>) binder (binder_tail)* (case_branch_body | (guard case_branch_body)+);
 private binder_tail ::= "," binder {pin=1};
-case_branch_body ::= "->" expr_where {pin=1};
+case_branch_body ::= RIGHT_ARROW expr_where {pin=1};
 
 guard ::= "|" operator_expression ("," operator_expression)* {pin=1} ;
 

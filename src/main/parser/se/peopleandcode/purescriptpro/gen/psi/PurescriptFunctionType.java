@@ -10,4 +10,7 @@ public interface PurescriptFunctionType extends PurescriptType {
   @NotNull
   List<PurescriptType> getTypeList();
 
+  @NotNull
+  PsiElement getRightArrow();
+
 }

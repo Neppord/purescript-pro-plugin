@@ -75,4 +75,10 @@ public class PurescriptLambdaExpressionImpl extends PurescriptExpressionImpl imp
     return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptWildcard.class);
   }
 
+  @Override
+  @NotNull
+  public PsiElement getRightArrow() {
+    return findNotNullChildByType(RIGHT_ARROW);
+  }
+
 }

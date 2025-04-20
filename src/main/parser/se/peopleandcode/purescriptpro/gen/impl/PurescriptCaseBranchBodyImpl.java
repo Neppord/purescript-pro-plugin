@@ -39,4 +39,10 @@ public class PurescriptCaseBranchBodyImpl extends ASTWrapperPsiElement implement
     return findChildByClass(PurescriptWhereBody.class);
   }
 
+  @Override
+  @NotNull
+  public PsiElement getRightArrow() {
+    return findNotNullChildByType(RIGHT_ARROW);
+  }
+
 }

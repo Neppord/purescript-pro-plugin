@@ -458,7 +458,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // "->" expr_where
+  // RIGHT_ARROW expr_where
   public static boolean case_branch_body(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "case_branch_body")) return false;
     if (!nextTokenIs(builder_, RIGHT_ARROW)) return false;
@@ -1301,7 +1301,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // identifier* "->" identifier+
+  // identifier* RIGHT_ARROW identifier+
   static boolean fundep(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "fundep")) return false;
     boolean result_;
@@ -3239,7 +3239,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_ || pinned_;
   }
 
-  // '\\' binder_atom+ '->'
+  // '\\' binder_atom+ RIGHT_ARROW
   private static boolean lambda_expression_0(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "lambda_expression_0")) return false;
     boolean result_;
@@ -3909,7 +3909,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_;
   }
 
-  // "(->)"
+  // SYMBOL_ARR
   public static boolean arrow_symbol_type(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "arrow_symbol_type")) return false;
     if (!nextTokenIsSmart(builder_, SYMBOL_ARR)) return false;

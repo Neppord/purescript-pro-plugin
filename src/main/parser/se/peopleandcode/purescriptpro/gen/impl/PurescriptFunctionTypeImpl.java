@@ -33,4 +33,10 @@ public class PurescriptFunctionTypeImpl extends PurescriptTypeImpl implements Pu
     return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptType.class);
   }
 
+  @Override
+  @NotNull
+  public PsiElement getRightArrow() {
+    return findNotNullChildByType(RIGHT_ARROW);
+  }
+
 }

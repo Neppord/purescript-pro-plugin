@@ -27,4 +27,10 @@ public class PurescriptArrowSymbolTypeImpl extends PurescriptTypeImpl implements
     else super.accept(visitor);
   }
 
+  @Override
+  @NotNull
+  public PsiElement getSymbolArr() {
+    return findNotNullChildByType(SYMBOL_ARR);
+  }
+
 }

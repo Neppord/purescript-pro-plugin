@@ -22,7 +22,7 @@ PurescriptIFileElement
                 PurescriptProperNameImpl(PROPER_NAME)
                   PsiElement(UPPER)('Int')
             PsiWhiteSpace(' ')
-            PsiElement(->)('->')
+            PsiElement(RIGHT_ARROW)('->')
             PsiWhiteSpace(' ')
             PurescriptConstructorTypeImpl(CONSTRUCTOR_TYPE)
               PurescriptQualifiedProperNameImpl(QUALIFIED_PROPER_NAME)

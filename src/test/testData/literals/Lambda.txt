@@ -21,7 +21,7 @@ PurescriptIFileElement
             PurescriptIdentifierImpl(IDENTIFIER)
               PsiElement(LOWER)('y')
             PsiWhiteSpace(' ')
-            PsiElement(->)('->')
+            PsiElement(RIGHT_ARROW)('->')
             PsiWhiteSpace(' ')
             PurescriptQualifiedIdentifierExpressionImpl(QUALIFIED_IDENTIFIER_EXPRESSION)
               PurescriptIdentifierImpl(IDENTIFIER)

@@ -180,7 +180,7 @@ public interface PurescriptTokens {
   IElementType PIPE = new PurescriptTokenType("|");
   IElementType RAW_STRING = new PurescriptTokenType("RAW_STRING");
   IElementType REPRESENTATIONAL = new PurescriptTokenType("representational");
-  IElementType RIGHT_ARROW = new PurescriptTokenType("->");
+  IElementType RIGHT_ARROW = new PurescriptTokenType("RIGHT_ARROW");
   IElementType RIGHT_BRACE = new PurescriptTokenType("}");
   IElementType RIGHT_FAT_ARROW = new PurescriptTokenType("=>");
   IElementType RIGHT_PAREN = new PurescriptTokenType(")");
@@ -188,7 +188,7 @@ public interface PurescriptTokens {
   IElementType ROLE = new PurescriptTokenType("role");
   IElementType STRING = new PurescriptTokenType("STRING");
   IElementType SYMBOL = new PurescriptTokenType("SYMBOL");
-  IElementType SYMBOL_ARR = new PurescriptTokenType("(->)");
+  IElementType SYMBOL_ARR = new PurescriptTokenType("SYMBOL_ARR");
   IElementType SYMBOL_DOT_DOT = new PurescriptTokenType("(..)");
   IElementType THEN = new PurescriptTokenType("then");
   IElementType TICK = new PurescriptTokenType("`");

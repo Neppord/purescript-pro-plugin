@@ -7,4 +7,7 @@ import com.intellij.psi.PsiElement;
 
 public interface PurescriptArrowSymbolType extends PurescriptType {
 
+  @NotNull
+  PsiElement getSymbolArr();
+
 }

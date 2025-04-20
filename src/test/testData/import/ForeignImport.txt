@@ -32,7 +32,7 @@ PurescriptIFileElement
                 PurescriptIdentifierImpl(IDENTIFIER)
                   PsiElement(LOWER)('a')
               PsiWhiteSpace(' ')
-              PsiElement(->)('->')
+              PsiElement(RIGHT_ARROW)('->')
               PsiWhiteSpace(' ')
               PurescriptConstructorTypeImpl(CONSTRUCTOR_TYPE)
                 PurescriptQualifiedProperNameImpl(QUALIFIED_PROPER_NAME)

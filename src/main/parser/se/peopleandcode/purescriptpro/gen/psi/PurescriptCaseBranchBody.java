@@ -13,4 +13,7 @@ public interface PurescriptCaseBranchBody extends PsiElement {
   @Nullable
   PurescriptWhereBody getWhereBody();
 
+  @NotNull
+  PsiElement getRightArrow();
+
 }

@@ -31,4 +31,7 @@ public interface PurescriptLambdaExpression extends PurescriptExpression {
   @NotNull
   List<PurescriptWildcard> getWildcardList();
 
+  @NotNull
+  PsiElement getRightArrow();
+
 }
