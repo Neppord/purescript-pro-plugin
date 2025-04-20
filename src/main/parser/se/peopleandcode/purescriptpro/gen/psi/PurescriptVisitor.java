@@ -275,6 +275,14 @@ public class PurescriptVisitor extends PsiElementVisitor {
     visitExpression(o);
   }
 
+  public void visitLetBinding(@NotNull PurescriptLetBinding o) {
+    visitPsiElement(o);
+  }
+
+  public void visitLetBlock(@NotNull PurescriptLetBlock o) {
+    visitPsiElement(o);
+  }
+
   public void visitLetExpression(@NotNull PurescriptLetExpression o) {
     visitExpression(o);
   }
@@ -301,6 +309,10 @@ public class PurescriptVisitor extends PsiElementVisitor {
 
   public void visitModuleName(@NotNull PurescriptModuleName o) {
     visitPsiElement(o);
+  }
+
+  public void visitNakedBinderLetBinding(@NotNull PurescriptNakedBinderLetBinding o) {
+    visitLetBinding(o);
   }
 
   public void visitNegativeIntType(@NotNull PurescriptNegativeIntType o) {
@@ -459,6 +471,10 @@ public class PurescriptVisitor extends PsiElementVisitor {
     visitDeclaration(o);
   }
 
+  public void visitValueDeclarationLetBinding(@NotNull PurescriptValueDeclarationLetBinding o) {
+    visitLetBinding(o);
+  }
+
   public void visitValueExportItem(@NotNull PurescriptValueExportItem o) {
     visitExportItem(o);
   }
@@ -473,6 +489,10 @@ public class PurescriptVisitor extends PsiElementVisitor {
 
   public void visitValueSignatureDeclaration(@NotNull PurescriptValueSignatureDeclaration o) {
     visitDeclaration(o);
+  }
+
+  public void visitValueSignatureLetBinding(@NotNull PurescriptValueSignatureLetBinding o) {
+    visitLetBinding(o);
   }
 
   public void visitVariableType(@NotNull PurescriptVariableType o) {

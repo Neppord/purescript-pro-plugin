@@ -27,4 +27,10 @@ public class PurescriptLetStatementImpl extends PurescriptStatementImpl implemen
     else super.accept(visitor);
   }
 
+  @Override
+  @Nullable
+  public PurescriptLetBlock getLetBlock() {
+    return findChildByClass(PurescriptLetBlock.class);
+  }
+
 }

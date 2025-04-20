@@ -77,6 +77,7 @@
              LINE_COMMENT="regexp:--[^\n]*\n"
            ]
     extends(".*expression")=expression
+    extends(".*let_binding")=let_binding
     extends(".*statement")=statement
     extends(".*import_item")=import_item
     extends(".*export_item")=export_item
@@ -220,11 +221,16 @@ guarded_decl_expr ::= guard '=' expr_where {pin=2};
 private expr_where ::= expression [where_body];
 where_body ::= "where" <<block let_binding >> {pin=1};
 
-private let_binding ::=
-  ( value_signature
-  | value_declaration
-  | naked_binder
-  ) { recoverWhile=recover_block} ;
+let_binding ::=
+  ( value_signature_let_binding
+  | value_declaration_let_binding
+  | naked_binder_let_binding
+  );
+
+naked_binder_let_binding ::= naked_binder;
+value_declaration_let_binding ::= value_declaration;
+value_signature_let_binding ::= value_signature;
+
 
 private naked_binder ::= binder '=' expr_where {pin=2};
 
@@ -407,7 +413,7 @@ compound_statement ::= statement (<<on_offside>> &(let_statement | binder_statem
 binder_statement ::= possibly_typed_binder "<-" expression {pin=2};
 expression_statement ::= expression;
 let_statement ::= "let" let_block { pin=1 };
-private let_block ::= <<set_offside (<<on_offside>> let_binding)+ >>;
+let_block ::= <<block let_binding>>;
 
 
 private ado_block ::= "ado" (<<on_offside>> statement)+ {pin=1};

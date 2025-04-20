@@ -10,4 +10,7 @@ public interface PurescriptLetExpression extends PurescriptExpression {
   @Nullable
   PurescriptExpression getExpression();
 
+  @Nullable
+  PurescriptLetBlock getLetBlock();
+
 }

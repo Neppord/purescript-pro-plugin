@@ -7,4 +7,7 @@ import com.intellij.psi.PsiElement;
 
 public interface PurescriptLetStatement extends PurescriptStatement {
 
+  @Nullable
+  PurescriptLetBlock getLetBlock();
+
 }

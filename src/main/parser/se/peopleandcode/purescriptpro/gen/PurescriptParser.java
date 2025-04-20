@@ -37,6 +37,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
 
   public static final TokenSet[] EXTENDS_SETS_ = new TokenSet[] {
     create_token_set_(ALL_CONSTRUCTORS, CONSTRUCTORS, NO_CONSTRUCTORS, SOME_CONSTRUCTORS),
+    create_token_set_(LET_BINDING, NAKED_BINDER_LET_BINDING, VALUE_DECLARATION_LET_BINDING, VALUE_SIGNATURE_LET_BINDING),
     create_token_set_(BINDER_STATEMENT, COMPOUND_STATEMENT, EXPRESSION_STATEMENT, LET_STATEMENT,
       STATEMENT),
     create_token_set_(CLASS_IMPORT_ITEM, IMPORT_ITEM, SYMBOL_IMPORT_ITEM, TYPE_IMPORT_ITEM,
@@ -1823,49 +1824,28 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // value_signature
-  //   | value_declaration
-  //   | naked_binder
-  static boolean let_binding(PsiBuilder builder_, int level_) {
+  // value_signature_let_binding
+  //   | value_declaration_let_binding
+  //   | naked_binder_let_binding
+  public static boolean let_binding(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "let_binding")) return false;
     boolean result_;
-    Marker marker_ = enter_section_(builder_, level_, _NONE_);
-    result_ = value_signature(builder_, level_ + 1);
-    if (!result_) result_ = value_declaration(builder_, level_ + 1);
-    if (!result_) result_ = naked_binder(builder_, level_ + 1);
-    exit_section_(builder_, level_, marker_, result_, false, PurescriptParser::recover_block);
+    Marker marker_ = enter_section_(builder_, level_, _COLLAPSE_, LET_BINDING, "<let binding>");
+    result_ = value_signature_let_binding(builder_, level_ + 1);
+    if (!result_) result_ = value_declaration_let_binding(builder_, level_ + 1);
+    if (!result_) result_ = naked_binder_let_binding(builder_, level_ + 1);
+    exit_section_(builder_, level_, marker_, result_, false, null);
     return result_;
   }
 
   /* ********************************************************** */
-  // <<set_offside (<<on_offside>> let_binding)+ >>
-  static boolean let_block(PsiBuilder builder_, int level_) {
-    return set_offside(builder_, level_ + 1, PurescriptParser::let_block_0_0);
-  }
-
-  // (<<on_offside>> let_binding)+
-  private static boolean let_block_0_0(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "let_block_0_0")) return false;
+  // <<block let_binding>>
+  public static boolean let_block(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "let_block")) return false;
     boolean result_;
-    Marker marker_ = enter_section_(builder_);
-    result_ = let_block_0_0_0(builder_, level_ + 1);
-    while (result_) {
-      int pos_ = current_position_(builder_);
-      if (!let_block_0_0_0(builder_, level_ + 1)) break;
-      if (!empty_element_parsed_guard_(builder_, "let_block_0_0", pos_)) break;
-    }
-    exit_section_(builder_, marker_, null, result_);
-    return result_;
-  }
-
-  // <<on_offside>> let_binding
-  private static boolean let_block_0_0_0(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "let_block_0_0_0")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_);
-    result_ = on_offside(builder_, level_ + 1);
-    result_ = result_ && let_binding(builder_, level_ + 1);
-    exit_section_(builder_, marker_, null, result_);
+    Marker marker_ = enter_section_(builder_, level_, _NONE_, LET_BLOCK, "<let block>");
+    result_ = block(builder_, level_ + 1, PurescriptParser::let_binding);
+    exit_section_(builder_, level_, marker_, result_, false, null);
     return result_;
   }
 
@@ -1969,6 +1949,17 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     result_ = result_ && expr_where(builder_, level_ + 1);
     exit_section_(builder_, level_, marker_, result_, pinned_, null);
     return result_ || pinned_;
+  }
+
+  /* ********************************************************** */
+  // naked_binder
+  public static boolean naked_binder_let_binding(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "naked_binder_let_binding")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_, level_, _NONE_, NAKED_BINDER_LET_BINDING, "<naked binder let binding>");
+    result_ = naked_binder(builder_, level_ + 1);
+    exit_section_(builder_, level_, marker_, result_, false, null);
+    return result_;
   }
 
   /* ********************************************************** */
@@ -3086,6 +3077,17 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
+  // value_declaration
+  public static boolean value_declaration_let_binding(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "value_declaration_let_binding")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_, level_, _NONE_, VALUE_DECLARATION_LET_BINDING, "<value declaration let binding>");
+    result_ = value_declaration(builder_, level_ + 1);
+    exit_section_(builder_, level_, marker_, result_, false, null);
+    return result_;
+  }
+
+  /* ********************************************************** */
   // identifier
   public static boolean value_export_item(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "value_export_item")) return false;
@@ -3125,6 +3127,17 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     if (!recursion_guard_(builder_, level_, "value_signature_declaration")) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_, level_, _NONE_, VALUE_SIGNATURE_DECLARATION, "<value signature declaration>");
+    result_ = value_signature(builder_, level_ + 1);
+    exit_section_(builder_, level_, marker_, result_, false, null);
+    return result_;
+  }
+
+  /* ********************************************************** */
+  // value_signature
+  public static boolean value_signature_let_binding(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "value_signature_let_binding")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_, level_, _NONE_, VALUE_SIGNATURE_LET_BINDING, "<value signature let binding>");
     result_ = value_signature(builder_, level_ + 1);
     exit_section_(builder_, level_, marker_, result_, false, null);
     return result_;

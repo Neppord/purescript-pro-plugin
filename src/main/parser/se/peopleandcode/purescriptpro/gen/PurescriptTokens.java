@@ -77,6 +77,8 @@ public interface PurescriptTokens {
   IElementType INT_TYPE = new PurescriptElementType("INT_TYPE");
   IElementType KINDED_TYPE = new PurescriptElementType("KINDED_TYPE");
   IElementType LAMBDA_EXPRESSION = new PurescriptElementType("LAMBDA_EXPRESSION");
+  IElementType LET_BINDING = new PurescriptElementType("LET_BINDING");
+  IElementType LET_BLOCK = new PurescriptElementType("LET_BLOCK");
   IElementType LET_EXPRESSION = new PurescriptElementType("LET_EXPRESSION");
   IElementType LET_STATEMENT = new PurescriptElementType("LET_STATEMENT");
   IElementType MINUS_EXPRESSION = new PurescriptElementType("MINUS_EXPRESSION");
@@ -84,6 +86,7 @@ public interface PurescriptTokens {
   IElementType MODULE_EXPORT_ITEM = new PurescriptElementType("MODULE_EXPORT_ITEM");
   IElementType MODULE_HEAD = new PurescriptElementType("MODULE_HEAD");
   IElementType MODULE_NAME = new PurescriptElementType("MODULE_NAME");
+  IElementType NAKED_BINDER_LET_BINDING = new PurescriptElementType("NAKED_BINDER_LET_BINDING");
   IElementType NEGATIVE_INT_TYPE = new PurescriptElementType("NEGATIVE_INT_TYPE");
   IElementType NEWTYPE_DECLARATION = new PurescriptElementType("NEWTYPE_DECLARATION");
   IElementType NEWTYPE_SIGNATURE_DECLARATION = new PurescriptElementType("NEWTYPE_SIGNATURE_DECLARATION");
@@ -123,10 +126,12 @@ public interface PurescriptTokens {
   IElementType TYPE_SYMBOL_EXPORT_ITEM = new PurescriptElementType("TYPE_SYMBOL_EXPORT_ITEM");
   IElementType TYPE_SYMBOL_IMPORT_ITEM = new PurescriptElementType("TYPE_SYMBOL_IMPORT_ITEM");
   IElementType VALUE_DECLARATION = new PurescriptElementType("VALUE_DECLARATION");
+  IElementType VALUE_DECLARATION_LET_BINDING = new PurescriptElementType("VALUE_DECLARATION_LET_BINDING");
   IElementType VALUE_EXPORT_ITEM = new PurescriptElementType("VALUE_EXPORT_ITEM");
   IElementType VALUE_IMPORT_ITEM = new PurescriptElementType("VALUE_IMPORT_ITEM");
   IElementType VALUE_SIGNATURE = new PurescriptElementType("VALUE_SIGNATURE");
   IElementType VALUE_SIGNATURE_DECLARATION = new PurescriptElementType("VALUE_SIGNATURE_DECLARATION");
+  IElementType VALUE_SIGNATURE_LET_BINDING = new PurescriptElementType("VALUE_SIGNATURE_LET_BINDING");
   IElementType VARIABLE_TYPE = new PurescriptElementType("VARIABLE_TYPE");
   IElementType WHERE_BODY = new PurescriptElementType("WHERE_BODY");
   IElementType WILDCARD = new PurescriptElementType("WILDCARD");
@@ -391,6 +396,9 @@ public interface PurescriptTokens {
       else if (type == LAMBDA_EXPRESSION) {
         return new PurescriptLambdaExpressionImpl(node);
       }
+      else if (type == LET_BLOCK) {
+        return new PurescriptLetBlockImpl(node);
+      }
       else if (type == LET_EXPRESSION) {
         return new PurescriptLetExpressionImpl(node);
       }
@@ -411,6 +419,9 @@ public interface PurescriptTokens {
       }
       else if (type == MODULE_NAME) {
         return new PurescriptModuleNameImpl(node);
+      }
+      else if (type == NAKED_BINDER_LET_BINDING) {
+        return new PurescriptNakedBinderLetBindingImpl(node);
       }
       else if (type == NEGATIVE_INT_TYPE) {
         return new PurescriptNegativeIntTypeImpl(node);
@@ -523,6 +534,9 @@ public interface PurescriptTokens {
       else if (type == VALUE_DECLARATION) {
         return new PurescriptValueDeclarationImpl(node);
       }
+      else if (type == VALUE_DECLARATION_LET_BINDING) {
+        return new PurescriptValueDeclarationLetBindingImpl(node);
+      }
       else if (type == VALUE_EXPORT_ITEM) {
         return new PurescriptValueExportItemImpl(node);
       }
@@ -534,6 +548,9 @@ public interface PurescriptTokens {
       }
       else if (type == VALUE_SIGNATURE_DECLARATION) {
         return new PurescriptValueSignatureDeclarationImpl(node);
+      }
+      else if (type == VALUE_SIGNATURE_LET_BINDING) {
+        return new PurescriptValueSignatureLetBindingImpl(node);
       }
       else if (type == VARIABLE_TYPE) {
         return new PurescriptVariableTypeImpl(node);

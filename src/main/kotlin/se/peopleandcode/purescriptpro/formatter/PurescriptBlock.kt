@@ -51,6 +51,7 @@ class PurescriptBlock(private val node: ASTNode, private val spacingBuilder: Spa
         psi is PurescriptImports -> Indent.getNoneIndent()
         psi is PurescriptModuleHead -> Indent.getNoneIndent()
         psi is PurescriptModuleBody -> Indent.getNoneIndent()
+        psi is PurescriptLetBinding -> Indent.getNoneIndent()
         psi.parent is PurescriptDeclarations -> Indent.getNoneIndent()
         psi.parent is PurescriptImports -> Indent.getNoneIndent()
         psi.parent is PurescriptGuardedDecl -> Indent.getNormalIndent()

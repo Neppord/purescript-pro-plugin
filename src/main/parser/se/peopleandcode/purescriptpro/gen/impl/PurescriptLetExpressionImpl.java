@@ -33,4 +33,10 @@ public class PurescriptLetExpressionImpl extends PurescriptExpressionImpl implem
     return findChildByClass(PurescriptExpression.class);
   }
 
+  @Override
+  @Nullable
+  public PurescriptLetBlock getLetBlock() {
+    return findChildByClass(PurescriptLetBlock.class);
+  }
+
 }
