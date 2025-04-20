@@ -288,7 +288,7 @@ symbol_type ::= qualified_symbol;
 string_type ::= string;
 int_type ::= INT;
 arrow_symbol_type ::= SYMBOL_ARR;
-record_type ::= "{" [row] "}";
+record_type ::= "{" row "}";
 private type_with_parenthesis ::= empty_type | row_type | parenthesis_type | kinded_type;
 empty_type ::= "(" ")";
 parenthesis_type ::= "(" type ")";
@@ -479,7 +479,7 @@ private string ::= RAW_STRING | STRING;
 private number ::= INT | NUMBER;
 private boolean ::= "true" | "false";
 hole_expression ::= identifier "?";
-private row ::= row_label (',' row_label)* ['|' type] ;
+private row ::= (row_label ',')* row_label? ['|' type] ;
 private row_label ::= label type_hint ;
 private label ::=
     ( LOWER

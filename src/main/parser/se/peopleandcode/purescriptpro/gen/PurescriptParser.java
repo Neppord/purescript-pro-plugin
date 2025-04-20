@@ -2588,38 +2588,45 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // row_label (',' row_label)* ['|' type]
+  // (row_label ',')* row_label? ['|' type]
   static boolean row(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "row")) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_);
-    result_ = row_label(builder_, level_ + 1);
+    result_ = row_0(builder_, level_ + 1);
     result_ = result_ && row_1(builder_, level_ + 1);
     result_ = result_ && row_2(builder_, level_ + 1);
     exit_section_(builder_, marker_, null, result_);
     return result_;
   }
 
-  // (',' row_label)*
-  private static boolean row_1(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "row_1")) return false;
+  // (row_label ',')*
+  private static boolean row_0(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "row_0")) return false;
     while (true) {
       int pos_ = current_position_(builder_);
-      if (!row_1_0(builder_, level_ + 1)) break;
-      if (!empty_element_parsed_guard_(builder_, "row_1", pos_)) break;
+      if (!row_0_0(builder_, level_ + 1)) break;
+      if (!empty_element_parsed_guard_(builder_, "row_0", pos_)) break;
     }
     return true;
   }
 
-  // ',' row_label
-  private static boolean row_1_0(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "row_1_0")) return false;
+  // row_label ','
+  private static boolean row_0_0(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "row_0_0")) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_);
-    result_ = consumeToken(builder_, COMMA);
-    result_ = result_ && row_label(builder_, level_ + 1);
+    result_ = row_label(builder_, level_ + 1);
+    result_ = result_ && consumeToken(builder_, COMMA);
     exit_section_(builder_, marker_, null, result_);
     return result_;
+  }
+
+  // row_label?
+  private static boolean row_1(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "row_1")) return false;
+    row_label(builder_, level_ + 1);
+    return true;
   }
 
   // ['|' type]
@@ -3971,24 +3978,17 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_;
   }
 
-  // "{" [row] "}"
+  // "{" row "}"
   public static boolean record_type(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "record_type")) return false;
     if (!nextTokenIsSmart(builder_, LEFT_BRACE)) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_);
     result_ = consumeTokenSmart(builder_, LEFT_BRACE);
-    result_ = result_ && record_type_1(builder_, level_ + 1);
+    result_ = result_ && row(builder_, level_ + 1);
     result_ = result_ && consumeToken(builder_, RIGHT_BRACE);
     exit_section_(builder_, marker_, RECORD_TYPE, result_);
     return result_;
-  }
-
-  // [row]
-  private static boolean record_type_1(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "record_type_1")) return false;
-    row(builder_, level_ + 1);
-    return true;
   }
 
   // "(" ")"
