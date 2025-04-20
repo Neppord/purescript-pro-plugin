@@ -7,19 +7,22 @@ import kotlin.math.max
 
 class PurescriptLexer: FlexAdapter(_PurescriptLexer()) {
     private val purescriptLexer = flex as _PurescriptLexer
-    private var columns: ByteArray? = ByteArray(256)
-    fun getColumn(offset: Int):Byte = columns!![offset]
+    private var columns: ShortArray = ShortArray(256)
+    fun getColumn(offset: Int):Int = columns[offset].toInt()
 
     override fun start(buffer: CharSequence, startOffset: Int, endOffset: Int, initialState: Int) {
-        while (endOffset >= columns!!.size) {
-            columns = columns!!.copyOf(columns!!.size*2)
-        }
+        val size = endOffset + 1
+        columns = if (size >= columns.size) columns.copyOf(size) else columns
         super.start(buffer, startOffset, endOffset, initialState)
     }
 
     override fun advance() {
         super.advance()
         val offset = currentPosition.offset
-        columns!![offset] = purescriptLexer.column.toByte()
+        val column = purescriptLexer.column
+        assert(offset < columns.size)
+        val shortColumn = column.toShort()
+        assert(shortColumn.toInt() == column)
+        columns[offset] = shortColumn
     }
 }

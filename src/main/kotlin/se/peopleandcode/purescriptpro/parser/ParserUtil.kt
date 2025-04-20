@@ -58,7 +58,7 @@ object ParserUtil : PurescriptPsiBuilderInjector() {
 
 
 @Suppress("RecursivePropertyAccessor")
-val PsiBuilder.column: Byte
+val PsiBuilder.column: Int
     get() = when (this) {
         is PsiBuilderAdapter -> this.delegate.column
         is PsiBuilderImpl -> {

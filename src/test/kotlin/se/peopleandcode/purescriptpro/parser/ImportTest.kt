@@ -7,6 +7,7 @@ import se.peopleandcode.purescriptpro.PurescriptParserDefinition
 @TestDataPath("\$CONTENT_ROOT/testData/import")
 class ImportTest : ParsingTestCase("import", "purs", PurescriptParserDefinition()) {
     fun testImportPrim() = doTest(true, true)
+    fun testLargeForeignImport() = doTest(true, true)
     fun testForeignImport() = doTest(true, true)
     override fun getTestDataPath() = "src/test/testData"
 }
