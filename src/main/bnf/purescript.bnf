@@ -411,7 +411,14 @@ case_branch_body ::= RIGHT_ARROW expr_where {pin=1};
 guard ::= "|" operator_expression ("," operator_expression)* {pin=1} ;
 
 statement ::= ( let_statement | binder_statement | expression_statement | compound_statement )
-compound_statement ::= statement (<<on_offside>> &(let_statement | binder_statement | expression_statement)) statement;
+compound_statement ::= statement (<<on_offside>> &statement_lookahead) statement;
+
+private statement_lookahead ::=
+  ( "let"
+  | binder_atom
+  | expression_statement
+  )
+
 binder_statement ::= possibly_typed_binder "<-" expression {pin=2};
 expression_statement ::= expression;
 let_statement ::= "let" let_block { pin=1 };

@@ -2656,6 +2656,19 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
+  // "let"
+  //   | binder_atom
+  //   | expression_statement
+  static boolean statement_lookahead(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "statement_lookahead")) return false;
+    boolean result_;
+    result_ = consumeToken(builder_, LET);
+    if (!result_) result_ = binder_atom(builder_, level_ + 1);
+    if (!result_) result_ = expression_statement(builder_, level_ + 1);
+    return result_;
+  }
+
+  /* ********************************************************** */
   // RAW_STRING | STRING
   static boolean string(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "string")) return false;
@@ -3689,7 +3702,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_;
   }
 
-  // <<on_offside>> &(let_statement | binder_statement | expression_statement)
+  // <<on_offside>> &statement_lookahead
   private static boolean compound_statement_0(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "compound_statement_0")) return false;
     boolean result_;
@@ -3700,23 +3713,13 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_;
   }
 
-  // &(let_statement | binder_statement | expression_statement)
+  // &statement_lookahead
   private static boolean compound_statement_0_1(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "compound_statement_0_1")) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_, level_, _AND_);
-    result_ = compound_statement_0_1_0(builder_, level_ + 1);
+    result_ = statement_lookahead(builder_, level_ + 1);
     exit_section_(builder_, level_, marker_, result_, false, null);
-    return result_;
-  }
-
-  // let_statement | binder_statement | expression_statement
-  private static boolean compound_statement_0_1_0(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "compound_statement_0_1_0")) return false;
-    boolean result_;
-    result_ = let_statement(builder_, level_ + 1);
-    if (!result_) result_ = binder_statement(builder_, level_ + 1);
-    if (!result_) result_ = expression_statement(builder_, level_ + 1);
     return result_;
   }
 
