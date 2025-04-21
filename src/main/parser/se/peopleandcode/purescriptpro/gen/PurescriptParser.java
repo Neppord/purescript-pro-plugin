@@ -1219,8 +1219,8 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   //   | INT
   //   | NUMBER
   //   | identifier
-  static boolean expression_statement_lookahead(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "expression_statement_lookahead")) return false;
+  static boolean expression_lookahead(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "expression_lookahead")) return false;
     boolean result_;
     result_ = consumeToken(builder_, IF);
     if (!result_) result_ = consumeToken(builder_, DO);
@@ -2742,13 +2742,13 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   /* ********************************************************** */
   // let_statement_lookahead
   //   | bind_statement_lookahead
-  //   | expression_statement_lookahead
+  //   | expression_lookahead
   static boolean statement_lookahead(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "statement_lookahead")) return false;
     boolean result_;
     result_ = let_statement_lookahead(builder_, level_ + 1);
     if (!result_) result_ = bind_statement_lookahead(builder_, level_ + 1);
-    if (!result_) result_ = expression_statement_lookahead(builder_, level_ + 1);
+    if (!result_) result_ = expression_lookahead(builder_, level_ + 1);
     return result_;
   }
 
@@ -3657,7 +3657,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_;
   }
 
-  // same_line_or_indented &atom_expression
+  // same_line_or_indented &expression_lookahead
   private static boolean call_expression_0(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "call_expression_0")) return false;
     boolean result_;
@@ -3668,12 +3668,12 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_;
   }
 
-  // &atom_expression
+  // &expression_lookahead
   private static boolean call_expression_0_1(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "call_expression_0_1")) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_, level_, _AND_);
-    result_ = expression(builder_, level_ + 1, -1);
+    result_ = expression_lookahead(builder_, level_ + 1);
     exit_section_(builder_, level_, marker_, result_, false, null);
     return result_;
   }
