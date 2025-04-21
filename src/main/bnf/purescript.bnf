@@ -358,7 +358,7 @@ operator_expression ::= expression (qualified_operator  expression) + ;
 backtick_expression ::= expression "`" expression "`" expression ;
 minus_expression ::= "-"  expression;
 at_expression ::= expression ("@"  atom_type);
-call_expression ::= expression (same_line_or_indented &atom_expression) expression ;
+call_expression ::= expression (same_line_or_indented expr5) ;
 
 let_expression ::= 'let' let_block 'in' expression {pin=1 pin=3};
 lambda_expression ::= '\\' binder_atom+ RIGHT_ARROW expression;

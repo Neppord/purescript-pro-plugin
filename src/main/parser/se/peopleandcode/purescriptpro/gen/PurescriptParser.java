@@ -3167,7 +3167,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   // 1: N_ARY(operator_expression)
   // 2: BINARY(backtick_expression)
   // 3: PREFIX(minus_expression)
-  // 4: BINARY(call_expression) POSTFIX(at_expression)
+  // 4: POSTFIX(call_expression) POSTFIX(at_expression)
   // 5: ATOM(if_expression) ATOM(do_expression) ATOM(ado_expression) PREFIX(lambda_expression)
   //    ATOM(let_expression) ATOM(case_expression)
   // 6: POSTFIX(record_update_expression)
@@ -3227,7 +3227,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
         exit_section_(builder_, level_, marker_, BACKTICK_EXPRESSION, result_, true, null);
       }
       else if (priority_ < 4 && call_expression_0(builder_, level_ + 1)) {
-        result_ = expression(builder_, level_, 4);
+        result_ = true;
         exit_section_(builder_, level_, marker_, CALL_EXPRESSION, result_, true, null);
       }
       else if (priority_ < 4 && at_expression_0(builder_, level_ + 1)) {
@@ -3273,24 +3273,14 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_ || pinned_;
   }
 
-  // same_line_or_indented &atom_expression
+  // same_line_or_indented expr5
   private static boolean call_expression_0(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "call_expression_0")) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_);
     result_ = same_line_or_indented(builder_, level_ + 1);
-    result_ = result_ && call_expression_0_1(builder_, level_ + 1);
+    result_ = result_ && expression(builder_, level_ + 1, 4);
     exit_section_(builder_, marker_, null, result_);
-    return result_;
-  }
-
-  // &atom_expression
-  private static boolean call_expression_0_1(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "call_expression_0_1")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_, level_, _AND_);
-    result_ = expression(builder_, level_ + 1, 7);
-    exit_section_(builder_, level_, marker_, result_, false, null);
     return result_;
   }
 
