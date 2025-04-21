@@ -11,14 +11,14 @@ import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
 import com.intellij.extapi.psi.ASTWrapperPsiElement;
 import se.peopleandcode.purescriptpro.gen.psi.*;
 
-public class PurescriptClassSignatureImpl extends ASTWrapperPsiElement implements PurescriptClassSignature {
+public class PurescriptTypeHintImpl extends ASTWrapperPsiElement implements PurescriptTypeHint {
 
-  public PurescriptClassSignatureImpl(@NotNull ASTNode node) {
+  public PurescriptTypeHintImpl(@NotNull ASTNode node) {
     super(node);
   }
 
   public void accept(@NotNull PurescriptVisitor visitor) {
-    visitor.visitClassSignature(this);
+    visitor.visitTypeHint(this);
   }
 
   @Override
@@ -28,15 +28,9 @@ public class PurescriptClassSignatureImpl extends ASTWrapperPsiElement implement
   }
 
   @Override
-  @NotNull
-  public PurescriptProperName getProperName() {
-    return findNotNullChildByClass(PurescriptProperName.class);
-  }
-
-  @Override
-  @NotNull
+  @Nullable
   public PurescriptType getType() {
-    return findNotNullChildByClass(PurescriptType.class);
+    return findChildByClass(PurescriptType.class);
   }
 
   @Override

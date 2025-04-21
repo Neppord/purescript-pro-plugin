@@ -10,7 +10,10 @@ public interface PurescriptForallType extends PurescriptType {
   @NotNull
   List<PurescriptIdentifier> getIdentifierList();
 
+  @Nullable
+  PurescriptType getType();
+
   @NotNull
-  List<PurescriptType> getTypeList();
+  List<PurescriptTypeHint> getTypeHintList();
 
 }

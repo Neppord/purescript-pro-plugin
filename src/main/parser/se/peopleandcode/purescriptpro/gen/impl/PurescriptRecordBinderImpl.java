@@ -35,8 +35,8 @@ public class PurescriptRecordBinderImpl extends ASTWrapperPsiElement implements 
 
   @Override
   @NotNull
-  public List<PurescriptType> getTypeList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptType.class);
+  public List<PurescriptTypeHint> getTypeHintList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptTypeHint.class);
   }
 
 }

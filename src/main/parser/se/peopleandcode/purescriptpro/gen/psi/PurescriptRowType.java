@@ -7,7 +7,10 @@ import com.intellij.psi.PsiElement;
 
 public interface PurescriptRowType extends PurescriptType {
 
+  @Nullable
+  PurescriptType getType();
+
   @NotNull
-  List<PurescriptType> getTypeList();
+  List<PurescriptTypeHint> getTypeHintList();
 
 }

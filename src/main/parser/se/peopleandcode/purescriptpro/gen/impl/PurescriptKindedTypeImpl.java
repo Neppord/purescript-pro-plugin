@@ -40,9 +40,15 @@ public class PurescriptKindedTypeImpl extends PurescriptTypeImpl implements Pure
   }
 
   @Override
+  @Nullable
+  public PurescriptType getType() {
+    return findChildByClass(PurescriptType.class);
+  }
+
+  @Override
   @NotNull
-  public List<PurescriptType> getTypeList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptType.class);
+  public List<PurescriptTypeHint> getTypeHintList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptTypeHint.class);
   }
 
   @Override

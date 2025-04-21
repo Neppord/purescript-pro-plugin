@@ -26,7 +26,7 @@ public interface PurescriptBinder extends PsiElement {
   List<PurescriptRecordBinder> getRecordBinderList();
 
   @NotNull
-  List<PurescriptType> getTypeList();
+  List<PurescriptTypeHint> getTypeHintList();
 
   @NotNull
   List<PurescriptWildcard> getWildcardList();

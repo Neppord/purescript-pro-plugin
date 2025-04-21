@@ -8,9 +8,9 @@ import com.intellij.psi.PsiElement;
 public interface PurescriptHintedType extends PurescriptType {
 
   @NotNull
-  List<PurescriptType> getTypeList();
+  PurescriptType getType();
 
   @NotNull
-  PsiElement getDoubleColon();
+  PurescriptTypeHint getTypeHint();
 
 }

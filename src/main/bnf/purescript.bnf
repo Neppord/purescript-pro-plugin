@@ -133,12 +133,11 @@ no_constructors ::= "(" ")";
 
 
 declarations ::= (<<on_offside>> ["else"] declaration )*;
-declaration
-    ::= data_declaration
-    | declarations_class
+declaration ::=
+    ( declaration_data
+    | declaration_class
+    | declaration_newtype
     | instance_declaration
-    | declarations_starting_with_newtype
-    | data_signature_declaration
     | derive_declaration
     | derive_new_type_declaration
     | value_signature_declaration
@@ -146,20 +145,26 @@ declaration
     | fixity_declaration
     | foreign_import_declaration
     | foreign_import_data_declaration
-    | declarations_starting_with_type
+    | declaration_type
+    )
     ;
 
-private declarations_class ::= &"class"
-    ( class_signature
+private declaration_class ::= &"class"
+    ( class_signature_declaration
     | class_declaration
     ) {pin=1}
 
-private declarations_starting_with_newtype ::= &"newtype"
-    ( newtype_declaration
-    | newtype_signature_declaration
+private declaration_data ::= &"data"
+    ( data_signature_declaration
+    | data_declaration
     ) {pin=1}
 
-private declarations_starting_with_type ::= &"type"
+private declaration_newtype ::= &"newtype"
+    ( newtype_signature_declaration
+    | newtype_declaration
+    ) {pin=1}
+
+private declaration_type ::= &"type"
     ( role_declaration
     | type_declaration
     | type_signature_declaration
@@ -181,7 +186,6 @@ fixity ::=
   ;
 type_signature_declaration ::= "type" proper_name type_hint;
 newtype_signature_declaration ::= "newtype" proper_name type_hint;
-data_signature_declaration ::= "data" proper_name type_hint;
 foreign_import_data_declaration ::= "foreign" "import" "data" proper_name type_hint;
 foreign_import_declaration ::= "foreign" "import" value_signature;
 value_signature_declaration ::= value_signature;
@@ -201,13 +205,14 @@ class_declaration ::=
   "class" (constraints LEFT_FAT_ARROW)* class_name_and_fun_deps
   ["where" <<block class_member>>]
   ;
-class_signature ::= "class" proper_name DOUBLE_COLON type ;
-
+class_signature_declaration ::= "class" proper_name DOUBLE_COLON type ;
 
 data_declaration ::=
-  'data' proper_name (same_line_or_indented type_var_binding_plain)* ["=" data_ctor ("|" data_ctor )*]
-  {pin=1}
+  "data" proper_name
+  (same_line_or_indented type_var_binding_plain)*
+  ["=" data_ctor ("|" data_ctor )*]
   ;
+data_signature_declaration ::= "data" proper_name type_hint;
 type_declaration ::=
   "type" proper_name type_var_binding_plain* "=" (type | proper_name atom_type)
   ;
@@ -498,7 +503,7 @@ private label ::=
     | 'where'
     )
     ;
-private type_hint ::= DOUBLE_COLON type { pin=1 };
+type_hint ::= DOUBLE_COLON type { pin=1 };
 private same_line_or_indented ::= <<check_offside>> {
   name="same line or indented"
   pin=1

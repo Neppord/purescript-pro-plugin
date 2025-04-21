@@ -10,10 +10,7 @@ public interface PurescriptTypeSignatureDeclaration extends PurescriptDeclaratio
   @NotNull
   PurescriptProperName getProperName();
 
-  @Nullable
-  PurescriptType getType();
-
   @NotNull
-  PsiElement getDoubleColon();
+  PurescriptTypeHint getTypeHint();
 
 }

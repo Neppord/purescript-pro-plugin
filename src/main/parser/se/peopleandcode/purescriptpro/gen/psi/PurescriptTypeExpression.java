@@ -10,10 +10,7 @@ public interface PurescriptTypeExpression extends PurescriptExpression {
   @NotNull
   PurescriptExpression getExpression();
 
-  @Nullable
-  PurescriptType getType();
-
   @NotNull
-  PsiElement getDoubleColon();
+  PurescriptTypeHint getTypeHint();
 
 }

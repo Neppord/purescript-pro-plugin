@@ -41,14 +41,8 @@ public class PurescriptBinderStatementImpl extends PurescriptStatementImpl imple
 
   @Override
   @Nullable
-  public PurescriptType getType() {
-    return findChildByClass(PurescriptType.class);
-  }
-
-  @Override
-  @Nullable
-  public PsiElement getDoubleColon() {
-    return findChildByType(DOUBLE_COLON);
+  public PurescriptTypeHint getTypeHint() {
+    return findChildByClass(PurescriptTypeHint.class);
   }
 
   @Override

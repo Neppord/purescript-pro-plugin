@@ -32,7 +32,7 @@ public interface PurescriptTokens {
   IElementType CLASS_DECLARATION = new PurescriptElementType("CLASS_DECLARATION");
   IElementType CLASS_EXPORT_ITEM = new PurescriptElementType("CLASS_EXPORT_ITEM");
   IElementType CLASS_IMPORT_ITEM = new PurescriptElementType("CLASS_IMPORT_ITEM");
-  IElementType CLASS_SIGNATURE = new PurescriptElementType("CLASS_SIGNATURE");
+  IElementType CLASS_SIGNATURE_DECLARATION = new PurescriptElementType("CLASS_SIGNATURE_DECLARATION");
   IElementType CONSTRAINED_TYPE = new PurescriptElementType("CONSTRAINED_TYPE");
   IElementType CONSTRAINT = new PurescriptElementType("CONSTRAINT");
   IElementType CONSTRAINTS = new PurescriptElementType("CONSTRAINTS");
@@ -121,6 +121,7 @@ public interface PurescriptTokens {
   IElementType TYPE_DECLARATION = new PurescriptElementType("TYPE_DECLARATION");
   IElementType TYPE_EXPORT_ITEM = new PurescriptElementType("TYPE_EXPORT_ITEM");
   IElementType TYPE_EXPRESSION = new PurescriptElementType("TYPE_EXPRESSION");
+  IElementType TYPE_HINT = new PurescriptElementType("TYPE_HINT");
   IElementType TYPE_IMPORT_ITEM = new PurescriptElementType("TYPE_IMPORT_ITEM");
   IElementType TYPE_SIGNATURE_DECLARATION = new PurescriptElementType("TYPE_SIGNATURE_DECLARATION");
   IElementType TYPE_SYMBOL_EXPORT_ITEM = new PurescriptElementType("TYPE_SYMBOL_EXPORT_ITEM");
@@ -274,8 +275,8 @@ public interface PurescriptTokens {
       else if (type == CLASS_IMPORT_ITEM) {
         return new PurescriptClassImportItemImpl(node);
       }
-      else if (type == CLASS_SIGNATURE) {
-        return new PurescriptClassSignatureImpl(node);
+      else if (type == CLASS_SIGNATURE_DECLARATION) {
+        return new PurescriptClassSignatureDeclarationImpl(node);
       }
       else if (type == CONSTRAINED_TYPE) {
         return new PurescriptConstrainedTypeImpl(node);
@@ -519,6 +520,9 @@ public interface PurescriptTokens {
       }
       else if (type == TYPE_EXPRESSION) {
         return new PurescriptTypeExpressionImpl(node);
+      }
+      else if (type == TYPE_HINT) {
+        return new PurescriptTypeHintImpl(node);
       }
       else if (type == TYPE_IMPORT_ITEM) {
         return new PurescriptTypeImportItemImpl(node);

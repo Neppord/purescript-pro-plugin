@@ -13,8 +13,11 @@ public interface PurescriptKindedType extends PurescriptType {
   @Nullable
   PurescriptQualifiedSymbol getQualifiedSymbol();
 
+  @Nullable
+  PurescriptType getType();
+
   @NotNull
-  List<PurescriptType> getTypeList();
+  List<PurescriptTypeHint> getTypeHintList();
 
   @Nullable
   PsiElement getInt();

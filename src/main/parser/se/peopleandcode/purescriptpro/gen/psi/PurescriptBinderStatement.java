@@ -14,10 +14,7 @@ public interface PurescriptBinderStatement extends PurescriptStatement {
   PurescriptExpression getExpression();
 
   @Nullable
-  PurescriptType getType();
-
-  @Nullable
-  PsiElement getDoubleColon();
+  PurescriptTypeHint getTypeHint();
 
   @NotNull
   PsiElement getLeftArrow();
