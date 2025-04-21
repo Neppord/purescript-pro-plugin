@@ -3657,7 +3657,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_;
   }
 
-  // same_line_or_indented &expression_lookahead
+  // same_line_or_indented &atom_expression
   private static boolean call_expression_0(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "call_expression_0")) return false;
     boolean result_;
@@ -3668,12 +3668,12 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_;
   }
 
-  // &expression_lookahead
+  // &atom_expression
   private static boolean call_expression_0_1(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "call_expression_0_1")) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_, level_, _AND_);
-    result_ = expression_lookahead(builder_, level_ + 1);
+    result_ = expression(builder_, level_ + 1, -1);
     exit_section_(builder_, level_, marker_, result_, false, null);
     return result_;
   }

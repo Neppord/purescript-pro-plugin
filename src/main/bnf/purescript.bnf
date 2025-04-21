@@ -370,7 +370,7 @@ operator_expression ::= expression (qualified_operator  expression) + ;
 backtick_expression ::= expression "`" expression "`" expression ;
 minus_expression ::= "-"  expression;
 at_expression ::= expression ("@"  atom_type);
-call_expression ::= expression (same_line_or_indented &expression_lookahead) expression ;
+call_expression ::= expression (same_line_or_indented &atom_expression) expression ;
 private recover_block ::= <<check_offside>>
 
 
