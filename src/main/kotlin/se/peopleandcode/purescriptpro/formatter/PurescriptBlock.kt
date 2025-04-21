@@ -69,7 +69,6 @@ class PurescriptBlock(private val node: ASTNode, private val spacingBuilder: Spa
         /* do expressions have compound statements which is just a grouping of statements
         * they should not have any indentation to them
         * */
-        psi is PurescriptCompoundStatement -> Indent.getNoneIndent()
         psi is PurescriptStatement -> Indent.getNormalIndent()
 
         /*identifier in itself should not have indentation*/

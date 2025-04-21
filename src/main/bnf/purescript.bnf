@@ -410,50 +410,7 @@ case_branch_body ::= RIGHT_ARROW expr_where {pin=1};
 
 guard ::= "|" operator_expression ("," operator_expression)* {pin=1} ;
 
-statement ::= ( let_statement | binder_statement | expression_statement | compound_statement )
-compound_statement ::= statement (<<on_offside>> &statement_lookahead) statement;
-
-private statement_lookahead ::=
-  ( let_statement_lookahead
-  | bind_statement_lookahead
-  | expression_lookahead
-  )
-
-private expression_lookahead ::=
-  ( "if"
-  | "do"
-  | "ado"
-  | "\\"
-  | "let"
-  | "case"
-  | "_"
-  | "["
-  | "{"
-  | "("
-  | "-"
-  | UPPER
-  | SYMBOL
-  | "(..)"
-  | "true"
-  | "false"
-  | CHAR
-  | RAW_STRING
-  | STRING
-  | INT
-  | NUMBER
-  | identifier
-  )
-private bind_statement_lookahead ::= wildcard
-     |   identifier
-     |   UPPER
-     |   boolean
-     |   CHAR
-     |   string
-     |   number
-     |   "["
-     |   "{"
-     |   "(";
-private let_statement_lookahead ::= "let"
+statement ::= ( let_statement | binder_statement | expression_statement)
 
 binder_statement ::= possibly_typed_binder "<-" expression {pin=2};
 expression_statement ::= expression;

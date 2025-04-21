@@ -99,10 +99,6 @@ public class PurescriptVisitor extends PsiElementVisitor {
     visitPsiElement(o);
   }
 
-  public void visitCompoundStatement(@NotNull PurescriptCompoundStatement o) {
-    visitStatement(o);
-  }
-
   public void visitConstrainedType(@NotNull PurescriptConstrainedType o) {
     visitType(o);
   }
