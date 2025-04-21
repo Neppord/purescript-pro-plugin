@@ -3669,7 +3669,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   // 2: BINARY(function_type) BINARY(constrained_type)
   // 3: N_ARY(operator_type)
   // 4: ATOM(negative_int_type)
-  // 5: BINARY(app_type)
+  // 5: POSTFIX(app_type)
   // 6: ATOM(wildcard_type) ATOM(variable_type) ATOM(constructor_type) ATOM(symbol_type)
   //    ATOM(string_type) ATOM(int_type) ATOM(hole_type) ATOM(arrow_symbol_type)
   //    ATOM(record_type) ATOM(empty_type) ATOM(row_type) PREFIX(parenthesis_type)
@@ -3725,7 +3725,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
         exit_section_(builder_, level_, marker_, OPERATOR_TYPE, result_, true, null);
       }
       else if (priority_ < 5 && app_type_0(builder_, level_ + 1)) {
-        result_ = type(builder_, level_, 5);
+        result_ = true;
         exit_section_(builder_, level_, marker_, APP_TYPE, result_, true, null);
       }
       else {
@@ -3776,24 +3776,14 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_;
   }
 
-  // same_line_or_indented &atom_expression
+  // same_line_or_indented atom_type
   private static boolean app_type_0(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "app_type_0")) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_);
     result_ = same_line_or_indented(builder_, level_ + 1);
-    result_ = result_ && app_type_0_1(builder_, level_ + 1);
+    result_ = result_ && type(builder_, level_ + 1, 5);
     exit_section_(builder_, marker_, null, result_);
-    return result_;
-  }
-
-  // &atom_expression
-  private static boolean app_type_0_1(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "app_type_0_1")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_, level_, _AND_);
-    result_ = expression(builder_, level_ + 1, 7);
-    exit_section_(builder_, level_, marker_, result_, false, null);
     return result_;
   }
 
