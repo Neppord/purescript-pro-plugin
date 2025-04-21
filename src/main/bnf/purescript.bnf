@@ -373,12 +373,12 @@ if_expression ::= 'if' expression 'then' expression 'else' expression {
 };
 
 
-case_expression ::= case_head case_body { pin=1 };
+case_expression ::= case_head  case_body { pin=1 };
 case_head ::= 'case' expression (expression_tail)* {pin=1};
 private expression_tail ::= ',' expression {pin=1};
 
-case_body ::= 'of' <<set_offside case_branch+>> {pin=1};
-case_branch ::= (<<on_offside>>) binder (binder_tail)* (case_branch_body | (guard case_branch_body)+);
+case_body ::= 'of'  <<block case_branch>> {pin=1};
+case_branch ::= binder (binder_tail)* (case_branch_body | (guard case_branch_body)+);
 private binder_tail ::= "," binder {pin=1};
 case_branch_body ::= RIGHT_ARROW expr_where {pin=1};
 
@@ -393,7 +393,7 @@ let_block ::= <<block let_binding>>;
 
 
 
-record_update_expression ::= expression record_update;
+record_update_expression ::= expression same_line_or_indented record_update;
 private record_update ::= "{" record_update_or_lable ("," record_update_or_lable)* "}";
 
 private record_update_or_lable ::= label
