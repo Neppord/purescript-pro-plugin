@@ -10,6 +10,10 @@
     elementTypeClass="se.peopleandcode.purescriptpro.PurescriptElementType"
     tokenTypeClass="se.peopleandcode.purescriptpro.PurescriptTokenType"
     tokens=[
+
+             LINE_COMMENT="regexp:(--[^\n]*\n)*--[^\n]*"
+             MULTI_LINE_COMMENT="regexp:\{-([^-{]|-[^}]|\{[^-])*(\{-([^-{]|-[^}]|\{[^-])*-})*([^-{]|-[^}]|\{[^-])*-}"
+
              LEFT_PAREN="("
              RIGHT_PAREN=")"
              LEFT_BRACE="{"
@@ -74,8 +78,6 @@
              STRING="regexp:\"([^\"\\\n]|\\(.|\n))*\""
              INT="regexp:[0-9]+"
              NUMBER="regexp:[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?"
-             LINE_COMMENT="regexp:--[^\n]*\n"
-             MULTI_LINE_COMMENT="regexp:\{-([^-{]|-[^}]|\{[^-])*(\{-([^-{]|-[^}]|\{[^-])*-})*([^-{]|-[^}]|\{[^-])*-}"
            ]
     extends(".*expression")=expression
     extends(".*let_binding")=let_binding

@@ -30,6 +30,8 @@ import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
 EOL=\R
 WHITE_SPACE=\s+
 
+LINE_COMMENT=(--[^\n]*\n)*--[^\n]*
+MULTI_LINE_COMMENT=\{-([^-{]|-[^}]|\{[^-])*(\{-([^-{]|-[^}]|\{[^-])*-})*([^-{]|-[^}]|\{[^-])*-}
 LEFT_ARROW=<-|←
 RIGHT_ARROW=->|→
 LEFT_FAT_ARROW=<=|⇐
@@ -45,8 +47,6 @@ RAW_STRING=\"\"\"~(\"\"\")
 STRING=\"([^\"\\\n]|\\(.|\n))*\"
 INT=[0-9]+
 NUMBER=[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?
-LINE_COMMENT=--[^\n]*\n
-MULTI_LINE_COMMENT=\{-([^-{]|-[^}]|\{[^-])*(\{-([^-{]|-[^}]|\{[^-])*-})*([^-{]|-[^}]|\{[^-])*-}
 
 %%
 <YYINITIAL> {
@@ -102,6 +102,8 @@ MULTI_LINE_COMMENT=\{-([^-{]|-[^}]|\{[^-])*(\{-([^-{]|-[^}]|\{[^-])*-})*([^-{]|-
   "where"                    { return WHERE; }
   "(..)"                     { return SYMBOL_DOT_DOT; }
 
+  {LINE_COMMENT}             { return LINE_COMMENT; }
+  {MULTI_LINE_COMMENT}       { return MULTI_LINE_COMMENT; }
   {LEFT_ARROW}               { return LEFT_ARROW; }
   {RIGHT_ARROW}              { return RIGHT_ARROW; }
   {LEFT_FAT_ARROW}           { return LEFT_FAT_ARROW; }
@@ -117,8 +119,6 @@ MULTI_LINE_COMMENT=\{-([^-{]|-[^}]|\{[^-])*(\{-([^-{]|-[^}]|\{[^-])*-})*([^-{]|-
   {STRING}                   { return STRING; }
   {INT}                      { return INT; }
   {NUMBER}                   { return NUMBER; }
-  {LINE_COMMENT}             { return LINE_COMMENT; }
-  {MULTI_LINE_COMMENT}       { return MULTI_LINE_COMMENT; }
 
 }
 
