@@ -1476,6 +1476,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   // LOWER
   //   | "as"
   //   | "hiding"
+  //   | "kind"
   //   | "role"
   //   | "nominal"
   //   | "representational"
@@ -1487,6 +1488,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     result_ = consumeToken(builder_, LOWER);
     if (!result_) result_ = consumeToken(builder_, AS);
     if (!result_) result_ = consumeToken(builder_, HIDING);
+    if (!result_) result_ = consumeToken(builder_, KIND);
     if (!result_) result_ = consumeToken(builder_, ROLE);
     if (!result_) result_ = consumeToken(builder_, NOMINAL);
     if (!result_) result_ = consumeToken(builder_, REPRESENTATIONAL);
@@ -1533,22 +1535,22 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // value_import_item
-  //      | symbol_import_item
+  // symbol_import_item
   //      | type_import_item
   //      | type_symbol_import_item
   //      | class_import_item
-  //      | kind_import_item
+  //      | kind_import_item
+  //      | value_import_item
   public static boolean import_item(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "import_item")) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_, level_, _COLLAPSE_, IMPORT_ITEM, "<import item>");
-    result_ = value_import_item(builder_, level_ + 1);
-    if (!result_) result_ = symbol_import_item(builder_, level_ + 1);
+    result_ = symbol_import_item(builder_, level_ + 1);
     if (!result_) result_ = type_import_item(builder_, level_ + 1);
     if (!result_) result_ = type_symbol_import_item(builder_, level_ + 1);
     if (!result_) result_ = class_import_item(builder_, level_ + 1);
     if (!result_) result_ = kind_import_item(builder_, level_ + 1);
+    if (!result_) result_ = value_import_item(builder_, level_ + 1);
     exit_section_(builder_, level_, marker_, result_, false, null);
     return result_;
   }

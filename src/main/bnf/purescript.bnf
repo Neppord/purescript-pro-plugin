@@ -117,13 +117,14 @@ imports ::= (<<on_offside>> import_decl)+;
 import_decl ::= "import" module_name ["hiding"] [import_item_list] [alias] ;
 private alias ::= "as" module_name;
 import_item_list ::= "(" import_item ("," import_item)* ")";
-import_item ::= value_import_item
-     | symbol_import_item
+import_item ::=
+     ( symbol_import_item
      | type_import_item
      | type_symbol_import_item
      | class_import_item
      | kind_import_item
-     ;
+     | value_import_item
+     );
 type_symbol_import_item ::= "type" symbol;
 class_import_item ::= "class" proper_name;
 kind_import_item ::= "kind" proper_name;
@@ -461,6 +462,7 @@ identifier
   ::= LOWER
   | "as"
   | "hiding"
+  | "kind"
   | "role"
   | "nominal"
   | "representational"
