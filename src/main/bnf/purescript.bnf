@@ -375,7 +375,7 @@ call_expression ::= expression (same_line_or_indented expr5) ;
 let_expression ::= 'let' let_block 'in' expression {pin=1 pin=3};
 lambda_expression ::= '\\' binder_atom+ RIGHT_ARROW expression;
 do_expression ::=  qualification "do" do_block {pin="do"};
-ado_expression ::=  "ado" do_block 'in' expression {pin=1};
+ado_expression ::=  qualification "ado" do_block 'in' expression {pin="ado"};
 do_block ::= <<block statement>>;
 
 if_expression ::= 'if' expression 'then' expression 'else' expression {

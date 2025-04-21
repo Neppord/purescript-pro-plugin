@@ -3228,7 +3228,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   // 2: BINARY(backtick_expression)
   // 3: PREFIX(minus_expression)
   // 4: POSTFIX(call_expression) POSTFIX(at_expression)
-  // 5: ATOM(if_expression) ATOM(do_expression) ATOM(ado_expression) PREFIX(lambda_expression)
+  // 5: ATOM(if_expression) ATOM(do_expression) PREFIX(ado_expression) PREFIX(lambda_expression)
   //    ATOM(let_expression) ATOM(case_expression)
   // 6: POSTFIX(record_update_expression)
   // 7: POSTFIX(accessor_expression)
@@ -3385,19 +3385,29 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_;
   }
 
-  // "ado" do_block 'in' expression
   public static boolean ado_expression(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "ado_expression")) return false;
-    if (!nextTokenIsSmart(builder_, ADO)) return false;
+    if (!nextTokenIsSmart(builder_, ADO, UPPER)) return false;
     boolean result_, pinned_;
-    Marker marker_ = enter_section_(builder_, level_, _NONE_, ADO_EXPRESSION, null);
-    result_ = consumeTokenSmart(builder_, ADO);
-    pinned_ = result_; // pin = 1
-    result_ = result_ && report_error_(builder_, do_block(builder_, level_ + 1));
-    result_ = pinned_ && report_error_(builder_, consumeToken(builder_, IN)) && result_;
-    result_ = pinned_ && expression(builder_, level_ + 1, -1) && result_;
-    exit_section_(builder_, level_, marker_, result_, pinned_, null);
+    Marker marker_ = enter_section_(builder_, level_, _NONE_, null);
+    result_ = ado_expression_0(builder_, level_ + 1);
+    pinned_ = result_;
+    result_ = pinned_ && expression(builder_, level_, 5);
+    exit_section_(builder_, level_, marker_, ADO_EXPRESSION, result_, pinned_, null);
     return result_ || pinned_;
+  }
+
+  // qualification "ado" do_block 'in'
+  private static boolean ado_expression_0(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "ado_expression_0")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = qualification(builder_, level_ + 1);
+    result_ = result_ && consumeToken(builder_, ADO);
+    result_ = result_ && do_block(builder_, level_ + 1);
+    result_ = result_ && consumeToken(builder_, IN);
+    exit_section_(builder_, marker_, null, result_);
+    return result_;
   }
 
   public static boolean lambda_expression(PsiBuilder builder_, int level_) {

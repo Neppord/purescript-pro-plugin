@@ -28,9 +28,9 @@ public class PurescriptAdoExpressionImpl extends PurescriptExpressionImpl implem
   }
 
   @Override
-  @Nullable
+  @NotNull
   public PurescriptDoBlock getDoBlock() {
-    return findChildByClass(PurescriptDoBlock.class);
+    return findNotNullChildByClass(PurescriptDoBlock.class);
   }
 
   @Override
