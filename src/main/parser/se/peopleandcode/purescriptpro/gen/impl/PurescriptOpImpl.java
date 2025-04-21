@@ -29,6 +29,12 @@ public class PurescriptOpImpl extends ASTWrapperPsiElement implements Purescript
 
   @Override
   @Nullable
+  public PsiElement getLeftFatArrow() {
+    return findChildByType(LEFT_FAT_ARROW);
+  }
+
+  @Override
+  @Nullable
   public PsiElement getOperator() {
     return findChildByType(OPERATOR);
   }

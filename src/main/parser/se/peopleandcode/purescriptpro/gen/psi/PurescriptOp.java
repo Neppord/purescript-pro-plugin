@@ -8,6 +8,9 @@ import com.intellij.psi.PsiElement;
 public interface PurescriptOp extends PsiElement {
 
   @Nullable
+  PsiElement getLeftFatArrow();
+
+  @Nullable
   PsiElement getOperator();
 
 }

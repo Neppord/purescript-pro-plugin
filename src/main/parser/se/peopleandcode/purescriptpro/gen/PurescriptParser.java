@@ -482,7 +482,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // "class" (constraints  "<=")* class_name_and_fun_deps
+  // "class" (constraints LEFT_FAT_ARROW)* class_name_and_fun_deps
   //   ["where" <<block class_member>>]
   public static boolean class_declaration(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "class_declaration")) return false;
@@ -497,7 +497,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_;
   }
 
-  // (constraints  "<=")*
+  // (constraints LEFT_FAT_ARROW)*
   private static boolean class_declaration_1(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "class_declaration_1")) return false;
     while (true) {
@@ -508,7 +508,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return true;
   }
 
-  // constraints  "<="
+  // constraints LEFT_FAT_ARROW
   private static boolean class_declaration_1_0(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "class_declaration_1_0")) return false;
     boolean result_;
@@ -2050,7 +2050,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // OPERATOR | '<=' | '-' | ':'
+  // OPERATOR | LEFT_FAT_ARROW | '-' | ':'
   public static boolean op(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "op")) return false;
     boolean result_;

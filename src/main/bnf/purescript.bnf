@@ -18,7 +18,7 @@
              RIGHT_SQUARE="]"
              LEFT_ARROW="regexp:<-|←"
              RIGHT_ARROW="regexp:->|→"
-             LEFT_FAT_ARROW="<="
+             LEFT_FAT_ARROW="regexp:<=|⇐"
              RIGHT_FAT_ARROW="=>"
              COLON=":"
              DOUBLE_COLON="regexp:::|∷"
@@ -199,7 +199,7 @@ derive_new_type_declaration ::= "derive" "newtype" instance_head;
 derive_declaration ::= "derive" instance_head;
 
 class_declaration ::=
-  "class" (constraints  "<=")* class_name_and_fun_deps
+  "class" (constraints LEFT_FAT_ARROW)* class_name_and_fun_deps
   ["where" <<block class_member>>]
   ;
 class_signature ::= "class" proper_name DOUBLE_COLON type ;
@@ -454,7 +454,7 @@ proper_name ::= UPPER ;
 qualified_proper_name ::= qualification proper_name ;
 qualified_symbol ::=  qualification symbol ;
 qualified_operator ::= qualification op ;
-op ::= (OPERATOR | '<=' | '-' | ':') ;
+op ::= (OPERATOR | LEFT_FAT_ARROW | '-' | ':') ;
 module_name ::= UPPER ("." UPPER)*;
 private string ::= RAW_STRING | STRING;
 private number ::= INT | NUMBER;

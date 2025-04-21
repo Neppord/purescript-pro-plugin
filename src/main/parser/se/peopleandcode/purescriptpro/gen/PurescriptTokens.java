@@ -169,7 +169,7 @@ public interface PurescriptTokens {
   IElementType INT = new PurescriptTokenType("INT");
   IElementType LEFT_ARROW = new PurescriptTokenType("LEFT_ARROW");
   IElementType LEFT_BRACE = new PurescriptTokenType("{");
-  IElementType LEFT_FAT_ARROW = new PurescriptTokenType("<=");
+  IElementType LEFT_FAT_ARROW = new PurescriptTokenType("LEFT_FAT_ARROW");
   IElementType LEFT_PAREN = new PurescriptTokenType("(");
   IElementType LEFT_SQUARE = new PurescriptTokenType("[");
   IElementType LET = new PurescriptTokenType("let");
