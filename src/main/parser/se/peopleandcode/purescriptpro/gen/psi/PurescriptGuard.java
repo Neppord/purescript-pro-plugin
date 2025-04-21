@@ -8,6 +8,9 @@ import com.intellij.psi.PsiElement;
 public interface PurescriptGuard extends PsiElement {
 
   @NotNull
-  List<PurescriptOperatorExpression> getOperatorExpressionList();
+  List<PurescriptBinder> getBinderList();
+
+  @NotNull
+  List<PurescriptExpression> getExpressionList();
 
 }

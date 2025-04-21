@@ -9,6 +9,7 @@ class ExpressionsTest : ParsingTestCase("expressions", "purs", PurescriptParserD
     fun testAccessor() = doTest(true, true)
     fun testAdo() = doTest(true, true)
     fun testBacktick() = doTest(true, true)
+    fun testCase() = doTest(true, true)
     fun testIfThenElse() = doTest(true, true)
     fun testConstructor() = doTest(true, true)
     fun testDataConstructorCall() = doTest(true, true)

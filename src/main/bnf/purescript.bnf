@@ -382,11 +382,21 @@ case_head ::= 'case' expression (expression_tail)* {pin=1};
 private expression_tail ::= ',' expression {pin=1};
 
 case_body ::= 'of'  <<block case_branch>> {pin=1};
-case_branch ::= binder (binder_tail)* (case_branch_body | (guard case_branch_body)+);
+case_branch ::= binder (binder_tail)* guarded_case;
 private binder_tail ::= "," binder {pin=1};
+
+private guarded_case ::=
+  ( case_branch_body
+  | guarded_case_expr+
+  );
+private guarded_case_expr ::= guard case_branch_body;
+
+
 case_branch_body ::= RIGHT_ARROW expr_where {pin=1};
 
-guard ::= "|" operator_expression ("," operator_expression)* {pin=1} ;
+guard ::= "|" pattern_guard ("," pattern_guard)* {pin=1} ;
+private pattern_guard ::= [binder LEFT_ARROW] expression;
+
 
 statement ::= ( let_statement | binder_statement | expression_statement)
 
