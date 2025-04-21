@@ -2528,12 +2528,6 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // <<check_offside>>
-  static boolean recover_block(PsiBuilder builder_, int level_) {
-    return check_offside(builder_, level_ + 1);
-  }
-
-  /* ********************************************************** */
   // 'nominal' | 'representational' | 'phantom'
   static boolean role(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "role")) return false;
