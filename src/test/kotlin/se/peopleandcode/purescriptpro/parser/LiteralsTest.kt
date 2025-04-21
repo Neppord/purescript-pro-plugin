@@ -10,6 +10,7 @@ class LiteralsTest : ParsingTestCase("literals", "purs", PurescriptParserDefinit
     fun testChar() = doTest(true, true)
     fun testLambda() = doTest(true, true)
     fun testArray() = doTest(true, true)
+    fun testNumber() = doTest(true, true)
     fun testRecord() = doTest(true, true)
     fun testString() = doTest(true, true)
     fun testMultipleRawString() = doTest(true, true)
