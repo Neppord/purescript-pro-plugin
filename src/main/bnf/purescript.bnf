@@ -318,26 +318,22 @@ private type_kinded_atom
 hole_type ::= identifier "?";
 private type_var_binding_plain ::= identifier | "(" value_signature")" ;
 private forall ::= "forall" | "∀" ;
-type ::= hinted_type
-  | forall_type
-  | operator_type
-  | arrow_type
-  | negative_int_type
-  | app_type
-  | atom_type
 
-app_type ::=
-  type
-  (same_line_or_indented &(wildcard_type | variable_type | constructor_type | symbol_type | string_type | int_type | hole_type | arrow_symbol_type | "{" | "(" ) )
-  type
-  ;
+type ::= type0 | type1 | type2 | type3 | type4 | type5 | atom_type
+private type0 ::= hinted_type
+private type1 ::= forall_type
+private type2 ::= function_type | constrained_type
+private type3 ::= operator_type
+private type4 ::= negative_int_type
+private type5 ::= app_type
+
+app_type ::= type (same_line_or_indented &atom_expression) type
 hinted_type ::= type type_hint
 forall_type ::= forall type_var_binding+ "." type
-operator_type ::= type (qualified_operator type)+;
-private arrow_type ::= function_type | constrained_type;
-constrained_type ::= type "=>" type;
-function_type ::= type RIGHT_ARROW type;
-negative_int_type ::= '-' INT;
+operator_type ::= type (qualified_operator type)+
+constrained_type ::= type "=>" type
+function_type ::= type RIGHT_ARROW type
+negative_int_type ::= '-' INT
 
 private type_var_binding
     ::= identifier

@@ -3666,8 +3666,8 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   // Operator priority table:
   // 0: POSTFIX(hinted_type)
   // 1: ATOM(forall_type)
-  // 2: N_ARY(operator_type)
-  // 3: BINARY(function_type) BINARY(constrained_type)
+  // 2: BINARY(function_type) BINARY(constrained_type)
+  // 3: N_ARY(operator_type)
   // 4: ATOM(negative_int_type)
   // 5: BINARY(app_type)
   // 6: ATOM(wildcard_type) ATOM(variable_type) ATOM(constructor_type) ATOM(symbol_type)
@@ -3709,20 +3709,20 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
         result_ = true;
         exit_section_(builder_, level_, marker_, HINTED_TYPE, result_, true, null);
       }
-      else if (priority_ < 2 && qualified_operator(builder_, level_ + 1)) {
+      else if (priority_ < 2 && consumeTokenSmart(builder_, RIGHT_ARROW)) {
+        result_ = type(builder_, level_, 2);
+        exit_section_(builder_, level_, marker_, FUNCTION_TYPE, result_, true, null);
+      }
+      else if (priority_ < 2 && consumeTokenSmart(builder_, RIGHT_FAT_ARROW)) {
+        result_ = type(builder_, level_, 2);
+        exit_section_(builder_, level_, marker_, CONSTRAINED_TYPE, result_, true, null);
+      }
+      else if (priority_ < 3 && qualified_operator(builder_, level_ + 1)) {
         while (true) {
-          result_ = report_error_(builder_, type(builder_, level_, 2));
+          result_ = report_error_(builder_, type(builder_, level_, 3));
           if (!qualified_operator(builder_, level_ + 1)) break;
         }
         exit_section_(builder_, level_, marker_, OPERATOR_TYPE, result_, true, null);
-      }
-      else if (priority_ < 3 && consumeTokenSmart(builder_, RIGHT_ARROW)) {
-        result_ = type(builder_, level_, 3);
-        exit_section_(builder_, level_, marker_, FUNCTION_TYPE, result_, true, null);
-      }
-      else if (priority_ < 3 && consumeTokenSmart(builder_, RIGHT_FAT_ARROW)) {
-        result_ = type(builder_, level_, 3);
-        exit_section_(builder_, level_, marker_, CONSTRAINED_TYPE, result_, true, null);
       }
       else if (priority_ < 5 && app_type_0(builder_, level_ + 1)) {
         result_ = type(builder_, level_, 5);
@@ -3776,7 +3776,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_;
   }
 
-  // same_line_or_indented &(wildcard_type | variable_type | constructor_type | symbol_type | string_type | int_type | hole_type | arrow_symbol_type | "{" | "(" )
+  // same_line_or_indented &atom_expression
   private static boolean app_type_0(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "app_type_0")) return false;
     boolean result_;
@@ -3787,30 +3787,13 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_;
   }
 
-  // &(wildcard_type | variable_type | constructor_type | symbol_type | string_type | int_type | hole_type | arrow_symbol_type | "{" | "(" )
+  // &atom_expression
   private static boolean app_type_0_1(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "app_type_0_1")) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_, level_, _AND_);
-    result_ = app_type_0_1_0(builder_, level_ + 1);
+    result_ = expression(builder_, level_ + 1, 7);
     exit_section_(builder_, level_, marker_, result_, false, null);
-    return result_;
-  }
-
-  // wildcard_type | variable_type | constructor_type | symbol_type | string_type | int_type | hole_type | arrow_symbol_type | "{" | "("
-  private static boolean app_type_0_1_0(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "app_type_0_1_0")) return false;
-    boolean result_;
-    result_ = wildcard_type(builder_, level_ + 1);
-    if (!result_) result_ = variable_type(builder_, level_ + 1);
-    if (!result_) result_ = constructor_type(builder_, level_ + 1);
-    if (!result_) result_ = symbol_type(builder_, level_ + 1);
-    if (!result_) result_ = string_type(builder_, level_ + 1);
-    if (!result_) result_ = int_type(builder_, level_ + 1);
-    if (!result_) result_ = hole_type(builder_, level_ + 1);
-    if (!result_) result_ = arrow_symbol_type(builder_, level_ + 1);
-    if (!result_) result_ = consumeTokenSmart(builder_, LEFT_BRACE);
-    if (!result_) result_ = consumeTokenSmart(builder_, LEFT_PAREN);
     return result_;
   }
 
