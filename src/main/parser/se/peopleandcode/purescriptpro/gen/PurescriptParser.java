@@ -134,6 +134,33 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
+  // wildcard
+  //      |   identifier
+  //      |   UPPER
+  //      |   boolean
+  //      |   CHAR
+  //      |   string
+  //      |   number
+  //      |   "["
+  //      |   "{"
+  //      |   "("
+  static boolean bind_statement_lookahead(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "bind_statement_lookahead")) return false;
+    boolean result_;
+    result_ = wildcard(builder_, level_ + 1);
+    if (!result_) result_ = identifier(builder_, level_ + 1);
+    if (!result_) result_ = consumeToken(builder_, UPPER);
+    if (!result_) result_ = boolean_$(builder_, level_ + 1);
+    if (!result_) result_ = consumeToken(builder_, CHAR);
+    if (!result_) result_ = string(builder_, level_ + 1);
+    if (!result_) result_ = number(builder_, level_ + 1);
+    if (!result_) result_ = consumeToken(builder_, LEFT_SQUARE);
+    if (!result_) result_ = consumeToken(builder_, LEFT_BRACE);
+    if (!result_) result_ = consumeToken(builder_, LEFT_PAREN);
+    return result_;
+  }
+
+  /* ********************************************************** */
   // binder2 (binder_operator_tail)*
   public static boolean binder(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "binder")) return false;
@@ -1170,6 +1197,57 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
+  // "if"
+  //   | "do"
+  //   | "ado"
+  //   | "\\"
+  //   | "let"
+  //   | "case"
+  //   | "_"
+  //   | "["
+  //   | "{"
+  //   | "("
+  //   | "-"
+  //   | UPPER
+  //   | SYMBOL
+  //   | "(..)"
+  //   | "true"
+  //   | "false"
+  //   | CHAR
+  //   | RAW_STRING
+  //   | STRING
+  //   | INT
+  //   | NUMBER
+  //   | identifier
+  static boolean expression_statement_lookahead(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "expression_statement_lookahead")) return false;
+    boolean result_;
+    result_ = consumeToken(builder_, IF);
+    if (!result_) result_ = consumeToken(builder_, DO);
+    if (!result_) result_ = consumeToken(builder_, ADO);
+    if (!result_) result_ = consumeToken(builder_, BACKSLASH);
+    if (!result_) result_ = consumeToken(builder_, LET);
+    if (!result_) result_ = consumeToken(builder_, CASE);
+    if (!result_) result_ = consumeToken(builder_, UNDERSCORE);
+    if (!result_) result_ = consumeToken(builder_, LEFT_SQUARE);
+    if (!result_) result_ = consumeToken(builder_, LEFT_BRACE);
+    if (!result_) result_ = consumeToken(builder_, LEFT_PAREN);
+    if (!result_) result_ = consumeToken(builder_, MINUS);
+    if (!result_) result_ = consumeToken(builder_, UPPER);
+    if (!result_) result_ = consumeToken(builder_, SYMBOL);
+    if (!result_) result_ = consumeToken(builder_, SYMBOL_DOT_DOT);
+    if (!result_) result_ = consumeToken(builder_, TRUE);
+    if (!result_) result_ = consumeToken(builder_, FALSE);
+    if (!result_) result_ = consumeToken(builder_, CHAR);
+    if (!result_) result_ = consumeToken(builder_, RAW_STRING);
+    if (!result_) result_ = consumeToken(builder_, STRING);
+    if (!result_) result_ = consumeToken(builder_, INT);
+    if (!result_) result_ = consumeToken(builder_, NUMBER);
+    if (!result_) result_ = identifier(builder_, level_ + 1);
+    return result_;
+  }
+
+  /* ********************************************************** */
   // ',' expression
   static boolean expression_tail(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "expression_tail")) return false;
@@ -1793,6 +1871,12 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     result_ = block(builder_, level_ + 1, PurescriptParser::let_binding);
     exit_section_(builder_, level_, marker_, result_, false, null);
     return result_;
+  }
+
+  /* ********************************************************** */
+  // "let"
+  static boolean let_statement_lookahead(PsiBuilder builder_, int level_) {
+    return consumeToken(builder_, LET);
   }
 
   /* ********************************************************** */
@@ -2656,15 +2740,15 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // "let"
-  //   | binder_atom
-  //   | expression_statement
+  // let_statement_lookahead
+  //   | bind_statement_lookahead
+  //   | expression_statement_lookahead
   static boolean statement_lookahead(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "statement_lookahead")) return false;
     boolean result_;
-    result_ = consumeToken(builder_, LET);
-    if (!result_) result_ = binder_atom(builder_, level_ + 1);
-    if (!result_) result_ = expression_statement(builder_, level_ + 1);
+    result_ = let_statement_lookahead(builder_, level_ + 1);
+    if (!result_) result_ = bind_statement_lookahead(builder_, level_ + 1);
+    if (!result_) result_ = expression_statement_lookahead(builder_, level_ + 1);
     return result_;
   }
 
