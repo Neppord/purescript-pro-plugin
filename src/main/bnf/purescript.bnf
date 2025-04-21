@@ -293,7 +293,10 @@ private atom_type
   | hole_type
   | arrow_symbol_type
   | record_type
-  | type_with_parenthesis
+  | empty_type
+  | row_type
+  | parenthesis_type
+  | kinded_type
   ;
 
 
@@ -305,7 +308,6 @@ string_type ::= string;
 int_type ::= INT;
 arrow_symbol_type ::= SYMBOL_ARR;
 record_type ::= "{" row "}";
-private type_with_parenthesis ::= empty_type | row_type | parenthesis_type | kinded_type;
 empty_type ::= "(" ")";
 parenthesis_type ::= "(" type ")";
 row_type ::= "(" row ")";
@@ -518,6 +520,7 @@ private label ::=
     | 'true'
     | 'type'
     | 'where'
+    | 'kind'
     )
     ;
 type_hint ::= DOUBLE_COLON type { pin=1 };

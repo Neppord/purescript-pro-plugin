@@ -1800,7 +1800,8 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   //     | 'then'
   //     | 'true'
   //     | 'type'
-  //     | 'where'
+  //     | 'where'
+  //     | 'kind'
   static boolean label(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "label")) return false;
     boolean result_;
@@ -1838,6 +1839,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     if (!result_) result_ = consumeToken(builder_, TRUE);
     if (!result_) result_ = consumeToken(builder_, TYPE_);
     if (!result_) result_ = consumeToken(builder_, WHERE);
+    if (!result_) result_ = consumeToken(builder_, KIND);
     return result_;
   }
 
