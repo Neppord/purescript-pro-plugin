@@ -177,6 +177,7 @@ public interface PurescriptTokens {
   IElementType LOWER = new PurescriptTokenType("LOWER");
   IElementType MINUS = new PurescriptTokenType("-");
   IElementType MODULE = new PurescriptTokenType("module");
+  IElementType MULTI_LINE_COMMENT = new PurescriptTokenType("MULTI_LINE_COMMENT");
   IElementType NEWTYPE = new PurescriptTokenType("newtype");
   IElementType NOMINAL = new PurescriptTokenType("nominal");
   IElementType NUMBER = new PurescriptTokenType("NUMBER");

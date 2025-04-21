@@ -1,0 +1,7 @@
+module ('module')
+WHITE_SPACE (' ')
+UPPER ('SimpleMultiline')
+WHITE_SPACE (' ')
+where ('where')
+WHITE_SPACE ('\n\n')
+MULTI_LINE_COMMENT ('{- one line -}\n{-\n  three lines\n-}')

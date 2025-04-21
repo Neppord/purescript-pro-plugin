@@ -1,0 +1,7 @@
+module ('module')
+WHITE_SPACE (' ')
+UPPER ('NestedMultiline')
+WHITE_SPACE (' ')
+where ('where')
+WHITE_SPACE ('\n\n')
+MULTI_LINE_COMMENT ('{- outer left {- inner -} outer right -}')

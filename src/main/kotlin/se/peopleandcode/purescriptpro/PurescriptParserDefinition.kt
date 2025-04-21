@@ -18,7 +18,8 @@ class PurescriptParserDefinition: ParserDefinition {
     override fun createParser(project: Project?): PsiParser = PurescriptParser()
     override fun getFileNodeType(): IFileElementType = PurescriptIFileElement
     override fun getCommentTokens(): TokenSet = TokenSet.create(
-        PurescriptTokens.LINE_COMMENT
+        PurescriptTokens.LINE_COMMENT,
+        PurescriptTokens.MULTI_LINE_COMMENT
     )
     override fun getStringLiteralElements(): TokenSet = TokenSet.EMPTY
     override fun createElement(node: ASTNode?): PsiElement = PurescriptTokens.Factory.createElement(node)
