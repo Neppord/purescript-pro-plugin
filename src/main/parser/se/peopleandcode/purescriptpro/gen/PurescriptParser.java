@@ -795,7 +795,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // 'data' proper_name type_var_binding_plain* ["=" data_ctor ("|" data_ctor )*]
+  // 'data' proper_name (same_line_or_indented type_var_binding_plain)* ["=" data_ctor ("|" data_ctor )*]
   public static boolean data_declaration(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "data_declaration")) return false;
     if (!nextTokenIs(builder_, DATA)) return false;
@@ -810,15 +810,26 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_ || pinned_;
   }
 
-  // type_var_binding_plain*
+  // (same_line_or_indented type_var_binding_plain)*
   private static boolean data_declaration_2(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "data_declaration_2")) return false;
     while (true) {
       int pos_ = current_position_(builder_);
-      if (!type_var_binding_plain(builder_, level_ + 1)) break;
+      if (!data_declaration_2_0(builder_, level_ + 1)) break;
       if (!empty_element_parsed_guard_(builder_, "data_declaration_2", pos_)) break;
     }
     return true;
+  }
+
+  // same_line_or_indented type_var_binding_plain
+  private static boolean data_declaration_2_0(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "data_declaration_2_0")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = same_line_or_indented(builder_, level_ + 1);
+    result_ = result_ && type_var_binding_plain(builder_, level_ + 1);
+    exit_section_(builder_, marker_, null, result_);
+    return result_;
   }
 
   // ["=" data_ctor ("|" data_ctor )*]

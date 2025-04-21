@@ -208,7 +208,7 @@ class_signature ::= "class" proper_name DOUBLE_COLON type ;
 
 
 data_declaration ::=
-  'data' proper_name type_var_binding_plain* ["=" data_ctor ("|" data_ctor )*]
+  'data' proper_name (same_line_or_indented type_var_binding_plain)* ["=" data_ctor ("|" data_ctor )*]
   {pin=1}
   ;
 type_declaration ::=
