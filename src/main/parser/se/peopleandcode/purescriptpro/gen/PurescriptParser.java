@@ -1665,7 +1665,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // "instance" [identifier DOUBLE_COLON] [constraints "=>"] instance_name instance_arguments
+  // "instance" [identifier DOUBLE_COLON] [constraints RIGHT_FAT_ARROW] instance_name instance_arguments
   public static boolean instance_head(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "instance_head")) return false;
     if (!nextTokenIs(builder_, INSTANCE_)) return false;
@@ -1699,14 +1699,14 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_;
   }
 
-  // [constraints "=>"]
+  // [constraints RIGHT_FAT_ARROW]
   private static boolean instance_head_2(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "instance_head_2")) return false;
     instance_head_2_0(builder_, level_ + 1);
     return true;
   }
 
-  // constraints "=>"
+  // constraints RIGHT_FAT_ARROW
   private static boolean instance_head_2_0(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "instance_head_2_0")) return false;
     boolean result_;

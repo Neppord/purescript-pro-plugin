@@ -10,4 +10,7 @@ public interface PurescriptConstrainedType extends PurescriptType {
   @NotNull
   List<PurescriptType> getTypeList();
 
+  @NotNull
+  PsiElement getRightFatArrow();
+
 }

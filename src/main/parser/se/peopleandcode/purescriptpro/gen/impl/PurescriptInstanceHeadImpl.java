@@ -57,4 +57,10 @@ public class PurescriptInstanceHeadImpl extends ASTWrapperPsiElement implements 
     return findChildByType(DOUBLE_COLON);
   }
 
+  @Override
+  @Nullable
+  public PsiElement getRightFatArrow() {
+    return findChildByType(RIGHT_FAT_ARROW);
+  }
+
 }

@@ -28,7 +28,7 @@ PurescriptIFileElement
                 PurescriptIdentifierImpl(IDENTIFIER)
                   PsiElement(LOWER)('a')
           PsiWhiteSpace(' ')
-          PsiElement(=>)('=>')
+          PsiElement(RIGHT_FAT_ARROW)('=>')
           PsiWhiteSpace(' ')
           PurescriptInstanceNameImpl(INSTANCE_NAME)
             PurescriptQualifiedProperNameImpl(QUALIFIED_PROPER_NAME)

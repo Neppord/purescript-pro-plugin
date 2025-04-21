@@ -19,7 +19,7 @@
              LEFT_ARROW="regexp:<-|←"
              RIGHT_ARROW="regexp:->|→"
              LEFT_FAT_ARROW="regexp:<=|⇐"
-             RIGHT_FAT_ARROW="=>"
+             RIGHT_FAT_ARROW="regexp:=>|⇒"
              COLON=":"
              DOUBLE_COLON="regexp:::|∷"
              EQUALS="="
@@ -261,7 +261,7 @@ wildcard ::= "_";
 private record_item_binder ::= label [('=' | ':') possibly_typed_binder] ;
 
 instance_declaration ::= instance_head [instance_body];
-instance_head ::= "instance" [identifier DOUBLE_COLON] [constraints "=>"] instance_name instance_arguments  { pin=1 };
+instance_head ::= "instance" [identifier DOUBLE_COLON] [constraints RIGHT_FAT_ARROW] instance_name instance_arguments  { pin=1 };
 constraints ::= constraint | "(" constraint ("," constraint)* ")"
 constraint ::= qualified_proper_name atom_type* | "(" constraint ")"
 instance_name ::= qualified_proper_name;
@@ -331,7 +331,7 @@ app_type ::= type (same_line_or_indented atom_type)
 hinted_type ::= type type_hint
 forall_type ::= forall type_var_binding+ "." type
 operator_type ::= type (qualified_operator type)+
-constrained_type ::= type "=>" type
+constrained_type ::= type RIGHT_FAT_ARROW type
 function_type ::= type RIGHT_ARROW type
 negative_int_type ::= '-' INT
 

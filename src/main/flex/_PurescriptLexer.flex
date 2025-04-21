@@ -33,6 +33,7 @@ WHITE_SPACE=\s+
 LEFT_ARROW=<-|←
 RIGHT_ARROW=->|→
 LEFT_FAT_ARROW=<=|⇐
+RIGHT_FAT_ARROW==>|⇒
 DOUBLE_COLON=::|∷
 SYMBOL_ARR=\((->|→)\)
 LOWER=[\p{Ll}_][\p{L}\p{M}\p{N}_']*
@@ -57,7 +58,6 @@ MULTI_LINE_COMMENT=\{-[\s\S]*?(\{-[\s\S]*?-}[\s\S]*?)*-}
   "}"                        { return RIGHT_BRACE; }
   "["                        { return LEFT_SQUARE; }
   "]"                        { return RIGHT_SQUARE; }
-  "=>"                       { return RIGHT_FAT_ARROW; }
   ":"                        { return COLON; }
   "="                        { return EQUALS; }
   "|"                        { return PIPE; }
@@ -65,7 +65,7 @@ MULTI_LINE_COMMENT=\{-[\s\S]*?(\{-[\s\S]*?-}[\s\S]*?)*-}
   "."                        { return DOT; }
   ","                        { return COMMA; }
   "_"                        { return UNDERSCORE; }
-  "\\"                     { return BACKSLASH; }
+  "\\"                       { return BACKSLASH; }
   "-"                        { return MINUS; }
   "@"                        { return AT; }
   "ado"                      { return ADO; }
@@ -105,6 +105,7 @@ MULTI_LINE_COMMENT=\{-[\s\S]*?(\{-[\s\S]*?-}[\s\S]*?)*-}
   {LEFT_ARROW}               { return LEFT_ARROW; }
   {RIGHT_ARROW}              { return RIGHT_ARROW; }
   {LEFT_FAT_ARROW}           { return LEFT_FAT_ARROW; }
+  {RIGHT_FAT_ARROW}          { return RIGHT_FAT_ARROW; }
   {DOUBLE_COLON}             { return DOUBLE_COLON; }
   {SYMBOL_ARR}               { return SYMBOL_ARR; }
   {LOWER}                    { return LOWER; }

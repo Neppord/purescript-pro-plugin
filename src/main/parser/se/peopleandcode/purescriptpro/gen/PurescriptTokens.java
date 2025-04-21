@@ -189,7 +189,7 @@ public interface PurescriptTokens {
   IElementType REPRESENTATIONAL = new PurescriptTokenType("representational");
   IElementType RIGHT_ARROW = new PurescriptTokenType("RIGHT_ARROW");
   IElementType RIGHT_BRACE = new PurescriptTokenType("}");
-  IElementType RIGHT_FAT_ARROW = new PurescriptTokenType("=>");
+  IElementType RIGHT_FAT_ARROW = new PurescriptTokenType("RIGHT_FAT_ARROW");
   IElementType RIGHT_PAREN = new PurescriptTokenType(")");
   IElementType RIGHT_SQUARE = new PurescriptTokenType("]");
   IElementType ROLE = new PurescriptTokenType("role");

@@ -22,4 +22,7 @@ public interface PurescriptInstanceHead extends PsiElement {
   @Nullable
   PsiElement getDoubleColon();
 
+  @Nullable
+  PsiElement getRightFatArrow();
+
 }

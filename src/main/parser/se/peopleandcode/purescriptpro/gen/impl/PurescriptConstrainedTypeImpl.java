@@ -33,4 +33,10 @@ public class PurescriptConstrainedTypeImpl extends PurescriptTypeImpl implements
     return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptType.class);
   }
 
+  @Override
+  @NotNull
+  public PsiElement getRightFatArrow() {
+    return findNotNullChildByType(RIGHT_FAT_ARROW);
+  }
+
 }
