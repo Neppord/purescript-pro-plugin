@@ -8,5 +8,6 @@ import se.peopleandcode.purescriptpro.PurescriptParserDefinition
 class InstanceTest : ParsingTestCase("instance", "purs", PurescriptParserDefinition()) {
     fun testInstance() = doTest(true, true)
     fun testInstanceWithWhere() = doTest(true, true)
+    fun testWithElse() = doTest(true, true)
     override fun getTestDataPath() = "src/test/testData"
 }

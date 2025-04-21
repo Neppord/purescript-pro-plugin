@@ -133,9 +133,7 @@ all_constructors ::= "(..)";
 no_constructors ::= "(" ")";
 
 
-
-
-declarations ::= (<<on_offside>> declaration ["else"])*;
+declarations ::= (<<on_offside>> ["else"] declaration )*;
 declaration
     ::= data_declaration
     | declarations_class
