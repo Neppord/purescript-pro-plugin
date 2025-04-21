@@ -56,6 +56,7 @@ public interface PurescriptTokens {
   IElementType FORALL_TYPE = new PurescriptElementType("FORALL_TYPE");
   IElementType FOREIGN_IMPORT_DATA_DECLARATION = new PurescriptElementType("FOREIGN_IMPORT_DATA_DECLARATION");
   IElementType FOREIGN_IMPORT_DECLARATION = new PurescriptElementType("FOREIGN_IMPORT_DECLARATION");
+  IElementType FOREIGN_IMPORT_KIND_DECLARATION = new PurescriptElementType("FOREIGN_IMPORT_KIND_DECLARATION");
   IElementType FUNCTION_TYPE = new PurescriptElementType("FUNCTION_TYPE");
   IElementType GUARD = new PurescriptElementType("GUARD");
   IElementType GUARDED_DECL = new PurescriptElementType("GUARDED_DECL");
@@ -339,6 +340,9 @@ public interface PurescriptTokens {
       }
       else if (type == FOREIGN_IMPORT_DECLARATION) {
         return new PurescriptForeignImportDeclarationImpl(node);
+      }
+      else if (type == FOREIGN_IMPORT_KIND_DECLARATION) {
+        return new PurescriptForeignImportKindDeclarationImpl(node);
       }
       else if (type == FUNCTION_TYPE) {
         return new PurescriptFunctionTypeImpl(node);

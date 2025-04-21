@@ -149,11 +149,16 @@ declaration ::=
     | value_signature_declaration
     | value_declaration
     | fixity_declaration
-    | foreign_import_declaration
-    | foreign_import_data_declaration
+    | declaration_foreign
     | declaration_type
     )
     ;
+private declaration_foreign ::= &"foreign"
+  ( foreign_import_declaration
+  | foreign_import_data_declaration
+  | foreign_import_kind_declaration
+  ) {pin=1};
+
 
 private declaration_class ::= &"class"
     ( class_signature_declaration
@@ -193,6 +198,7 @@ fixity ::=
 type_signature_declaration ::= "type" proper_name type_hint;
 newtype_signature_declaration ::= "newtype" proper_name type_hint;
 foreign_import_data_declaration ::= "foreign" "import" "data" proper_name type_hint;
+foreign_import_kind_declaration ::= "foreign" "import" "kind" proper_name;
 foreign_import_declaration ::= "foreign" "import" value_signature;
 value_signature_declaration ::= value_signature;
 newtype_declaration ::= "newtype" proper_name type_var_binding_plain* newtype_body ;
