@@ -70,7 +70,7 @@
              SYMBOL="regexp:\([:!#$%&*+./<=>?@\\\^|\-~\p{S}]+\)"
              OPERATOR="regexp:[:!#$%&*+./<=>?@\\\^|\-~\p{S}]+"
              CHAR="regexp:'([^'\\\n]|\\['\"\\bnrtf]|\\x[0-9a-fA-F]{2}|\\u[0-9a-fA-F]{4})'"
-             RAW_STRING="regexp:\"\"\"[\s\S]*?\"\"\""
+             RAW_STRING="regexp:\"\"\"~(\"\"\")"
              STRING="regexp:\"([^\"\\\n]|\\.)*\""
              INT="regexp:[0-9]+"
              NUMBER="regexp:[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?"
