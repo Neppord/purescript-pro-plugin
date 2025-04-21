@@ -11,6 +11,7 @@ class LiteralsTest : ParsingTestCase("literals", "purs", PurescriptParserDefinit
     fun testLambda() = doTest(true, true)
     fun testArray() = doTest(true, true)
     fun testRecord() = doTest(true, true)
+    fun testString() = doTest(true, true)
     fun testMultipleRawString() = doTest(true, true)
     override fun getTestDataPath() = "src/test/testData"
 }
