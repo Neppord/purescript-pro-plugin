@@ -39,6 +39,7 @@
              AS="as"
              CASE="case"
              CLASS="class"
+             KIND="kind"
              DATA="data"
              DERIVE="derive"
              DO="do"
@@ -121,9 +122,11 @@ import_item ::= value_import_item
      | type_import_item
      | type_symbol_import_item
      | class_import_item
+     | kind_import_item
      ;
 type_symbol_import_item ::= "type" symbol;
 class_import_item ::= "class" proper_name;
+kind_import_item ::= "kind" proper_name;
 type_import_item ::= proper_name [constructors];
 symbol_import_item ::= symbol;
 value_import_item ::= identifier;

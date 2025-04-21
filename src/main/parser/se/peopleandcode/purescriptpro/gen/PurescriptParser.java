@@ -39,10 +39,10 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     create_token_set_(ALL_CONSTRUCTORS, CONSTRUCTORS, NO_CONSTRUCTORS, SOME_CONSTRUCTORS),
     create_token_set_(LET_BINDING, NAKED_BINDER_LET_BINDING, VALUE_DECLARATION_LET_BINDING, VALUE_SIGNATURE_LET_BINDING),
     create_token_set_(BINDER_STATEMENT, EXPRESSION_STATEMENT, LET_STATEMENT, STATEMENT),
-    create_token_set_(CLASS_IMPORT_ITEM, IMPORT_ITEM, SYMBOL_IMPORT_ITEM, TYPE_IMPORT_ITEM,
-      TYPE_SYMBOL_IMPORT_ITEM, VALUE_IMPORT_ITEM),
     create_token_set_(CLASS_EXPORT_ITEM, EXPORT_ITEM, MODULE_EXPORT_ITEM, SYMBOL_EXPORT_ITEM,
       TYPE_EXPORT_ITEM, TYPE_SYMBOL_EXPORT_ITEM, VALUE_EXPORT_ITEM),
+    create_token_set_(CLASS_IMPORT_ITEM, IMPORT_ITEM, KIND_IMPORT_ITEM, SYMBOL_IMPORT_ITEM,
+      TYPE_IMPORT_ITEM, TYPE_SYMBOL_IMPORT_ITEM, VALUE_IMPORT_ITEM),
     create_token_set_(CLASS_DECLARATION, CLASS_SIGNATURE_DECLARATION, DATA_DECLARATION, DATA_SIGNATURE_DECLARATION,
       DECLARATION, DERIVE_DECLARATION, DERIVE_NEW_TYPE_DECLARATION, FIXITY_DECLARATION,
       FOREIGN_IMPORT_DATA_DECLARATION, FOREIGN_IMPORT_DECLARATION, INSTANCE_DECLARATION, NEWTYPE_DECLARATION,
@@ -1537,7 +1537,8 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   //      | symbol_import_item
   //      | type_import_item
   //      | type_symbol_import_item
-  //      | class_import_item
+  //      | class_import_item
+  //      | kind_import_item
   public static boolean import_item(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "import_item")) return false;
     boolean result_;
@@ -1547,6 +1548,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     if (!result_) result_ = type_import_item(builder_, level_ + 1);
     if (!result_) result_ = type_symbol_import_item(builder_, level_ + 1);
     if (!result_) result_ = class_import_item(builder_, level_ + 1);
+    if (!result_) result_ = kind_import_item(builder_, level_ + 1);
     exit_section_(builder_, level_, marker_, result_, false, null);
     return result_;
   }
@@ -1746,6 +1748,19 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     Marker marker_ = enter_section_(builder_);
     result_ = qualified_proper_name(builder_, level_ + 1);
     exit_section_(builder_, marker_, INSTANCE_NAME, result_);
+    return result_;
+  }
+
+  /* ********************************************************** */
+  // "kind" proper_name
+  public static boolean kind_import_item(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "kind_import_item")) return false;
+    if (!nextTokenIs(builder_, KIND)) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = consumeToken(builder_, KIND);
+    result_ = result_ && proper_name(builder_, level_ + 1);
+    exit_section_(builder_, marker_, KIND_IMPORT_ITEM, result_);
     return result_;
   }
 

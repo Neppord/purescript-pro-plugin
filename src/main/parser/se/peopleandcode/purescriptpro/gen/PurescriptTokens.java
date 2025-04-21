@@ -76,6 +76,7 @@ public interface PurescriptTokens {
   IElementType INSTANCE_NAME = new PurescriptElementType("INSTANCE_NAME");
   IElementType INT_TYPE = new PurescriptElementType("INT_TYPE");
   IElementType KINDED_TYPE = new PurescriptElementType("KINDED_TYPE");
+  IElementType KIND_IMPORT_ITEM = new PurescriptElementType("KIND_IMPORT_ITEM");
   IElementType LAMBDA_EXPRESSION = new PurescriptElementType("LAMBDA_EXPRESSION");
   IElementType LET_BINDING = new PurescriptElementType("LET_BINDING");
   IElementType LET_BLOCK = new PurescriptElementType("LET_BLOCK");
@@ -168,6 +169,7 @@ public interface PurescriptTokens {
   IElementType INFIXR = new PurescriptTokenType("infixr");
   IElementType INSTANCE_ = new PurescriptTokenType("instance");
   IElementType INT = new PurescriptTokenType("INT");
+  IElementType KIND = new PurescriptTokenType("kind");
   IElementType LEFT_ARROW = new PurescriptTokenType("LEFT_ARROW");
   IElementType LEFT_BRACE = new PurescriptTokenType("{");
   IElementType LEFT_FAT_ARROW = new PurescriptTokenType("LEFT_FAT_ARROW");
@@ -394,6 +396,9 @@ public interface PurescriptTokens {
       }
       else if (type == KINDED_TYPE) {
         return new PurescriptKindedTypeImpl(node);
+      }
+      else if (type == KIND_IMPORT_ITEM) {
+        return new PurescriptKindImportItemImpl(node);
       }
       else if (type == LAMBDA_EXPRESSION) {
         return new PurescriptLambdaExpressionImpl(node);

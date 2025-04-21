@@ -72,6 +72,7 @@ NUMBER=[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?
   "as"                       { return AS; }
   "case"                     { return CASE; }
   "class"                    { return CLASS; }
+  "kind"                     { return KIND; }
   "data"                     { return DATA; }
   "derive"                   { return DERIVE; }
   "do"                       { return DO; }

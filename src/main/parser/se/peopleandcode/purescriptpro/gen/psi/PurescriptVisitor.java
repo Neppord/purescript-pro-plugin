@@ -267,6 +267,10 @@ public class PurescriptVisitor extends PsiElementVisitor {
     visitType(o);
   }
 
+  public void visitKindImportItem(@NotNull PurescriptKindImportItem o) {
+    visitImportItem(o);
+  }
+
   public void visitKindedType(@NotNull PurescriptKindedType o) {
     visitType(o);
   }
