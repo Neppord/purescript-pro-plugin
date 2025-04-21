@@ -279,8 +279,8 @@ instance_arguments ::= (same_line_or_indented atom_type)*;
 instance_body ::= "where" <<block instance_binding>> { pin=1 };
 private instance_binding ::= value_signature | value_declaration;
 private class_member ::= value_signature;
-private class_name_and_fun_deps ::= proper_name type_var_binding_plain* ["|" fundep ( "," fundep)*];
-private fundep ::= identifier* RIGHT_ARROW identifier+
+private class_name_and_fun_deps ::= proper_name (same_line_or_indented type_var_binding_plain)* ["|" fundep ( "," fundep)*];
+private fundep ::= identifier* RIGHT_ARROW (same_line_or_indented identifier)+
 
 private data_ctor ::= proper_name (same_line_or_indented atom_type)*;
 private atom_type

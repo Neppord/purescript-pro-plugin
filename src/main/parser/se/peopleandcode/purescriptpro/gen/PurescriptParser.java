@@ -512,7 +512,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // proper_name type_var_binding_plain* ["|" fundep ( "," fundep)*]
+  // proper_name (same_line_or_indented type_var_binding_plain)* ["|" fundep ( "," fundep)*]
   static boolean class_name_and_fun_deps(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "class_name_and_fun_deps")) return false;
     if (!nextTokenIs(builder_, UPPER)) return false;
@@ -525,15 +525,26 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_;
   }
 
-  // type_var_binding_plain*
+  // (same_line_or_indented type_var_binding_plain)*
   private static boolean class_name_and_fun_deps_1(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "class_name_and_fun_deps_1")) return false;
     while (true) {
       int pos_ = current_position_(builder_);
-      if (!type_var_binding_plain(builder_, level_ + 1)) break;
+      if (!class_name_and_fun_deps_1_0(builder_, level_ + 1)) break;
       if (!empty_element_parsed_guard_(builder_, "class_name_and_fun_deps_1", pos_)) break;
     }
     return true;
+  }
+
+  // same_line_or_indented type_var_binding_plain
+  private static boolean class_name_and_fun_deps_1_0(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "class_name_and_fun_deps_1_0")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = same_line_or_indented(builder_, level_ + 1);
+    result_ = result_ && type_var_binding_plain(builder_, level_ + 1);
+    exit_section_(builder_, marker_, null, result_);
+    return result_;
   }
 
   // ["|" fundep ( "," fundep)*]
@@ -1312,7 +1323,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // identifier* RIGHT_ARROW identifier+
+  // identifier* RIGHT_ARROW (same_line_or_indented identifier)+
   static boolean fundep(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "fundep")) return false;
     boolean result_;
@@ -1335,17 +1346,28 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return true;
   }
 
-  // identifier+
+  // (same_line_or_indented identifier)+
   private static boolean fundep_2(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "fundep_2")) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_);
-    result_ = identifier(builder_, level_ + 1);
+    result_ = fundep_2_0(builder_, level_ + 1);
     while (result_) {
       int pos_ = current_position_(builder_);
-      if (!identifier(builder_, level_ + 1)) break;
+      if (!fundep_2_0(builder_, level_ + 1)) break;
       if (!empty_element_parsed_guard_(builder_, "fundep_2", pos_)) break;
     }
+    exit_section_(builder_, marker_, null, result_);
+    return result_;
+  }
+
+  // same_line_or_indented identifier
+  private static boolean fundep_2_0(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "fundep_2_0")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = same_line_or_indented(builder_, level_ + 1);
+    result_ = result_ && identifier(builder_, level_ + 1);
     exit_section_(builder_, marker_, null, result_);
     return result_;
   }
