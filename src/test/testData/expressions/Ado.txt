@@ -25,7 +25,7 @@ PurescriptIFileElement
                   PurescriptIdentifierImpl(IDENTIFIER)
                     PsiElement(LOWER)('x')
                 PsiWhiteSpace(' ')
-                PsiElement(<-)('<-')
+                PsiElement(LEFT_ARROW)('<-')
                 PsiWhiteSpace(' ')
                 PurescriptArrayExpressionImpl(ARRAY_EXPRESSION)
                   PsiElement([)('[')

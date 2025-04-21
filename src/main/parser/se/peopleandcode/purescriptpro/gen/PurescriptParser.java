@@ -287,7 +287,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // possibly_typed_binder "<-" expression
+  // possibly_typed_binder LEFT_ARROW expression
   public static boolean binder_statement(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "binder_statement")) return false;
     boolean result_, pinned_;

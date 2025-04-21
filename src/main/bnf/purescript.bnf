@@ -16,7 +16,7 @@
              RIGHT_BRACE="}"
              LEFT_SQUARE="["
              RIGHT_SQUARE="]"
-             LEFT_ARROW="<-"
+             LEFT_ARROW="regexp:<-|←"
              RIGHT_ARROW="regexp:->|→"
              LEFT_FAT_ARROW="<="
              RIGHT_FAT_ARROW="=>"
@@ -386,7 +386,7 @@ guard ::= "|" operator_expression ("," operator_expression)* {pin=1} ;
 
 statement ::= ( let_statement | binder_statement | expression_statement)
 
-binder_statement ::= possibly_typed_binder "<-" expression {pin=2};
+binder_statement ::= possibly_typed_binder LEFT_ARROW expression {pin=2};
 expression_statement ::= expression;
 let_statement ::= "let" let_block { pin=1 };
 let_block ::= <<block let_binding>>;

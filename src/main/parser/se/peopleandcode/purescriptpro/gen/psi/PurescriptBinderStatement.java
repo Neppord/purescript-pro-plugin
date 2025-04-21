@@ -19,4 +19,7 @@ public interface PurescriptBinderStatement extends PurescriptStatement {
   @Nullable
   PsiElement getDoubleColon();
 
+  @NotNull
+  PsiElement getLeftArrow();
+
 }

@@ -167,7 +167,7 @@ public interface PurescriptTokens {
   IElementType INFIXR = new PurescriptTokenType("infixr");
   IElementType INSTANCE_ = new PurescriptTokenType("instance");
   IElementType INT = new PurescriptTokenType("INT");
-  IElementType LEFT_ARROW = new PurescriptTokenType("<-");
+  IElementType LEFT_ARROW = new PurescriptTokenType("LEFT_ARROW");
   IElementType LEFT_BRACE = new PurescriptTokenType("{");
   IElementType LEFT_FAT_ARROW = new PurescriptTokenType("<=");
   IElementType LEFT_PAREN = new PurescriptTokenType("(");

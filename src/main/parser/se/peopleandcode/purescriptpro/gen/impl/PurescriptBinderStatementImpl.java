@@ -51,4 +51,10 @@ public class PurescriptBinderStatementImpl extends PurescriptStatementImpl imple
     return findChildByType(DOUBLE_COLON);
   }
 
+  @Override
+  @NotNull
+  public PsiElement getLeftArrow() {
+    return findNotNullChildByType(LEFT_ARROW);
+  }
+
 }
