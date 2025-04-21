@@ -364,7 +364,7 @@ call_expression ::= expression (same_line_or_indented expr5) ;
 
 let_expression ::= 'let' let_block 'in' expression {pin=1 pin=3};
 lambda_expression ::= '\\' binder_atom+ RIGHT_ARROW expression;
-do_expression ::= "do" do_block {pin=1};
+do_expression ::=  qualification "do" do_block {pin="do"};
 ado_expression ::=  "ado" do_block 'in' expression {pin=1};
 do_block ::= <<block statement>>;
 
@@ -449,13 +449,13 @@ identifier
   | "representational"
   | "phantom"
   ;
-qualified_identifier_expression ::= (qualifier)* identifier
-private qualifier ::= UPPER "." {pin=2};
+qualified_identifier_expression ::= qualification identifier
+private qualification ::= [(UPPER "." )+];
 private symbol ::= SYMBOL | "(..)" ;
 proper_name ::= UPPER ;
-qualified_proper_name ::= (qualifier)* proper_name ;
-qualified_symbol ::=  (qualifier )* symbol ;
-qualified_operator ::= (qualifier )* op ;
+qualified_proper_name ::= qualification proper_name ;
+qualified_symbol ::=  qualification symbol ;
+qualified_operator ::= qualification op ;
 op ::= (OPERATOR | '<=' | '-' | ':') ;
 module_name ::= UPPER ("." UPPER)*;
 private string ::= RAW_STRING | STRING;
