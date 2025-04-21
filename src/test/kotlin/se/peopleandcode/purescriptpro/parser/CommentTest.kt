@@ -8,5 +8,6 @@ import se.peopleandcode.purescriptpro.PurescriptParserDefinition
 class CommentTest : ParsingTestCase("comment", "purs", PurescriptParserDefinition()) {
     fun testNestedMultiline() = doTest(true, true)
     fun testSimpleMultiline() = doTest(true, true)
+    fun testTwoMultilines() = doTest(true, true)
     override fun getTestDataPath() = "src/test/testData"
 }

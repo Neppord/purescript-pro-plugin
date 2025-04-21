@@ -7,7 +7,9 @@ PurescriptIFileElement
     PsiWhiteSpace(' ')
     PsiElement(where)('where')
   PsiWhiteSpace('\n\n')
-  PsiComment(MULTI_LINE_COMMENT)('{- one line -}\n{-\n  three lines\n-}')
+  PsiComment(MULTI_LINE_COMMENT)('{- one line -}')
+  PsiWhiteSpace('\n')
+  PsiComment(MULTI_LINE_COMMENT)('{-\n  three lines\n-}')
   PurescriptModuleBodyImpl(MODULE_BODY)
     PurescriptDeclarationsImpl(DECLARATIONS)
       <empty list>
