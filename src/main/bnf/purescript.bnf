@@ -378,7 +378,7 @@ private expr6 ::= record_update_expression
 private expr7 ::= accessor_expression
 
 type_expression ::= expression type_hint;
-operator_expression ::= expression (qualified_operator  expression) + ;
+operator_expression ::= expression (same_line_or_indented qualified_operator  expression) + ;
 backtick_expression ::= expression "`" expression "`" expression ;
 minus_expression ::= "-"  expression;
 at_expression ::= expression ("@"  atom_type);

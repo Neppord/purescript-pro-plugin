@@ -3361,10 +3361,10 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
         result_ = true;
         exit_section_(builder_, level_, marker_, TYPE_EXPRESSION, result_, true, null);
       }
-      else if (priority_ < 1 && qualified_operator(builder_, level_ + 1)) {
+      else if (priority_ < 1 && operator_expression_0(builder_, level_ + 1)) {
         while (true) {
           result_ = report_error_(builder_, expression(builder_, level_, 1));
-          if (!qualified_operator(builder_, level_ + 1)) break;
+          if (!operator_expression_0(builder_, level_ + 1)) break;
         }
         exit_section_(builder_, level_, marker_, OPERATOR_EXPRESSION, result_, true, null);
       }
@@ -3394,6 +3394,17 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
         break;
       }
     }
+    return result_;
+  }
+
+  // same_line_or_indented qualified_operator
+  private static boolean operator_expression_0(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "operator_expression_0")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = same_line_or_indented(builder_, level_ + 1);
+    result_ = result_ && qualified_operator(builder_, level_ + 1);
+    exit_section_(builder_, marker_, null, result_);
     return result_;
   }
 
