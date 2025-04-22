@@ -133,6 +133,20 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
+  // "`" expression "`"
+  public static boolean backtick_operator(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "backtick_operator")) return false;
+    if (!nextTokenIs(builder_, TICK)) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = consumeToken(builder_, TICK);
+    result_ = result_ && expression(builder_, level_ + 1, -1);
+    result_ = result_ && consumeToken(builder_, TICK);
+    exit_section_(builder_, marker_, BACKTICK_OPERATOR, result_);
+    return result_;
+  }
+
+  /* ********************************************************** */
   // binder2 (binder_operator_tail)*
   public static boolean binder(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "binder")) return false;
@@ -3368,9 +3382,8 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
         }
         exit_section_(builder_, level_, marker_, OPERATOR_EXPRESSION, result_, true, null);
       }
-      else if (priority_ < 2 && consumeTokenSmart(builder_, TICK)) {
-        result_ = report_error_(builder_, expression(builder_, level_, 2));
-        result_ = backtick_expression_1(builder_, level_ + 1) && result_;
+      else if (priority_ < 2 && backtick_operator(builder_, level_ + 1)) {
+        result_ = expression(builder_, level_, 2);
         exit_section_(builder_, level_, marker_, BACKTICK_EXPRESSION, result_, true, null);
       }
       else if (priority_ < 4 && call_expression_0(builder_, level_ + 1)) {
@@ -3404,17 +3417,6 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     Marker marker_ = enter_section_(builder_);
     result_ = same_line_or_indented(builder_, level_ + 1);
     result_ = result_ && qualified_operator(builder_, level_ + 1);
-    exit_section_(builder_, marker_, null, result_);
-    return result_;
-  }
-
-  // "`" expression
-  private static boolean backtick_expression_1(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "backtick_expression_1")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_);
-    result_ = consumeToken(builder_, TICK);
-    result_ = result_ && expression(builder_, level_ + 1, -1);
     exit_section_(builder_, marker_, null, result_);
     return result_;
   }

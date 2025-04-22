@@ -19,6 +19,7 @@ public interface PurescriptTokens {
   IElementType ARROW_SYMBOL_TYPE = new PurescriptElementType("ARROW_SYMBOL_TYPE");
   IElementType AT_EXPRESSION = new PurescriptElementType("AT_EXPRESSION");
   IElementType BACKTICK_EXPRESSION = new PurescriptElementType("BACKTICK_EXPRESSION");
+  IElementType BACKTICK_OPERATOR = new PurescriptElementType("BACKTICK_OPERATOR");
   IElementType BINDER = new PurescriptElementType("BINDER");
   IElementType BINDER_STATEMENT = new PurescriptElementType("BINDER_STATEMENT");
   IElementType BOOLEAN_EXPRESSION = new PurescriptElementType("BOOLEAN_EXPRESSION");
@@ -238,6 +239,9 @@ public interface PurescriptTokens {
       }
       else if (type == BACKTICK_EXPRESSION) {
         return new PurescriptBacktickExpressionImpl(node);
+      }
+      else if (type == BACKTICK_OPERATOR) {
+        return new PurescriptBacktickOperatorImpl(node);
       }
       else if (type == BINDER) {
         return new PurescriptBinderImpl(node);

@@ -43,6 +43,10 @@ public class PurescriptVisitor extends PsiElementVisitor {
     visitExpression(o);
   }
 
+  public void visitBacktickOperator(@NotNull PurescriptBacktickOperator o) {
+    visitPsiElement(o);
+  }
+
   public void visitBinder(@NotNull PurescriptBinder o) {
     visitPsiElement(o);
   }

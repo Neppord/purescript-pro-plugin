@@ -8,6 +8,9 @@ import com.intellij.psi.PsiElement;
 public interface PurescriptBacktickExpression extends PurescriptExpression {
 
   @NotNull
+  PurescriptBacktickOperator getBacktickOperator();
+
+  @NotNull
   List<PurescriptExpression> getExpressionList();
 
 }

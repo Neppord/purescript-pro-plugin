@@ -379,7 +379,9 @@ private expr7 ::= accessor_expression
 
 type_expression ::= expression type_hint;
 operator_expression ::= expression (same_line_or_indented qualified_operator  expression) + ;
-backtick_expression ::= expression "`" expression "`" expression ;
+backtick_expression ::= expression backtick_operator expression ;
+backtick_operator ::= "`" expression "`" {pin="`"};
+
 minus_expression ::= "-"  expression;
 at_expression ::= expression ("@"  atom_type);
 call_expression ::= expression (same_line_or_indented expr5) ;
