@@ -5,8 +5,8 @@ junit5 = "5.12.0"
 
 # plugins
 changelog = "2.2.1"
-intelliJPlatform = "2.3.0"
-kotlin = "2.1.10"
+intelliJPlatform = "2.5.0"
+kotlin = "2.1.20"
 kover = "0.9.1"
 qodana = "2024.3.4"
 grammarkit = "2022.3.2.2"
