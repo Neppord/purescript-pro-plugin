@@ -3285,7 +3285,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   // 7: POSTFIX(accessor_expression)
   // 8: ATOM(wildcard_expression) ATOM(hole_expression) ATOM(qualified_identifier_expression) ATOM(qualified_proper_name_expression)
   //    ATOM(symbol_expression) ATOM(boolean_expression) ATOM(char_expression) ATOM(string_expression)
-  //    ATOM(number_expression) ATOM(array_expression) ATOM(record_expression) PREFIX(parenthesis_expression)
+  //    ATOM(number_expression) ATOM(array_expression) ATOM(record_expression) ATOM(parenthesis_expression)
   public static boolean expression(PsiBuilder builder_, int level_, int priority_) {
     if (!recursion_guard_(builder_, level_, "expression")) return false;
     addVariant(builder_, "<expression>");
@@ -3749,17 +3749,17 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return true;
   }
 
+  // '(' <<ignore_offside expression>> ')'
   public static boolean parenthesis_expression(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "parenthesis_expression")) return false;
     if (!nextTokenIsSmart(builder_, LEFT_PAREN)) return false;
-    boolean result_, pinned_;
-    Marker marker_ = enter_section_(builder_, level_, _NONE_, null);
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
     result_ = consumeTokenSmart(builder_, LEFT_PAREN);
-    pinned_ = result_;
-    result_ = pinned_ && expression(builder_, level_, -1);
-    result_ = pinned_ && report_error_(builder_, consumeToken(builder_, RIGHT_PAREN)) && result_;
-    exit_section_(builder_, level_, marker_, PARENTHESIS_EXPRESSION, result_, pinned_, null);
-    return result_ || pinned_;
+    result_ = result_ && ignore_offside(builder_, level_ + 1, expression_parser_);
+    result_ = result_ && consumeToken(builder_, RIGHT_PAREN);
+    exit_section_(builder_, marker_, PARENTHESIS_EXPRESSION, result_);
+    return result_;
   }
 
   /* ********************************************************** */
@@ -4048,4 +4048,5 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_;
   }
 
+  static final Parser expression_parser_ = (builder_, level_) -> expression(builder_, level_ + 1, -1);
 }

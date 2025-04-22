@@ -20,5 +20,6 @@ class LayoutTest : ParsingTestCase("layout", "purs", PurescriptParserDefinition(
     fun testValueDeclarationOnNewLine() = doTest(true, true)
     fun testValueDeclarationSimple() = doTest(true, true)
     fun testValueDeclarationsSimple() = doTest(true, true)
+    fun testParenthesis() = doTest(true, true)
     override fun getTestDataPath() = "src/test/testData"
 }

@@ -7,7 +7,4 @@ import com.intellij.psi.PsiElement;
 
 public interface PurescriptParenthesisExpression extends PurescriptExpression {
 
-  @Nullable
-  PurescriptExpression getExpression();
-
 }

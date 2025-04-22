@@ -27,10 +27,4 @@ public class PurescriptParenthesisExpressionImpl extends PurescriptExpressionImp
     else super.accept(visitor);
   }
 
-  @Override
-  @Nullable
-  public PurescriptExpression getExpression() {
-    return findChildByClass(PurescriptExpression.class);
-  }
-
 }
