@@ -1,0 +1,2 @@
+module MultilineWithDashes where
+{---}

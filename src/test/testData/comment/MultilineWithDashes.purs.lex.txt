@@ -1,0 +1,7 @@
+module ('module')
+WHITE_SPACE (' ')
+UPPER ('MultilineWithDashes')
+WHITE_SPACE (' ')
+where ('where')
+WHITE_SPACE ('\n')
+MULTI_LINE_COMMENT ('{---}')

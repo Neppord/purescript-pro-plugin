@@ -11,6 +11,7 @@ class CommentTest : LexerTestCase() {
     fun testNestedMultiline() = doFileTest("purs")
     fun testSimpleMultiline() = doFileTest("purs")
     fun testTwoMultilines() = doFileTest("purs")
+    fun testMultilineWithDashes() = doFileTest("purs")
     override fun getPathToTestDataFile(extension: String): String =
         "$dirPath/${getTestName(false)}$extension"
 }
