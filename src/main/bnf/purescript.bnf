@@ -152,8 +152,7 @@ declaration ::=
     | instance_declaration
     | derive_declaration
     | derive_new_type_declaration
-    | value_signature_declaration
-    | value_declaration
+    | <<set_name value_group_declaration>>
     | fixity_declaration
     | declaration_foreign
     | declaration_type
@@ -206,15 +205,15 @@ newtype_signature_declaration ::= "newtype" proper_name type_hint;
 foreign_import_data_declaration ::= "foreign" "import" "data" proper_name type_hint;
 foreign_import_kind_declaration ::= "foreign" "import" "kind" proper_name;
 foreign_import_declaration ::= "foreign" "import" value_signature;
-value_signature_declaration ::= value_signature;
 newtype_declaration ::= "newtype" proper_name type_var_binding_plain* newtype_body ;
 private newtype_body ::= "=" proper_name atom_type {pin=1};
 
 
 
+value_signature_declaration ::= value_signature;
 value_signature ::= identifier type_hint;
 value_declaration ::= identifier binder_atom* guarded_decl;
-
+value_group_declaration ::= (<<check_name>> (value_signature_declaration | value_declaration))+
 
 derive_new_type_declaration ::= "derive" "newtype" instance_head;
 derive_declaration ::= "derive" instance_head;
@@ -244,14 +243,12 @@ private expr_where ::= expression [where_body];
 where_body ::= "where" <<block let_binding >> {pin=1};
 
 let_binding ::=
-  ( value_signature_let_binding
-  | value_declaration_let_binding
+  ( value_declaration_let_binding
   | naked_binder_let_binding
   );
 
 naked_binder_let_binding ::= naked_binder;
-value_declaration_let_binding ::= value_declaration;
-value_signature_let_binding ::= value_signature;
+value_declaration_let_binding ::= <<set_name value_group_declaration>>;
 
 
 private naked_binder ::= binder '=' expr_where {pin=2};
@@ -288,8 +285,7 @@ constraints ::= constraint | "(" constraint ("," constraint)* ")"
 constraint ::= qualified_proper_name atom_type* | "(" constraint ")"
 instance_name ::= qualified_proper_name;
 instance_arguments ::= (same_line_or_indented atom_type)*;
-instance_body ::= "where" <<block instance_binding>> { pin=1 };
-private instance_binding ::= value_signature | value_declaration;
+instance_body ::= "where" <<block (<<set_name value_group_declaration>>)>> { pin=1 };
 private class_member ::= value_signature;
 private class_name_and_fun_deps ::= proper_name (same_line_or_indented type_var_binding_plain)* ["|" fundep ( "," fundep)*];
 private fundep ::= identifier* RIGHT_ARROW (same_line_or_indented identifier)+

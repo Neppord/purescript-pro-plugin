@@ -10,15 +10,15 @@ import com.intellij.psi.util.PsiTreeUtil;
 import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
 import se.peopleandcode.purescriptpro.gen.psi.*;
 
-public class PurescriptValueSignatureLetBindingImpl extends PurescriptLetBindingImpl implements PurescriptValueSignatureLetBinding {
+public class PurescriptValueGroupDeclarationImpl extends PurescriptDeclarationImpl implements PurescriptValueGroupDeclaration {
 
-  public PurescriptValueSignatureLetBindingImpl(@NotNull ASTNode node) {
+  public PurescriptValueGroupDeclarationImpl(@NotNull ASTNode node) {
     super(node);
   }
 
   @Override
   public void accept(@NotNull PurescriptVisitor visitor) {
-    visitor.visitValueSignatureLetBinding(this);
+    visitor.visitValueGroupDeclaration(this);
   }
 
   @Override
@@ -29,8 +29,8 @@ public class PurescriptValueSignatureLetBindingImpl extends PurescriptLetBinding
 
   @Override
   @NotNull
-  public PurescriptValueSignature getValueSignature() {
-    return findNotNullChildByClass(PurescriptValueSignature.class);
+  public List<PurescriptDeclaration> getDeclarationList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptDeclaration.class);
   }
 
 }

@@ -28,6 +28,25 @@ object ParserUtil : PurescriptPsiBuilderInjector() {
     }
 
     @JvmStatic
+    fun set_name(builder: PsiBuilder, level: Int, block: Parser): Boolean = when (builder) {
+        is PurescriptPsiBuilder -> {
+            val mem = builder.currentName
+            builder.currentName = builder.tokenText ?: ""
+            block.parse(builder, level).also {
+                builder.currentName = mem
+            }
+        }
+        else -> error("Unknown PSI builder type `${builder::class.java}`")
+    }
+
+
+    @JvmStatic
+    fun check_name(builder: PsiBuilder, level: Int): Boolean = when (builder) {
+        is PurescriptPsiBuilder -> builder.currentName == builder.tokenText
+        else -> error("Unknown PSI builder type `${builder::class.java}`")
+    }
+
+    @JvmStatic
     fun ignore_offside(builder: PsiBuilder, level: Int, block: Parser): Boolean = when (builder) {
         is PurescriptPsiBuilder -> {
             val mem = builder.offside

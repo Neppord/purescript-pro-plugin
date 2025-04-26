@@ -11,4 +11,5 @@ class PurescriptPsiBuilder(
     parser: PsiParser
 ) : Builder(builder, state, parser) {
     var offside: Int = -1
+    var currentName: String = ""
 }

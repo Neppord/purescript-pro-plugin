@@ -27,10 +27,4 @@ public class PurescriptValueDeclarationLetBindingImpl extends PurescriptLetBindi
     else super.accept(visitor);
   }
 
-  @Override
-  @NotNull
-  public PurescriptValueDeclaration getValueDeclaration() {
-    return findNotNullChildByClass(PurescriptValueDeclaration.class);
-  }
-
 }

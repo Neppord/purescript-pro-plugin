@@ -495,6 +495,10 @@ public class PurescriptVisitor extends PsiElementVisitor {
     visitExportItem(o);
   }
 
+  public void visitValueGroupDeclaration(@NotNull PurescriptValueGroupDeclaration o) {
+    visitDeclaration(o);
+  }
+
   public void visitValueImportItem(@NotNull PurescriptValueImportItem o) {
     visitImportItem(o);
   }
@@ -505,10 +509,6 @@ public class PurescriptVisitor extends PsiElementVisitor {
 
   public void visitValueSignatureDeclaration(@NotNull PurescriptValueSignatureDeclaration o) {
     visitDeclaration(o);
-  }
-
-  public void visitValueSignatureLetBinding(@NotNull PurescriptValueSignatureLetBinding o) {
-    visitLetBinding(o);
   }
 
   public void visitVariableType(@NotNull PurescriptVariableType o) {

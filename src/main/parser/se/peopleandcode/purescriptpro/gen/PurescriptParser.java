@@ -36,8 +36,8 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   public static final TokenSet[] EXTENDS_SETS_ = new TokenSet[] {
+    create_token_set_(LET_BINDING, NAKED_BINDER_LET_BINDING, VALUE_DECLARATION_LET_BINDING),
     create_token_set_(ALL_CONSTRUCTORS, CONSTRUCTORS, NO_CONSTRUCTORS, SOME_CONSTRUCTORS),
-    create_token_set_(LET_BINDING, NAKED_BINDER_LET_BINDING, VALUE_DECLARATION_LET_BINDING, VALUE_SIGNATURE_LET_BINDING),
     create_token_set_(BINDER_STATEMENT, EXPRESSION_STATEMENT, LET_STATEMENT, STATEMENT),
     create_token_set_(CLASS_EXPORT_ITEM, EXPORT_ITEM, MODULE_EXPORT_ITEM, SYMBOL_EXPORT_ITEM,
       TYPE_EXPORT_ITEM, TYPE_SYMBOL_EXPORT_ITEM, VALUE_EXPORT_ITEM),
@@ -47,7 +47,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
       DECLARATION, DERIVE_DECLARATION, DERIVE_NEW_TYPE_DECLARATION, FIXITY_DECLARATION,
       FOREIGN_IMPORT_DATA_DECLARATION, FOREIGN_IMPORT_DECLARATION, FOREIGN_IMPORT_KIND_DECLARATION, INSTANCE_DECLARATION,
       NEWTYPE_DECLARATION, NEWTYPE_SIGNATURE_DECLARATION, ROLE_DECLARATION, TYPE_DECLARATION,
-      TYPE_SIGNATURE_DECLARATION, VALUE_DECLARATION, VALUE_SIGNATURE_DECLARATION),
+      TYPE_SIGNATURE_DECLARATION, VALUE_DECLARATION, VALUE_GROUP_DECLARATION, VALUE_SIGNATURE_DECLARATION),
     create_token_set_(APP_TYPE, ARROW_SYMBOL_TYPE, CONSTRAINED_TYPE, CONSTRUCTOR_TYPE,
       EMPTY_TYPE, FORALL_TYPE, FUNCTION_TYPE, HINTED_TYPE,
       HOLE_TYPE, INT_TYPE, KINDED_TYPE, NEGATIVE_INT_TYPE,
@@ -862,8 +862,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   //     | instance_declaration
   //     | derive_declaration
   //     | derive_new_type_declaration
-  //     | value_signature_declaration
-  //     | value_declaration
+  //     | <<set_name value_group_declaration>>
   //     | fixity_declaration
   //     | declaration_foreign
   //     | declaration_type
@@ -877,8 +876,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     if (!result_) result_ = instance_declaration(builder_, level_ + 1);
     if (!result_) result_ = derive_declaration(builder_, level_ + 1);
     if (!result_) result_ = derive_new_type_declaration(builder_, level_ + 1);
-    if (!result_) result_ = value_signature_declaration(builder_, level_ + 1);
-    if (!result_) result_ = value_declaration(builder_, level_ + 1);
+    if (!result_) result_ = set_name(builder_, level_ + 1, PurescriptParser::value_group_declaration);
     if (!result_) result_ = fixity_declaration(builder_, level_ + 1);
     if (!result_) result_ = declaration_foreign(builder_, level_ + 1);
     if (!result_) result_ = declaration_type(builder_, level_ + 1);
@@ -1768,17 +1766,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // value_signature | value_declaration
-  static boolean instance_binding(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "instance_binding")) return false;
-    boolean result_;
-    result_ = value_signature(builder_, level_ + 1);
-    if (!result_) result_ = value_declaration(builder_, level_ + 1);
-    return result_;
-  }
-
-  /* ********************************************************** */
-  // "where" <<block instance_binding>>
+  // "where" <<block (<<set_name value_group_declaration>>)>>
   public static boolean instance_body(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "instance_body")) return false;
     if (!nextTokenIs(builder_, WHERE)) return false;
@@ -1786,9 +1774,14 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     Marker marker_ = enter_section_(builder_, level_, _NONE_, INSTANCE_BODY, null);
     result_ = consumeToken(builder_, WHERE);
     pinned_ = result_; // pin = 1
-    result_ = result_ && block(builder_, level_ + 1, PurescriptParser::instance_binding);
+    result_ = result_ && block(builder_, level_ + 1, PurescriptParser::instance_body_1_0);
     exit_section_(builder_, level_, marker_, result_, pinned_, null);
     return result_ || pinned_;
+  }
+
+  // <<set_name value_group_declaration>>
+  private static boolean instance_body_1_0(PsiBuilder builder_, int level_) {
+    return set_name(builder_, level_ + 1, PurescriptParser::value_group_declaration);
   }
 
   /* ********************************************************** */
@@ -1967,15 +1960,13 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // value_signature_let_binding
-  //   | value_declaration_let_binding
+  // value_declaration_let_binding
   //   | naked_binder_let_binding
   public static boolean let_binding(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "let_binding")) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_, level_, _COLLAPSE_, LET_BINDING, "<let binding>");
-    result_ = value_signature_let_binding(builder_, level_ + 1);
-    if (!result_) result_ = value_declaration_let_binding(builder_, level_ + 1);
+    result_ = value_declaration_let_binding(builder_, level_ + 1);
     if (!result_) result_ = naked_binder_let_binding(builder_, level_ + 1);
     exit_section_(builder_, level_, marker_, result_, false, null);
     return result_;
@@ -3229,12 +3220,12 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // value_declaration
+  // <<set_name value_group_declaration>>
   public static boolean value_declaration_let_binding(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "value_declaration_let_binding")) return false;
     boolean result_;
-    Marker marker_ = enter_section_(builder_, level_, _NONE_, VALUE_DECLARATION_LET_BINDING, "<value declaration let binding>");
-    result_ = value_declaration(builder_, level_ + 1);
+    Marker marker_ = enter_section_(builder_, level_, _COLLAPSE_, VALUE_DECLARATION_LET_BINDING, "<value declaration let binding>");
+    result_ = set_name(builder_, level_ + 1, PurescriptParser::value_group_declaration);
     exit_section_(builder_, level_, marker_, result_, false, null);
     return result_;
   }
@@ -3247,6 +3238,42 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     Marker marker_ = enter_section_(builder_, level_, _NONE_, VALUE_EXPORT_ITEM, "<value export item>");
     result_ = identifier(builder_, level_ + 1);
     exit_section_(builder_, level_, marker_, result_, false, null);
+    return result_;
+  }
+
+  /* ********************************************************** */
+  // (<<check_name>> (value_signature_declaration | value_declaration))+
+  public static boolean value_group_declaration(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "value_group_declaration")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_, level_, _NONE_, VALUE_GROUP_DECLARATION, "<value group declaration>");
+    result_ = value_group_declaration_0(builder_, level_ + 1);
+    while (result_) {
+      int pos_ = current_position_(builder_);
+      if (!value_group_declaration_0(builder_, level_ + 1)) break;
+      if (!empty_element_parsed_guard_(builder_, "value_group_declaration", pos_)) break;
+    }
+    exit_section_(builder_, level_, marker_, result_, false, null);
+    return result_;
+  }
+
+  // <<check_name>> (value_signature_declaration | value_declaration)
+  private static boolean value_group_declaration_0(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "value_group_declaration_0")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = check_name(builder_, level_ + 1);
+    result_ = result_ && value_group_declaration_0_1(builder_, level_ + 1);
+    exit_section_(builder_, marker_, null, result_);
+    return result_;
+  }
+
+  // value_signature_declaration | value_declaration
+  private static boolean value_group_declaration_0_1(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "value_group_declaration_0_1")) return false;
+    boolean result_;
+    result_ = value_signature_declaration(builder_, level_ + 1);
+    if (!result_) result_ = value_declaration(builder_, level_ + 1);
     return result_;
   }
 
@@ -3279,17 +3306,6 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     if (!recursion_guard_(builder_, level_, "value_signature_declaration")) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_, level_, _NONE_, VALUE_SIGNATURE_DECLARATION, "<value signature declaration>");
-    result_ = value_signature(builder_, level_ + 1);
-    exit_section_(builder_, level_, marker_, result_, false, null);
-    return result_;
-  }
-
-  /* ********************************************************** */
-  // value_signature
-  public static boolean value_signature_let_binding(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "value_signature_let_binding")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_, level_, _NONE_, VALUE_SIGNATURE_LET_BINDING, "<value signature let binding>");
     result_ = value_signature(builder_, level_ + 1);
     exit_section_(builder_, level_, marker_, result_, false, null);
     return result_;

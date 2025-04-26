@@ -7,7 +7,4 @@ import com.intellij.psi.PsiElement;
 
 public interface PurescriptValueDeclarationLetBinding extends PurescriptLetBinding {
 
-  @NotNull
-  PurescriptValueDeclaration getValueDeclaration();
-
 }

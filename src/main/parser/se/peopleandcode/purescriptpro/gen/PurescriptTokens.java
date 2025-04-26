@@ -132,10 +132,10 @@ public interface PurescriptTokens {
   IElementType VALUE_DECLARATION = new PurescriptElementType("VALUE_DECLARATION");
   IElementType VALUE_DECLARATION_LET_BINDING = new PurescriptElementType("VALUE_DECLARATION_LET_BINDING");
   IElementType VALUE_EXPORT_ITEM = new PurescriptElementType("VALUE_EXPORT_ITEM");
+  IElementType VALUE_GROUP_DECLARATION = new PurescriptElementType("VALUE_GROUP_DECLARATION");
   IElementType VALUE_IMPORT_ITEM = new PurescriptElementType("VALUE_IMPORT_ITEM");
   IElementType VALUE_SIGNATURE = new PurescriptElementType("VALUE_SIGNATURE");
   IElementType VALUE_SIGNATURE_DECLARATION = new PurescriptElementType("VALUE_SIGNATURE_DECLARATION");
-  IElementType VALUE_SIGNATURE_LET_BINDING = new PurescriptElementType("VALUE_SIGNATURE_LET_BINDING");
   IElementType VARIABLE_TYPE = new PurescriptElementType("VARIABLE_TYPE");
   IElementType WHERE_BODY = new PurescriptElementType("WHERE_BODY");
   IElementType WILDCARD = new PurescriptElementType("WILDCARD");
@@ -558,6 +558,9 @@ public interface PurescriptTokens {
       else if (type == VALUE_EXPORT_ITEM) {
         return new PurescriptValueExportItemImpl(node);
       }
+      else if (type == VALUE_GROUP_DECLARATION) {
+        return new PurescriptValueGroupDeclarationImpl(node);
+      }
       else if (type == VALUE_IMPORT_ITEM) {
         return new PurescriptValueImportItemImpl(node);
       }
@@ -566,9 +569,6 @@ public interface PurescriptTokens {
       }
       else if (type == VALUE_SIGNATURE_DECLARATION) {
         return new PurescriptValueSignatureDeclarationImpl(node);
-      }
-      else if (type == VALUE_SIGNATURE_LET_BINDING) {
-        return new PurescriptValueSignatureLetBindingImpl(node);
       }
       else if (type == VARIABLE_TYPE) {
         return new PurescriptVariableTypeImpl(node);
