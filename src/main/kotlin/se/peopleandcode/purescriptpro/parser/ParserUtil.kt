@@ -63,7 +63,7 @@ val PsiBuilder.column: Int
         is PsiBuilderAdapter -> this.delegate.column
         is PsiBuilderImpl -> {
             tokenType
-            (this.lexer as PurescriptLexer).getColumn(this.rawTokenIndex())
+            (this.lexer as PurescriptLexer).getColumn(this.currentOffset)
         }
 
         else -> kotlin.error("cant get column from builder of type ${this::class.java}")
