@@ -30,7 +30,7 @@ public class PurescriptMinusExpressionImpl extends PurescriptExpressionImpl impl
   @Override
   @Nullable
   public PurescriptExpression getExpression() {
-    return findChildByClass(PurescriptExpression.class);
+    return PsiTreeUtil.getChildOfType(this, PurescriptExpression.class);
   }
 
 }

@@ -36,7 +36,7 @@ public class PurescriptForallTypeImpl extends PurescriptTypeImpl implements Pure
   @Override
   @Nullable
   public PurescriptType getType() {
-    return findChildByClass(PurescriptType.class);
+    return PsiTreeUtil.getChildOfType(this, PurescriptType.class);
   }
 
   @Override

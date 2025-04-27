@@ -42,7 +42,7 @@ public class PurescriptValueDeclarationImpl extends PurescriptDeclarationImpl im
   @Override
   @NotNull
   public PurescriptGuardedDecl getGuardedDecl() {
-    return findNotNullChildByClass(PurescriptGuardedDecl.class);
+    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptGuardedDecl.class));
   }
 
   @Override

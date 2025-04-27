@@ -30,19 +30,19 @@ public class PurescriptKindedTypeImpl extends PurescriptTypeImpl implements Pure
   @Override
   @Nullable
   public PurescriptQualifiedProperName getQualifiedProperName() {
-    return findChildByClass(PurescriptQualifiedProperName.class);
+    return PsiTreeUtil.getChildOfType(this, PurescriptQualifiedProperName.class);
   }
 
   @Override
   @Nullable
   public PurescriptQualifiedSymbol getQualifiedSymbol() {
-    return findChildByClass(PurescriptQualifiedSymbol.class);
+    return PsiTreeUtil.getChildOfType(this, PurescriptQualifiedSymbol.class);
   }
 
   @Override
   @Nullable
   public PurescriptType getType() {
-    return findChildByClass(PurescriptType.class);
+    return PsiTreeUtil.getChildOfType(this, PurescriptType.class);
   }
 
   @Override

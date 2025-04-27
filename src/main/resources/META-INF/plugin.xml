@@ -35,6 +35,8 @@
                 implementationClass="se.peopleandcode.purescriptpro.formatter.PurescriptFormattingModelBuilder"
         />
         <toolWindow factoryClass="se.peopleandcode.purescriptpro.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
+        <stubElementTypeHolder class="se.peopleandcode.purescriptpro.stubs.StubTypeHolder"/>
+        <stubIndex implementation="se.peopleandcode.purescriptpro.stubs.ModuleNameIndex"/>
     </extensions>
 
     <applicationListeners>

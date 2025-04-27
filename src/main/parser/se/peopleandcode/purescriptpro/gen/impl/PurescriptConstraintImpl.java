@@ -30,13 +30,13 @@ public class PurescriptConstraintImpl extends ASTWrapperPsiElement implements Pu
   @Override
   @Nullable
   public PurescriptConstraint getConstraint() {
-    return findChildByClass(PurescriptConstraint.class);
+    return PsiTreeUtil.getChildOfType(this, PurescriptConstraint.class);
   }
 
   @Override
   @Nullable
   public PurescriptQualifiedProperName getQualifiedProperName() {
-    return findChildByClass(PurescriptQualifiedProperName.class);
+    return PsiTreeUtil.getChildOfType(this, PurescriptQualifiedProperName.class);
   }
 
   @Override

@@ -30,13 +30,13 @@ public class PurescriptTypeHintImpl extends ASTWrapperPsiElement implements Pure
   @Override
   @Nullable
   public PurescriptType getType() {
-    return findChildByClass(PurescriptType.class);
+    return PsiTreeUtil.getChildOfType(this, PurescriptType.class);
   }
 
   @Override
   @NotNull
   public PsiElement getDoubleColon() {
-    return findNotNullChildByType(DOUBLE_COLON);
+    return notNullChild(findChildByType(DOUBLE_COLON));
   }
 
 }

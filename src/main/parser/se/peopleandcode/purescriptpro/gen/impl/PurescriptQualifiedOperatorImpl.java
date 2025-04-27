@@ -30,7 +30,7 @@ public class PurescriptQualifiedOperatorImpl extends ASTWrapperPsiElement implem
   @Override
   @NotNull
   public PurescriptOp getOp() {
-    return findNotNullChildByClass(PurescriptOp.class);
+    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptOp.class));
   }
 
 }

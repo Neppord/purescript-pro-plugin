@@ -30,7 +30,7 @@ public class PurescriptLetStatementImpl extends PurescriptStatementImpl implemen
   @Override
   @Nullable
   public PurescriptLetBlock getLetBlock() {
-    return findChildByClass(PurescriptLetBlock.class);
+    return PsiTreeUtil.getChildOfType(this, PurescriptLetBlock.class);
   }
 
 }

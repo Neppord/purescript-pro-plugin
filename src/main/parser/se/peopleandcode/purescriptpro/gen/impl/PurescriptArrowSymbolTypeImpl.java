@@ -30,7 +30,7 @@ public class PurescriptArrowSymbolTypeImpl extends PurescriptTypeImpl implements
   @Override
   @NotNull
   public PsiElement getSymbolArr() {
-    return findNotNullChildByType(SYMBOL_ARR);
+    return notNullChild(findChildByType(SYMBOL_ARR));
   }
 
 }

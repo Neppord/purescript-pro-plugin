@@ -30,7 +30,7 @@ public class PurescriptIntTypeImpl extends PurescriptTypeImpl implements Purescr
   @Override
   @NotNull
   public PsiElement getInt() {
-    return findNotNullChildByType(INT);
+    return notNullChild(findChildByType(INT));
   }
 
 }

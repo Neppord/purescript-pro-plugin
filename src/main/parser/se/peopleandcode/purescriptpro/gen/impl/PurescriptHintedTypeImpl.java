@@ -30,13 +30,13 @@ public class PurescriptHintedTypeImpl extends PurescriptTypeImpl implements Pure
   @Override
   @NotNull
   public PurescriptType getType() {
-    return findNotNullChildByClass(PurescriptType.class);
+    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptType.class));
   }
 
   @Override
   @NotNull
   public PurescriptTypeHint getTypeHint() {
-    return findNotNullChildByClass(PurescriptTypeHint.class);
+    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptTypeHint.class));
   }
 
 }

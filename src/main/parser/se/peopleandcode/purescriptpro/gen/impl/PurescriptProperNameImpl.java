@@ -30,7 +30,7 @@ public class PurescriptProperNameImpl extends ASTWrapperPsiElement implements Pu
   @Override
   @NotNull
   public PsiElement getUpper() {
-    return findNotNullChildByType(UPPER);
+    return notNullChild(findChildByType(UPPER));
   }
 
 }

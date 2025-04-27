@@ -30,7 +30,7 @@ public class PurescriptDeriveNewTypeDeclarationImpl extends PurescriptDeclaratio
   @Override
   @NotNull
   public PurescriptInstanceHead getInstanceHead() {
-    return findNotNullChildByClass(PurescriptInstanceHead.class);
+    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptInstanceHead.class));
   }
 
 }

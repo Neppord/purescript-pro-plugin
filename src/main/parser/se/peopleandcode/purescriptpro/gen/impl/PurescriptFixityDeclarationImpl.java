@@ -30,7 +30,7 @@ public class PurescriptFixityDeclarationImpl extends PurescriptDeclarationImpl i
   @Override
   @NotNull
   public PurescriptFixity getFixity() {
-    return findNotNullChildByClass(PurescriptFixity.class);
+    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptFixity.class));
   }
 
 }

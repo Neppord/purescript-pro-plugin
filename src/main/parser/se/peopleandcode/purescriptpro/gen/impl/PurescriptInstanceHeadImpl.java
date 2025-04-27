@@ -30,25 +30,25 @@ public class PurescriptInstanceHeadImpl extends ASTWrapperPsiElement implements 
   @Override
   @Nullable
   public PurescriptConstraints getConstraints() {
-    return findChildByClass(PurescriptConstraints.class);
+    return PsiTreeUtil.getChildOfType(this, PurescriptConstraints.class);
   }
 
   @Override
   @Nullable
   public PurescriptIdentifier getIdentifier() {
-    return findChildByClass(PurescriptIdentifier.class);
+    return PsiTreeUtil.getChildOfType(this, PurescriptIdentifier.class);
   }
 
   @Override
   @Nullable
   public PurescriptInstanceArguments getInstanceArguments() {
-    return findChildByClass(PurescriptInstanceArguments.class);
+    return PsiTreeUtil.getChildOfType(this, PurescriptInstanceArguments.class);
   }
 
   @Override
   @Nullable
   public PurescriptInstanceName getInstanceName() {
-    return findChildByClass(PurescriptInstanceName.class);
+    return PsiTreeUtil.getChildOfType(this, PurescriptInstanceName.class);
   }
 
   @Override

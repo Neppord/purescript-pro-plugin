@@ -30,7 +30,7 @@ public class PurescriptValueExportItemImpl extends PurescriptExportItemImpl impl
   @Override
   @NotNull
   public PurescriptIdentifier getIdentifier() {
-    return findNotNullChildByClass(PurescriptIdentifier.class);
+    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptIdentifier.class));
   }
 
 }

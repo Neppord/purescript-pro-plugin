@@ -30,7 +30,7 @@ public class PurescriptModuleExportItemImpl extends PurescriptExportItemImpl imp
   @Override
   @NotNull
   public PurescriptModuleName getModuleName() {
-    return findNotNullChildByClass(PurescriptModuleName.class);
+    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptModuleName.class));
   }
 
 }

@@ -30,19 +30,19 @@ public class PurescriptNakedBinderLetBindingImpl extends PurescriptLetBindingImp
   @Override
   @NotNull
   public PurescriptBinder getBinder() {
-    return findNotNullChildByClass(PurescriptBinder.class);
+    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptBinder.class));
   }
 
   @Override
   @Nullable
   public PurescriptExpression getExpression() {
-    return findChildByClass(PurescriptExpression.class);
+    return PsiTreeUtil.getChildOfType(this, PurescriptExpression.class);
   }
 
   @Override
   @Nullable
   public PurescriptWhereBody getWhereBody() {
-    return findChildByClass(PurescriptWhereBody.class);
+    return PsiTreeUtil.getChildOfType(this, PurescriptWhereBody.class);
   }
 
 }

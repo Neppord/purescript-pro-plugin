@@ -30,7 +30,7 @@ public class PurescriptForeignImportDeclarationImpl extends PurescriptDeclaratio
   @Override
   @NotNull
   public PurescriptValueSignature getValueSignature() {
-    return findNotNullChildByClass(PurescriptValueSignature.class);
+    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptValueSignature.class));
   }
 
 }

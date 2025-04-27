@@ -30,13 +30,13 @@ public class PurescriptTypeExpressionImpl extends PurescriptExpressionImpl imple
   @Override
   @NotNull
   public PurescriptExpression getExpression() {
-    return findNotNullChildByClass(PurescriptExpression.class);
+    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptExpression.class));
   }
 
   @Override
   @NotNull
   public PurescriptTypeHint getTypeHint() {
-    return findNotNullChildByClass(PurescriptTypeHint.class);
+    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptTypeHint.class));
   }
 
 }

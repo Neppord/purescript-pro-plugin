@@ -30,13 +30,13 @@ public class PurescriptCaseExpressionImpl extends PurescriptExpressionImpl imple
   @Override
   @Nullable
   public PurescriptCaseBody getCaseBody() {
-    return findChildByClass(PurescriptCaseBody.class);
+    return PsiTreeUtil.getChildOfType(this, PurescriptCaseBody.class);
   }
 
   @Override
   @NotNull
   public PurescriptCaseHead getCaseHead() {
-    return findNotNullChildByClass(PurescriptCaseHead.class);
+    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptCaseHead.class));
   }
 
 }

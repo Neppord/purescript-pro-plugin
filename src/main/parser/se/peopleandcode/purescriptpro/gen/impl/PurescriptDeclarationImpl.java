@@ -30,7 +30,7 @@ public class PurescriptDeclarationImpl extends ASTWrapperPsiElement implements P
   @Override
   @Nullable
   public PurescriptDeclaration getDeclaration() {
-    return findChildByClass(PurescriptDeclaration.class);
+    return PsiTreeUtil.getChildOfType(this, PurescriptDeclaration.class);
   }
 
 }

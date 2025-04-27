@@ -30,7 +30,7 @@ public class PurescriptBacktickExpressionImpl extends PurescriptExpressionImpl i
   @Override
   @NotNull
   public PurescriptBacktickOperator getBacktickOperator() {
-    return findNotNullChildByClass(PurescriptBacktickOperator.class);
+    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptBacktickOperator.class));
   }
 
   @Override

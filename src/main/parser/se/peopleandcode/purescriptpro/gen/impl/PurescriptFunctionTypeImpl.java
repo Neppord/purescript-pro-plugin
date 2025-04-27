@@ -36,7 +36,7 @@ public class PurescriptFunctionTypeImpl extends PurescriptTypeImpl implements Pu
   @Override
   @NotNull
   public PsiElement getRightArrow() {
-    return findNotNullChildByType(RIGHT_ARROW);
+    return notNullChild(findChildByType(RIGHT_ARROW));
   }
 
 }

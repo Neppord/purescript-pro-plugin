@@ -93,7 +93,11 @@
 purescript_file ::= module_head module_body ;
 
 
-module_head ::= "module" module_name [exports] "where" <<set_offside [imports]>>;
+module_head ::= "module" module_name [exports] "where" <<set_offside [imports]>>
+  {
+  stubClass="se.peopleandcode.purescriptpro.stubs.PurescriptModuleHeadStub"
+  elementTypeFactory="se.peopleandcode.purescriptpro.stubs.StubTypeHolder.getType"
+  };
 
 exports ::= "(" <<ignore_offside (export_item ("," export_item)*) >>")";
 export_item ::= value_export_item

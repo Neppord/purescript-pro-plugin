@@ -30,7 +30,7 @@ public class PurescriptRoleDeclarationImpl extends PurescriptDeclarationImpl imp
   @Override
   @NotNull
   public PurescriptProperName getProperName() {
-    return findNotNullChildByClass(PurescriptProperName.class);
+    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptProperName.class));
   }
 
 }

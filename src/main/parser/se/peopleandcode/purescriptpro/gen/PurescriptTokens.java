@@ -5,6 +5,7 @@ import com.intellij.psi.tree.IElementType;
 import com.intellij.psi.PsiElement;
 import com.intellij.lang.ASTNode;
 import se.peopleandcode.purescriptpro.PurescriptElementType;
+import se.peopleandcode.purescriptpro.stubs.StubTypeHolder;
 import se.peopleandcode.purescriptpro.PurescriptTokenType;
 import se.peopleandcode.purescriptpro.gen.impl.*;
 
@@ -87,7 +88,7 @@ public interface PurescriptTokens {
   IElementType MINUS_EXPRESSION = new PurescriptElementType("MINUS_EXPRESSION");
   IElementType MODULE_BODY = new PurescriptElementType("MODULE_BODY");
   IElementType MODULE_EXPORT_ITEM = new PurescriptElementType("MODULE_EXPORT_ITEM");
-  IElementType MODULE_HEAD = new PurescriptElementType("MODULE_HEAD");
+  IElementType MODULE_HEAD = StubTypeHolder.getType("MODULE_HEAD");
   IElementType MODULE_NAME = new PurescriptElementType("MODULE_NAME");
   IElementType NAKED_BINDER_LET_BINDING = new PurescriptElementType("NAKED_BINDER_LET_BINDING");
   IElementType NEGATIVE_INT_TYPE = new PurescriptElementType("NEGATIVE_INT_TYPE");

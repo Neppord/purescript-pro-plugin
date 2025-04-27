@@ -30,7 +30,7 @@ public class PurescriptValueSignatureDeclarationImpl extends PurescriptDeclarati
   @Override
   @NotNull
   public PurescriptValueSignature getValueSignature() {
-    return findNotNullChildByClass(PurescriptValueSignature.class);
+    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptValueSignature.class));
   }
 
 }

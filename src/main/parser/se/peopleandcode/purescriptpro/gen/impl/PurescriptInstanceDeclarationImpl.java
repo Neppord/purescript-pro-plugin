@@ -30,13 +30,13 @@ public class PurescriptInstanceDeclarationImpl extends PurescriptDeclarationImpl
   @Override
   @Nullable
   public PurescriptInstanceBody getInstanceBody() {
-    return findChildByClass(PurescriptInstanceBody.class);
+    return PsiTreeUtil.getChildOfType(this, PurescriptInstanceBody.class);
   }
 
   @Override
   @NotNull
   public PurescriptInstanceHead getInstanceHead() {
-    return findNotNullChildByClass(PurescriptInstanceHead.class);
+    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptInstanceHead.class));
   }
 
 }

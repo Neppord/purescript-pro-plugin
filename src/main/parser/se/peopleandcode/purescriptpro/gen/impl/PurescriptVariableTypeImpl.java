@@ -30,7 +30,7 @@ public class PurescriptVariableTypeImpl extends PurescriptTypeImpl implements Pu
   @Override
   @NotNull
   public PurescriptIdentifier getIdentifier() {
-    return findNotNullChildByClass(PurescriptIdentifier.class);
+    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptIdentifier.class));
   }
 
 }

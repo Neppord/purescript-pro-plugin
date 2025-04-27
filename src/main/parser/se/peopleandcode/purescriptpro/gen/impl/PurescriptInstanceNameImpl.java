@@ -30,7 +30,7 @@ public class PurescriptInstanceNameImpl extends ASTWrapperPsiElement implements 
   @Override
   @NotNull
   public PurescriptQualifiedProperName getQualifiedProperName() {
-    return findNotNullChildByClass(PurescriptQualifiedProperName.class);
+    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptQualifiedProperName.class));
   }
 
 }

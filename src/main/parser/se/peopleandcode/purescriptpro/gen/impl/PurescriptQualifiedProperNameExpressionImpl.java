@@ -30,7 +30,7 @@ public class PurescriptQualifiedProperNameExpressionImpl extends PurescriptExpre
   @Override
   @NotNull
   public PurescriptQualifiedProperName getQualifiedProperName() {
-    return findNotNullChildByClass(PurescriptQualifiedProperName.class);
+    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptQualifiedProperName.class));
   }
 
 }

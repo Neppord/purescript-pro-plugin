@@ -30,19 +30,19 @@ public class PurescriptGuardedDeclExprImpl extends ASTWrapperPsiElement implemen
   @Override
   @Nullable
   public PurescriptExpression getExpression() {
-    return findChildByClass(PurescriptExpression.class);
+    return PsiTreeUtil.getChildOfType(this, PurescriptExpression.class);
   }
 
   @Override
   @NotNull
   public PurescriptGuard getGuard() {
-    return findNotNullChildByClass(PurescriptGuard.class);
+    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptGuard.class));
   }
 
   @Override
   @Nullable
   public PurescriptWhereBody getWhereBody() {
-    return findChildByClass(PurescriptWhereBody.class);
+    return PsiTreeUtil.getChildOfType(this, PurescriptWhereBody.class);
   }
 
 }

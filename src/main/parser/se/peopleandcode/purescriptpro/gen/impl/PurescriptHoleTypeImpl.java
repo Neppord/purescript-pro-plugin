@@ -30,7 +30,7 @@ public class PurescriptHoleTypeImpl extends PurescriptTypeImpl implements Puresc
   @Override
   @NotNull
   public PurescriptIdentifier getIdentifier() {
-    return findNotNullChildByClass(PurescriptIdentifier.class);
+    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptIdentifier.class));
   }
 
 }

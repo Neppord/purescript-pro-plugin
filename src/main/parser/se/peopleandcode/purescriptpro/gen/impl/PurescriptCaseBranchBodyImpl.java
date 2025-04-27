@@ -30,19 +30,19 @@ public class PurescriptCaseBranchBodyImpl extends ASTWrapperPsiElement implement
   @Override
   @Nullable
   public PurescriptExpression getExpression() {
-    return findChildByClass(PurescriptExpression.class);
+    return PsiTreeUtil.getChildOfType(this, PurescriptExpression.class);
   }
 
   @Override
   @Nullable
   public PurescriptWhereBody getWhereBody() {
-    return findChildByClass(PurescriptWhereBody.class);
+    return PsiTreeUtil.getChildOfType(this, PurescriptWhereBody.class);
   }
 
   @Override
   @NotNull
   public PsiElement getRightArrow() {
-    return findNotNullChildByType(RIGHT_ARROW);
+    return notNullChild(findChildByType(RIGHT_ARROW));
   }
 
 }

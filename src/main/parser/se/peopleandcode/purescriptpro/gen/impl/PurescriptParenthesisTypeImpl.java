@@ -30,7 +30,7 @@ public class PurescriptParenthesisTypeImpl extends PurescriptTypeImpl implements
   @Override
   @Nullable
   public PurescriptType getType() {
-    return findChildByClass(PurescriptType.class);
+    return PsiTreeUtil.getChildOfType(this, PurescriptType.class);
   }
 
 }

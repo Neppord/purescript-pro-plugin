@@ -30,7 +30,7 @@ public class PurescriptRowTypeImpl extends PurescriptTypeImpl implements Purescr
   @Override
   @Nullable
   public PurescriptType getType() {
-    return findChildByClass(PurescriptType.class);
+    return PsiTreeUtil.getChildOfType(this, PurescriptType.class);
   }
 
   @Override

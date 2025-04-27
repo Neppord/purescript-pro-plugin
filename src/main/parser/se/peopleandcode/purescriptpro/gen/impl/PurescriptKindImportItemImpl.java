@@ -30,7 +30,7 @@ public class PurescriptKindImportItemImpl extends PurescriptImportItemImpl imple
   @Override
   @NotNull
   public PurescriptProperName getProperName() {
-    return findNotNullChildByClass(PurescriptProperName.class);
+    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptProperName.class));
   }
 
 }

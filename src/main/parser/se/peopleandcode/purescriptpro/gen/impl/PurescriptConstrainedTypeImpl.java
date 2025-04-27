@@ -36,7 +36,7 @@ public class PurescriptConstrainedTypeImpl extends PurescriptTypeImpl implements
   @Override
   @NotNull
   public PsiElement getRightFatArrow() {
-    return findNotNullChildByType(RIGHT_FAT_ARROW);
+    return notNullChild(findChildByType(RIGHT_FAT_ARROW));
   }
 
 }

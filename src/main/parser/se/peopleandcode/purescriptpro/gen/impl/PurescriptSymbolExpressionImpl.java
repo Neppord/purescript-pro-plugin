@@ -30,7 +30,7 @@ public class PurescriptSymbolExpressionImpl extends PurescriptExpressionImpl imp
   @Override
   @NotNull
   public PurescriptQualifiedSymbol getQualifiedSymbol() {
-    return findNotNullChildByClass(PurescriptQualifiedSymbol.class);
+    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptQualifiedSymbol.class));
   }
 
 }

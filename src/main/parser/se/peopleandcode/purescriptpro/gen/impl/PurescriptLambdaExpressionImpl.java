@@ -42,7 +42,7 @@ public class PurescriptLambdaExpressionImpl extends PurescriptExpressionImpl imp
   @Override
   @Nullable
   public PurescriptExpression getExpression() {
-    return findChildByClass(PurescriptExpression.class);
+    return PsiTreeUtil.getChildOfType(this, PurescriptExpression.class);
   }
 
   @Override
@@ -78,7 +78,7 @@ public class PurescriptLambdaExpressionImpl extends PurescriptExpressionImpl imp
   @Override
   @NotNull
   public PsiElement getRightArrow() {
-    return findNotNullChildByType(RIGHT_ARROW);
+    return notNullChild(findChildByType(RIGHT_ARROW));
   }
 
 }

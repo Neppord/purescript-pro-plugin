@@ -30,7 +30,7 @@ public class PurescriptGuardedDeclImpl extends ASTWrapperPsiElement implements P
   @Override
   @Nullable
   public PurescriptExpression getExpression() {
-    return findChildByClass(PurescriptExpression.class);
+    return PsiTreeUtil.getChildOfType(this, PurescriptExpression.class);
   }
 
   @Override
@@ -42,7 +42,7 @@ public class PurescriptGuardedDeclImpl extends ASTWrapperPsiElement implements P
   @Override
   @Nullable
   public PurescriptWhereBody getWhereBody() {
-    return findChildByClass(PurescriptWhereBody.class);
+    return PsiTreeUtil.getChildOfType(this, PurescriptWhereBody.class);
   }
 
 }

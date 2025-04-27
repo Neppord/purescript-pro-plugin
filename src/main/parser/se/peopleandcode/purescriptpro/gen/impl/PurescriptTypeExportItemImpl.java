@@ -30,13 +30,13 @@ public class PurescriptTypeExportItemImpl extends PurescriptExportItemImpl imple
   @Override
   @Nullable
   public PurescriptConstructors getConstructors() {
-    return findChildByClass(PurescriptConstructors.class);
+    return PsiTreeUtil.getChildOfType(this, PurescriptConstructors.class);
   }
 
   @Override
   @NotNull
   public PurescriptProperName getProperName() {
-    return findNotNullChildByClass(PurescriptProperName.class);
+    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptProperName.class));
   }
 
 }

@@ -42,7 +42,7 @@ public class PurescriptTypeDeclarationImpl extends PurescriptDeclarationImpl imp
   @Override
   @NotNull
   public PurescriptType getType() {
-    return findNotNullChildByClass(PurescriptType.class);
+    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptType.class));
   }
 
   @Override

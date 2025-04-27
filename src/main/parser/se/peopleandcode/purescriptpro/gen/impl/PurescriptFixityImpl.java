@@ -30,13 +30,13 @@ public class PurescriptFixityImpl extends ASTWrapperPsiElement implements Puresc
   @Override
   @NotNull
   public PurescriptExpression getExpression() {
-    return findNotNullChildByClass(PurescriptExpression.class);
+    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptExpression.class));
   }
 
   @Override
   @NotNull
   public PurescriptOp getOp() {
-    return findNotNullChildByClass(PurescriptOp.class);
+    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptOp.class));
   }
 
   @Override

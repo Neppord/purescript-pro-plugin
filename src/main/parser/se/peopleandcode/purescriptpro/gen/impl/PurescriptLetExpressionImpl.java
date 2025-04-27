@@ -30,13 +30,13 @@ public class PurescriptLetExpressionImpl extends PurescriptExpressionImpl implem
   @Override
   @Nullable
   public PurescriptExpression getExpression() {
-    return findChildByClass(PurescriptExpression.class);
+    return PsiTreeUtil.getChildOfType(this, PurescriptExpression.class);
   }
 
   @Override
   @Nullable
   public PurescriptLetBlock getLetBlock() {
-    return findChildByClass(PurescriptLetBlock.class);
+    return PsiTreeUtil.getChildOfType(this, PurescriptLetBlock.class);
   }
 
 }

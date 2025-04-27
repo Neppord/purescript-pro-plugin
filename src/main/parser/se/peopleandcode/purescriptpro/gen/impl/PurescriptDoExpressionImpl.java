@@ -30,7 +30,7 @@ public class PurescriptDoExpressionImpl extends PurescriptExpressionImpl impleme
   @Override
   @NotNull
   public PurescriptDoBlock getDoBlock() {
-    return findNotNullChildByClass(PurescriptDoBlock.class);
+    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptDoBlock.class));
   }
 
 }

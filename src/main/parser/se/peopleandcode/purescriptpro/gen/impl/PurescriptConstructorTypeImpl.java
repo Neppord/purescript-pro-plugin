@@ -30,7 +30,7 @@ public class PurescriptConstructorTypeImpl extends PurescriptTypeImpl implements
   @Override
   @NotNull
   public PurescriptQualifiedProperName getQualifiedProperName() {
-    return findNotNullChildByClass(PurescriptQualifiedProperName.class);
+    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptQualifiedProperName.class));
   }
 
 }

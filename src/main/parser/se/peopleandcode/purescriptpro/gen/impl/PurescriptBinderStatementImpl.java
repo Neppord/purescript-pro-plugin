@@ -30,25 +30,25 @@ public class PurescriptBinderStatementImpl extends PurescriptStatementImpl imple
   @Override
   @NotNull
   public PurescriptBinder getBinder() {
-    return findNotNullChildByClass(PurescriptBinder.class);
+    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptBinder.class));
   }
 
   @Override
   @Nullable
   public PurescriptExpression getExpression() {
-    return findChildByClass(PurescriptExpression.class);
+    return PsiTreeUtil.getChildOfType(this, PurescriptExpression.class);
   }
 
   @Override
   @Nullable
   public PurescriptTypeHint getTypeHint() {
-    return findChildByClass(PurescriptTypeHint.class);
+    return PsiTreeUtil.getChildOfType(this, PurescriptTypeHint.class);
   }
 
   @Override
   @NotNull
   public PsiElement getLeftArrow() {
-    return findNotNullChildByType(LEFT_ARROW);
+    return notNullChild(findChildByType(LEFT_ARROW));
   }
 
 }

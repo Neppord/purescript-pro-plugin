@@ -30,13 +30,13 @@ public class PurescriptTypeSignatureDeclarationImpl extends PurescriptDeclaratio
   @Override
   @NotNull
   public PurescriptProperName getProperName() {
-    return findNotNullChildByClass(PurescriptProperName.class);
+    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptProperName.class));
   }
 
   @Override
   @NotNull
   public PurescriptTypeHint getTypeHint() {
-    return findNotNullChildByClass(PurescriptTypeHint.class);
+    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptTypeHint.class));
   }
 
 }

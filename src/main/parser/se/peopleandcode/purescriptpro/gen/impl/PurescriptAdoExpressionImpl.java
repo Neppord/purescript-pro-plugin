@@ -30,13 +30,13 @@ public class PurescriptAdoExpressionImpl extends PurescriptExpressionImpl implem
   @Override
   @NotNull
   public PurescriptDoBlock getDoBlock() {
-    return findNotNullChildByClass(PurescriptDoBlock.class);
+    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptDoBlock.class));
   }
 
   @Override
   @Nullable
   public PurescriptExpression getExpression() {
-    return findChildByClass(PurescriptExpression.class);
+    return PsiTreeUtil.getChildOfType(this, PurescriptExpression.class);
   }
 
 }
