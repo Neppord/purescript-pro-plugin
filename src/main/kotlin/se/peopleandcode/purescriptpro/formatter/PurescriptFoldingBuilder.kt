@@ -9,7 +9,7 @@ import com.intellij.openapi.editor.Document
 import com.intellij.openapi.util.TextRange
 import com.intellij.psi.PsiElement
 import com.intellij.psi.util.PsiTreeUtil
-import se.peopleandcode.purescriptpro.PurescriptFile
+import se.peopleandcode.purescriptpro.file.PurescriptFile
 import se.peopleandcode.purescriptpro.gen.PurescriptTokens.IMPORTS
 import se.peopleandcode.purescriptpro.gen.psi.PurescriptDoExpression
 import se.peopleandcode.purescriptpro.gen.psi.PurescriptImports

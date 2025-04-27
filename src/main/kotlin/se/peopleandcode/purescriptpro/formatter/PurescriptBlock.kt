@@ -8,9 +8,7 @@ import com.intellij.lang.ASTNode
 import com.intellij.lang.tree.util.children
 import com.intellij.psi.TokenType.WHITE_SPACE
 import com.intellij.psi.formatter.common.AbstractBlock
-import com.intellij.psi.util.parents
-import se.peopleandcode.purescriptpro.PurescriptFile
-import se.peopleandcode.purescriptpro.gen.PurescriptTokens.LOWER
+import se.peopleandcode.purescriptpro.file.PurescriptFile
 import se.peopleandcode.purescriptpro.gen.psi.*
 
 class PurescriptBlock(private val node: ASTNode, private val spacingBuilder: SpacingBuilder) :

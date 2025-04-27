@@ -10,6 +10,8 @@ import com.intellij.psi.PsiElement
 import com.intellij.psi.PsiFile
 import com.intellij.psi.tree.IFileElementType
 import com.intellij.psi.tree.TokenSet
+import se.peopleandcode.purescriptpro.file.PurescriptFile
+import se.peopleandcode.purescriptpro.file.PurescriptIFileElement
 import se.peopleandcode.purescriptpro.gen.PurescriptParser
 import se.peopleandcode.purescriptpro.gen.PurescriptTokens
 

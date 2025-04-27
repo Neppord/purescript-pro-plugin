@@ -1,6 +1,8 @@
-package se.peopleandcode.purescriptpro
+package se.peopleandcode.purescriptpro.file
 
 import com.intellij.openapi.fileTypes.LanguageFileType
+import se.peopleandcode.purescriptpro.Icons
+import se.peopleandcode.purescriptpro.PurescriptLanguage
 import javax.swing.Icon
 
 class PurescriptFileType: LanguageFileType(PurescriptLanguage) {

@@ -15,7 +15,7 @@
         <fileType
                 name="Purescript"
                 language="Purescript"
-                implementationClass="se.peopleandcode.purescriptpro.PurescriptFileType"
+                implementationClass="se.peopleandcode.purescriptpro.file.PurescriptFileType"
                 extensions="purs"
         />
         <lang.syntaxHighlighter
