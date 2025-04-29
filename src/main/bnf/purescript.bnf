@@ -97,6 +97,7 @@ module_head ::= "module" module_name [exports] "where" <<set_offside [imports]>>
   {
   stubClass="se.peopleandcode.purescriptpro.stubs.PurescriptModuleHeadStub"
   elementTypeFactory="se.peopleandcode.purescriptpro.stubs.StubTypeHolder.getType"
+  mixin="se.peopleandcode.purescriptpro.stubs.PurescriptModuleHeadMixin"
   };
 
 exports ::= "(" <<ignore_offside (export_item ("," export_item)*) >>")";
