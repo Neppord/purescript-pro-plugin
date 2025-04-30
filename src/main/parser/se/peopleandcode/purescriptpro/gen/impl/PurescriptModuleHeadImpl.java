@@ -8,18 +8,18 @@ import com.intellij.psi.PsiElement;
 import com.intellij.psi.PsiElementVisitor;
 import com.intellij.psi.util.PsiTreeUtil;
 import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
-import se.peopleandcode.purescriptpro.stubs.PurescriptModuleHeadMixin;
+import se.peopleandcode.purescriptpro.stubs.ModuleHeadMixin;
 import se.peopleandcode.purescriptpro.gen.psi.*;
 import com.intellij.psi.stubs.IStubElementType;
-import se.peopleandcode.purescriptpro.stubs.PurescriptModuleHeadStub;
+import se.peopleandcode.purescriptpro.stubs.ModuleHeadStub;
 
-public class PurescriptModuleHeadImpl extends PurescriptModuleHeadMixin implements PurescriptModuleHead {
+public class PurescriptModuleHeadImpl extends ModuleHeadMixin implements PurescriptModuleHead {
 
   public PurescriptModuleHeadImpl(ASTNode node) {
     super(node);
   }
 
-  public PurescriptModuleHeadImpl(PurescriptModuleHeadStub stub, IStubElementType stubType) {
+  public PurescriptModuleHeadImpl(ModuleHeadStub stub, IStubElementType stubType) {
     super(stub, stubType);
   }
 
@@ -41,8 +41,8 @@ public class PurescriptModuleHeadImpl extends PurescriptModuleHeadMixin implemen
 
   @Override
   @NotNull
-  public PurescriptModuleName getModuleName() {
-    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptModuleName.class));
+  public PurescriptModuleIdentifier getModuleIdentifier() {
+    return notNullChild(PsiTreeUtil.getStubChildOfType(this, PurescriptModuleIdentifier.class));
   }
 
 }

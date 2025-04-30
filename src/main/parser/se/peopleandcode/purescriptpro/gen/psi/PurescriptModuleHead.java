@@ -5,14 +5,14 @@ import java.util.List;
 import org.jetbrains.annotations.*;
 import com.intellij.psi.PsiElement;
 import com.intellij.psi.StubBasedPsiElement;
-import se.peopleandcode.purescriptpro.stubs.PurescriptModuleHeadStub;
+import se.peopleandcode.purescriptpro.stubs.ModuleHeadStub;
 
-public interface PurescriptModuleHead extends PsiElement, StubBasedPsiElement<PurescriptModuleHeadStub> {
+public interface PurescriptModuleHead extends PsiElement, StubBasedPsiElement<ModuleHeadStub> {
 
   @Nullable
   PurescriptExports getExports();
 
   @NotNull
-  PurescriptModuleName getModuleName();
+  PurescriptModuleIdentifier getModuleIdentifier();
 
 }

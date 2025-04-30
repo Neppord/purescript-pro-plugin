@@ -10,7 +10,10 @@ public interface PurescriptImportDecl extends PsiElement {
   @Nullable
   PurescriptImportItemList getImportItemList();
 
+  @Nullable
+  PurescriptModuleAlias getModuleAlias();
+
   @NotNull
-  List<PurescriptModuleName> getModuleNameList();
+  PurescriptModuleReference getModuleReference();
 
 }

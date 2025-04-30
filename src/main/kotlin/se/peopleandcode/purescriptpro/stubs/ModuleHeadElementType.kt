@@ -9,28 +9,27 @@ import se.peopleandcode.purescriptpro.PurescriptStubElementType
 import se.peopleandcode.purescriptpro.gen.impl.PurescriptModuleHeadImpl
 import se.peopleandcode.purescriptpro.gen.psi.PurescriptModuleHead
 
-object PurescriptModuleHeadElementType :
-    PurescriptStubElementType<PurescriptModuleHeadStub, PurescriptModuleHead>("MODULE_HEAD") {
-    override fun createPsi(stub: PurescriptModuleHeadStub) =
+object ModuleHeadElementType :
+    PurescriptStubElementType<ModuleHeadStub, PurescriptModuleHead>("MODULE_HEAD") {
+    override fun createPsi(stub: ModuleHeadStub) =
         PurescriptModuleHeadImpl(stub, this)
 
     override fun createStub(
         psi: PurescriptModuleHead,
         parentStub: StubElement<out PsiElement?>?
-    ): PurescriptModuleHeadStub =
-        PurescriptModuleHeadStub(psi.moduleName.text, parentStub)
+    ): ModuleHeadStub =
+        ModuleHeadStub(psi.moduleIdentifier.text, parentStub)
 
-    override fun serialize(stub: PurescriptModuleHeadStub, dataStream: StubOutputStream) {
+    override fun serialize(stub: ModuleHeadStub, dataStream: StubOutputStream) {
         dataStream.writeName(stub.moduleName)
     }
 
-    override fun deserialize(dataStream: StubInputStream, parentStub: StubElement<*>?): PurescriptModuleHeadStub =
-        PurescriptModuleHeadStub(
+    override fun deserialize(dataStream: StubInputStream, parentStub: StubElement<*>?): ModuleHeadStub =
+        ModuleHeadStub(
             dataStream.readNameString()!!,
             parentStub
         )
 
-    override fun indexStub(stub: PurescriptModuleHeadStub, sink: IndexSink) {
-        sink.occurrence(moduleNameIndexKey, stub.moduleName)
+    override fun indexStub(stub: ModuleHeadStub, sink: IndexSink) {
     }
 }

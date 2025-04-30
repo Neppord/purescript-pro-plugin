@@ -34,9 +34,15 @@ public class PurescriptImportDeclImpl extends ASTWrapperPsiElement implements Pu
   }
 
   @Override
+  @Nullable
+  public PurescriptModuleAlias getModuleAlias() {
+    return PsiTreeUtil.getChildOfType(this, PurescriptModuleAlias.class);
+  }
+
+  @Override
   @NotNull
-  public List<PurescriptModuleName> getModuleNameList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, PurescriptModuleName.class);
+  public PurescriptModuleReference getModuleReference() {
+    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptModuleReference.class));
   }
 
 }

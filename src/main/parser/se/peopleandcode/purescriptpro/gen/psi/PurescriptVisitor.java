@@ -307,6 +307,10 @@ public class PurescriptVisitor extends PsiElementVisitor {
     visitExpression(o);
   }
 
+  public void visitModuleAlias(@NotNull PurescriptModuleAlias o) {
+    visitPsiElement(o);
+  }
+
   public void visitModuleBody(@NotNull PurescriptModuleBody o) {
     visitPsiElement(o);
   }
@@ -319,7 +323,11 @@ public class PurescriptVisitor extends PsiElementVisitor {
     visitPsiElement(o);
   }
 
-  public void visitModuleName(@NotNull PurescriptModuleName o) {
+  public void visitModuleIdentifier(@NotNull PurescriptModuleIdentifier o) {
+    visitPsiElement(o);
+  }
+
+  public void visitModuleReference(@NotNull PurescriptModuleReference o) {
     visitPsiElement(o);
   }
 

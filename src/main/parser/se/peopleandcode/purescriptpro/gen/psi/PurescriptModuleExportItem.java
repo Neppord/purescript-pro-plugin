@@ -8,6 +8,6 @@ import com.intellij.psi.PsiElement;
 public interface PurescriptModuleExportItem extends PurescriptExportItem {
 
   @NotNull
-  PurescriptModuleName getModuleName();
+  PurescriptModuleReference getModuleReference();
 
 }

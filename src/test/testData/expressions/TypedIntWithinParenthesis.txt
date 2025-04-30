@@ -2,7 +2,7 @@ PurescriptIFileElement
   PurescriptModuleHeadImpl(MODULE_HEAD)
     PsiElement(module)('module')
     PsiWhiteSpace(' ')
-    PurescriptModuleNameImpl(MODULE_NAME)
+    PurescriptModuleIdentifierImpl(MODULE_NAME)
       PsiElement(UPPER)('TypedIntWithinParenthesis')
     PsiWhiteSpace(' ')
     PsiElement(where)('where')

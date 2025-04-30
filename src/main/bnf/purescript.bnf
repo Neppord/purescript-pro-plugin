@@ -93,12 +93,21 @@
 purescript_file ::= module_head module_body ;
 
 
-module_head ::= "module" module_name [exports] "where" <<set_offside [imports]>>
+module_head ::= "module" module_identifier [exports] "where" <<set_offside [imports]>>
   {
-  stubClass="se.peopleandcode.purescriptpro.stubs.PurescriptModuleHeadStub"
-  elementTypeFactory="se.peopleandcode.purescriptpro.stubs.StubTypeHolder.getType"
-  mixin="se.peopleandcode.purescriptpro.stubs.PurescriptModuleHeadMixin"
+  stubClass="se.peopleandcode.purescriptpro.stubs.ModuleHeadStub"
+  elementTypeFactory="se.peopleandcode.purescriptpro.stubs.ModuleHeadMixin.getType"
+  mixin="se.peopleandcode.purescriptpro.stubs.ModuleHeadMixin"
   };
+
+module_identifier ::= module_name
+  {
+    stubClass="se.peopleandcode.purescriptpro.stubs.ModuleIdentifierStub"
+    elementTypeFactory="se.peopleandcode.purescriptpro.stubs.ModuleIdentifierMixin.getType"
+    mixin="se.peopleandcode.purescriptpro.stubs.ModuleIdentifierMixin"
+  };
+module_alias ::= module_name;
+
 
 exports ::= "(" <<ignore_offside (export_item ("," export_item)*) >>")";
 export_item ::= value_export_item
@@ -113,14 +122,16 @@ symbol_export_item ::= symbol;
 type_export_item ::= proper_name [constructors];
 type_symbol_export_item ::= "type" symbol;
 class_export_item ::= "class" proper_name;
-module_export_item ::= "module" module_name;
+module_export_item ::= "module" module_reference;
+module_reference ::= module_name;
+
 
 
 module_body ::= << set_offside declarations >>;
 
 imports ::= (<<on_offside>> import_decl)+;
-import_decl ::= "import" module_name ["hiding"] [import_item_list] [alias] ;
-private alias ::= "as" module_name;
+import_decl ::= "import" module_reference ["hiding"] [import_item_list] [alias] ;
+private alias ::= "as" module_alias;
 import_item_list ::= "(" import_item ("," import_item)* ")";
 import_item ::=
      ( symbol_import_item
@@ -493,7 +504,7 @@ qualified_proper_name ::= qualification proper_name ;
 qualified_symbol ::=  qualification symbol ;
 qualified_operator ::= qualification op ;
 op ::= (OPERATOR | LEFT_FAT_ARROW | '-' | ':') ;
-module_name ::= UPPER ("." UPPER)*;
+private module_name ::= UPPER ("." UPPER)*;
 private string ::= RAW_STRING | STRING;
 private number ::= INT | NUMBER;
 private boolean ::= "true" | "false";

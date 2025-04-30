@@ -8,17 +8,23 @@ import com.intellij.psi.PsiElement;
 import com.intellij.psi.PsiElementVisitor;
 import com.intellij.psi.util.PsiTreeUtil;
 import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
-import com.intellij.extapi.psi.ASTWrapperPsiElement;
+import se.peopleandcode.purescriptpro.stubs.ModuleIdentifierMixin;
 import se.peopleandcode.purescriptpro.gen.psi.*;
+import com.intellij.psi.stubs.IStubElementType;
+import se.peopleandcode.purescriptpro.stubs.ModuleIdentifierStub;
 
-public class PurescriptModuleNameImpl extends ASTWrapperPsiElement implements PurescriptModuleName {
+public class PurescriptModuleIdentifierImpl extends ModuleIdentifierMixin implements PurescriptModuleIdentifier {
 
-  public PurescriptModuleNameImpl(@NotNull ASTNode node) {
+  public PurescriptModuleIdentifierImpl(ASTNode node) {
     super(node);
   }
 
+  public PurescriptModuleIdentifierImpl(ModuleIdentifierStub stub, IStubElementType stubType) {
+    super(stub, stubType);
+  }
+
   public void accept(@NotNull PurescriptVisitor visitor) {
-    visitor.visitModuleName(this);
+    visitor.visitModuleIdentifier(this);
   }
 
   @Override

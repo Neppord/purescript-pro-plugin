@@ -29,8 +29,8 @@ public class PurescriptModuleExportItemImpl extends PurescriptExportItemImpl imp
 
   @Override
   @NotNull
-  public PurescriptModuleName getModuleName() {
-    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptModuleName.class));
+  public PurescriptModuleReference getModuleReference() {
+    return notNullChild(PsiTreeUtil.getChildOfType(this, PurescriptModuleReference.class));
   }
 
 }
