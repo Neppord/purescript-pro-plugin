@@ -2,7 +2,6 @@
     parserClass="se.peopleandcode.purescriptpro.gen.PurescriptParser"
     parserUtilClass="se.peopleandcode.purescriptpro.parser.ParserUtil"
     extends="com.intellij.extapi.psi.ASTWrapperPsiElement"
-    psiClassPrefix="Purescript"
     psiImplClassSuffix="Impl"
     psiPackage="se.peopleandcode.purescriptpro.gen.psi"
     psiImplPackage="se.peopleandcode.purescriptpro.gen.impl"

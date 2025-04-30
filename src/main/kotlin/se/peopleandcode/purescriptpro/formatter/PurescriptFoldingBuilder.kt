@@ -11,8 +11,8 @@ import com.intellij.psi.PsiElement
 import com.intellij.psi.util.PsiTreeUtil
 import se.peopleandcode.purescriptpro.file.PurescriptFile
 import se.peopleandcode.purescriptpro.gen.PurescriptTokens.IMPORTS
-import se.peopleandcode.purescriptpro.gen.psi.PurescriptDoExpression
-import se.peopleandcode.purescriptpro.gen.psi.PurescriptImports
+import se.peopleandcode.purescriptpro.gen.psi.DoExpression
+import se.peopleandcode.purescriptpro.gen.psi.Imports
 
 class PurescriptFoldingBuilder : FoldingBuilderEx() {
     override fun buildFoldRegions(root: PsiElement, document: Document, quick: Boolean): Array<FoldingDescriptor> {
@@ -20,7 +20,7 @@ class PurescriptFoldingBuilder : FoldingBuilderEx() {
         val res = mutableListOf<FoldingDescriptor>()
         PsiTreeUtil.processElements(root) {
             when (it) {
-                is PurescriptImports -> {
+                is Imports -> {
                     if (it.importDeclList.isNotEmpty()) {
                         val range = it.textRange
                         val start = range.startOffset + "import ".length
@@ -30,7 +30,7 @@ class PurescriptFoldingBuilder : FoldingBuilderEx() {
                         res.add(descriptor)
                     }
                 }
-                is PurescriptDoExpression -> {
+                is DoExpression -> {
                     val range = it.textRange
                     val start = range.startOffset + it.text.takeWhitespaces().length
                     val end = range.endOffset

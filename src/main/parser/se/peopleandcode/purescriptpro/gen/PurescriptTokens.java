@@ -218,382 +218,382 @@ public interface PurescriptTokens {
     public static PsiElement createElement(ASTNode node) {
       IElementType type = node.getElementType();
       if (type == ACCESSOR_EXPRESSION) {
-        return new PurescriptAccessorExpressionImpl(node);
+        return new AccessorExpressionImpl(node);
       }
       else if (type == ADO_EXPRESSION) {
-        return new PurescriptAdoExpressionImpl(node);
+        return new AdoExpressionImpl(node);
       }
       else if (type == ALL_CONSTRUCTORS) {
-        return new PurescriptAllConstructorsImpl(node);
+        return new AllConstructorsImpl(node);
       }
       else if (type == APP_TYPE) {
-        return new PurescriptAppTypeImpl(node);
+        return new AppTypeImpl(node);
       }
       else if (type == ARRAY_BINDER) {
-        return new PurescriptArrayBinderImpl(node);
+        return new ArrayBinderImpl(node);
       }
       else if (type == ARRAY_EXPRESSION) {
-        return new PurescriptArrayExpressionImpl(node);
+        return new ArrayExpressionImpl(node);
       }
       else if (type == ARROW_SYMBOL_TYPE) {
-        return new PurescriptArrowSymbolTypeImpl(node);
+        return new ArrowSymbolTypeImpl(node);
       }
       else if (type == AT_EXPRESSION) {
-        return new PurescriptAtExpressionImpl(node);
+        return new AtExpressionImpl(node);
       }
       else if (type == BACKTICK_EXPRESSION) {
-        return new PurescriptBacktickExpressionImpl(node);
+        return new BacktickExpressionImpl(node);
       }
       else if (type == BACKTICK_OPERATOR) {
-        return new PurescriptBacktickOperatorImpl(node);
+        return new BacktickOperatorImpl(node);
       }
       else if (type == BINDER) {
-        return new PurescriptBinderImpl(node);
+        return new BinderImpl(node);
       }
       else if (type == BINDER_STATEMENT) {
-        return new PurescriptBinderStatementImpl(node);
+        return new BinderStatementImpl(node);
       }
       else if (type == BOOLEAN_EXPRESSION) {
-        return new PurescriptBooleanExpressionImpl(node);
+        return new BooleanExpressionImpl(node);
       }
       else if (type == CALL_EXPRESSION) {
-        return new PurescriptCallExpressionImpl(node);
+        return new CallExpressionImpl(node);
       }
       else if (type == CASE_BODY) {
-        return new PurescriptCaseBodyImpl(node);
+        return new CaseBodyImpl(node);
       }
       else if (type == CASE_BRANCH) {
-        return new PurescriptCaseBranchImpl(node);
+        return new CaseBranchImpl(node);
       }
       else if (type == CASE_BRANCH_BODY) {
-        return new PurescriptCaseBranchBodyImpl(node);
+        return new CaseBranchBodyImpl(node);
       }
       else if (type == CASE_EXPRESSION) {
-        return new PurescriptCaseExpressionImpl(node);
+        return new CaseExpressionImpl(node);
       }
       else if (type == CASE_HEAD) {
-        return new PurescriptCaseHeadImpl(node);
+        return new CaseHeadImpl(node);
       }
       else if (type == CHAR_EXPRESSION) {
-        return new PurescriptCharExpressionImpl(node);
+        return new CharExpressionImpl(node);
       }
       else if (type == CLASS_DECLARATION) {
-        return new PurescriptClassDeclarationImpl(node);
+        return new ClassDeclarationImpl(node);
       }
       else if (type == CLASS_EXPORT_ITEM) {
-        return new PurescriptClassExportItemImpl(node);
+        return new ClassExportItemImpl(node);
       }
       else if (type == CLASS_IMPORT_ITEM) {
-        return new PurescriptClassImportItemImpl(node);
+        return new ClassImportItemImpl(node);
       }
       else if (type == CLASS_SIGNATURE_DECLARATION) {
-        return new PurescriptClassSignatureDeclarationImpl(node);
+        return new ClassSignatureDeclarationImpl(node);
       }
       else if (type == CONSTRAINED_TYPE) {
-        return new PurescriptConstrainedTypeImpl(node);
+        return new ConstrainedTypeImpl(node);
       }
       else if (type == CONSTRAINT) {
-        return new PurescriptConstraintImpl(node);
+        return new ConstraintImpl(node);
       }
       else if (type == CONSTRAINTS) {
-        return new PurescriptConstraintsImpl(node);
+        return new ConstraintsImpl(node);
       }
       else if (type == CONSTRUCTOR_TYPE) {
-        return new PurescriptConstructorTypeImpl(node);
+        return new ConstructorTypeImpl(node);
       }
       else if (type == DATA_DECLARATION) {
-        return new PurescriptDataDeclarationImpl(node);
+        return new DataDeclarationImpl(node);
       }
       else if (type == DATA_SIGNATURE_DECLARATION) {
-        return new PurescriptDataSignatureDeclarationImpl(node);
+        return new DataSignatureDeclarationImpl(node);
       }
       else if (type == DECLARATION) {
-        return new PurescriptDeclarationImpl(node);
+        return new DeclarationImpl(node);
       }
       else if (type == DECLARATIONS) {
-        return new PurescriptDeclarationsImpl(node);
+        return new DeclarationsImpl(node);
       }
       else if (type == DERIVE_DECLARATION) {
-        return new PurescriptDeriveDeclarationImpl(node);
+        return new DeriveDeclarationImpl(node);
       }
       else if (type == DERIVE_NEW_TYPE_DECLARATION) {
-        return new PurescriptDeriveNewTypeDeclarationImpl(node);
+        return new DeriveNewTypeDeclarationImpl(node);
       }
       else if (type == DO_BLOCK) {
-        return new PurescriptDoBlockImpl(node);
+        return new DoBlockImpl(node);
       }
       else if (type == DO_EXPRESSION) {
-        return new PurescriptDoExpressionImpl(node);
+        return new DoExpressionImpl(node);
       }
       else if (type == EMPTY_TYPE) {
-        return new PurescriptEmptyTypeImpl(node);
+        return new EmptyTypeImpl(node);
       }
       else if (type == EXPORTS) {
-        return new PurescriptExportsImpl(node);
+        return new ExportsImpl(node);
       }
       else if (type == EXPRESSION_STATEMENT) {
-        return new PurescriptExpressionStatementImpl(node);
+        return new ExpressionStatementImpl(node);
       }
       else if (type == FIXITY) {
-        return new PurescriptFixityImpl(node);
+        return new FixityImpl(node);
       }
       else if (type == FIXITY_DECLARATION) {
-        return new PurescriptFixityDeclarationImpl(node);
+        return new FixityDeclarationImpl(node);
       }
       else if (type == FORALL_TYPE) {
-        return new PurescriptForallTypeImpl(node);
+        return new ForallTypeImpl(node);
       }
       else if (type == FOREIGN_IMPORT_DATA_DECLARATION) {
-        return new PurescriptForeignImportDataDeclarationImpl(node);
+        return new ForeignImportDataDeclarationImpl(node);
       }
       else if (type == FOREIGN_IMPORT_DECLARATION) {
-        return new PurescriptForeignImportDeclarationImpl(node);
+        return new ForeignImportDeclarationImpl(node);
       }
       else if (type == FOREIGN_IMPORT_KIND_DECLARATION) {
-        return new PurescriptForeignImportKindDeclarationImpl(node);
+        return new ForeignImportKindDeclarationImpl(node);
       }
       else if (type == FUNCTION_TYPE) {
-        return new PurescriptFunctionTypeImpl(node);
+        return new FunctionTypeImpl(node);
       }
       else if (type == GUARD) {
-        return new PurescriptGuardImpl(node);
+        return new GuardImpl(node);
       }
       else if (type == GUARDED_DECL) {
-        return new PurescriptGuardedDeclImpl(node);
+        return new GuardedDeclImpl(node);
       }
       else if (type == GUARDED_DECL_EXPR) {
-        return new PurescriptGuardedDeclExprImpl(node);
+        return new GuardedDeclExprImpl(node);
       }
       else if (type == HINTED_TYPE) {
-        return new PurescriptHintedTypeImpl(node);
+        return new HintedTypeImpl(node);
       }
       else if (type == HOLE_EXPRESSION) {
-        return new PurescriptHoleExpressionImpl(node);
+        return new HoleExpressionImpl(node);
       }
       else if (type == HOLE_TYPE) {
-        return new PurescriptHoleTypeImpl(node);
+        return new HoleTypeImpl(node);
       }
       else if (type == IDENTIFIER) {
-        return new PurescriptIdentifierImpl(node);
+        return new IdentifierImpl(node);
       }
       else if (type == IF_EXPRESSION) {
-        return new PurescriptIfExpressionImpl(node);
+        return new IfExpressionImpl(node);
       }
       else if (type == IMPORTS) {
-        return new PurescriptImportsImpl(node);
+        return new ImportsImpl(node);
       }
       else if (type == IMPORT_DECL) {
-        return new PurescriptImportDeclImpl(node);
+        return new ImportDeclImpl(node);
       }
       else if (type == IMPORT_ITEM_LIST) {
-        return new PurescriptImportItemListImpl(node);
+        return new ImportItemListImpl(node);
       }
       else if (type == INSTANCE_ARGUMENTS) {
-        return new PurescriptInstanceArgumentsImpl(node);
+        return new InstanceArgumentsImpl(node);
       }
       else if (type == INSTANCE_BODY) {
-        return new PurescriptInstanceBodyImpl(node);
+        return new InstanceBodyImpl(node);
       }
       else if (type == INSTANCE_DECLARATION) {
-        return new PurescriptInstanceDeclarationImpl(node);
+        return new InstanceDeclarationImpl(node);
       }
       else if (type == INSTANCE_HEAD) {
-        return new PurescriptInstanceHeadImpl(node);
+        return new InstanceHeadImpl(node);
       }
       else if (type == INSTANCE_NAME) {
-        return new PurescriptInstanceNameImpl(node);
+        return new InstanceNameImpl(node);
       }
       else if (type == INT_TYPE) {
-        return new PurescriptIntTypeImpl(node);
+        return new IntTypeImpl(node);
       }
       else if (type == KINDED_TYPE) {
-        return new PurescriptKindedTypeImpl(node);
+        return new KindedTypeImpl(node);
       }
       else if (type == KIND_IMPORT_ITEM) {
-        return new PurescriptKindImportItemImpl(node);
+        return new KindImportItemImpl(node);
       }
       else if (type == LAMBDA_EXPRESSION) {
-        return new PurescriptLambdaExpressionImpl(node);
+        return new LambdaExpressionImpl(node);
       }
       else if (type == LET_BLOCK) {
-        return new PurescriptLetBlockImpl(node);
+        return new LetBlockImpl(node);
       }
       else if (type == LET_EXPRESSION) {
-        return new PurescriptLetExpressionImpl(node);
+        return new LetExpressionImpl(node);
       }
       else if (type == LET_STATEMENT) {
-        return new PurescriptLetStatementImpl(node);
+        return new LetStatementImpl(node);
       }
       else if (type == MINUS_EXPRESSION) {
-        return new PurescriptMinusExpressionImpl(node);
+        return new MinusExpressionImpl(node);
       }
       else if (type == MODULE_ALIAS) {
-        return new PurescriptModuleAliasImpl(node);
+        return new ModuleAliasImpl(node);
       }
       else if (type == MODULE_BODY) {
-        return new PurescriptModuleBodyImpl(node);
+        return new ModuleBodyImpl(node);
       }
       else if (type == MODULE_EXPORT_ITEM) {
-        return new PurescriptModuleExportItemImpl(node);
+        return new ModuleExportItemImpl(node);
       }
       else if (type == MODULE_HEAD) {
-        return new PurescriptModuleHeadImpl(node);
+        return new ModuleHeadImpl(node);
       }
       else if (type == MODULE_IDENTIFIER) {
-        return new PurescriptModuleIdentifierImpl(node);
+        return new ModuleIdentifierImpl(node);
       }
       else if (type == MODULE_REFERENCE) {
-        return new PurescriptModuleReferenceImpl(node);
+        return new ModuleReferenceImpl(node);
       }
       else if (type == NAKED_BINDER_LET_BINDING) {
-        return new PurescriptNakedBinderLetBindingImpl(node);
+        return new NakedBinderLetBindingImpl(node);
       }
       else if (type == NEGATIVE_INT_TYPE) {
-        return new PurescriptNegativeIntTypeImpl(node);
+        return new NegativeIntTypeImpl(node);
       }
       else if (type == NEWTYPE_DECLARATION) {
-        return new PurescriptNewtypeDeclarationImpl(node);
+        return new NewtypeDeclarationImpl(node);
       }
       else if (type == NEWTYPE_SIGNATURE_DECLARATION) {
-        return new PurescriptNewtypeSignatureDeclarationImpl(node);
+        return new NewtypeSignatureDeclarationImpl(node);
       }
       else if (type == NO_CONSTRUCTORS) {
-        return new PurescriptNoConstructorsImpl(node);
+        return new NoConstructorsImpl(node);
       }
       else if (type == NUMBER_EXPRESSION) {
-        return new PurescriptNumberExpressionImpl(node);
+        return new NumberExpressionImpl(node);
       }
       else if (type == OP) {
-        return new PurescriptOpImpl(node);
+        return new OpImpl(node);
       }
       else if (type == OPERATOR_EXPRESSION) {
-        return new PurescriptOperatorExpressionImpl(node);
+        return new OperatorExpressionImpl(node);
       }
       else if (type == OPERATOR_TYPE) {
-        return new PurescriptOperatorTypeImpl(node);
+        return new OperatorTypeImpl(node);
       }
       else if (type == PARENTHESIS_EXPRESSION) {
-        return new PurescriptParenthesisExpressionImpl(node);
+        return new ParenthesisExpressionImpl(node);
       }
       else if (type == PARENTHESIS_TYPE) {
-        return new PurescriptParenthesisTypeImpl(node);
+        return new ParenthesisTypeImpl(node);
       }
       else if (type == PROPER_NAME) {
-        return new PurescriptProperNameImpl(node);
+        return new ProperNameImpl(node);
       }
       else if (type == QUALIFIED_IDENTIFIER_EXPRESSION) {
-        return new PurescriptQualifiedIdentifierExpressionImpl(node);
+        return new QualifiedIdentifierExpressionImpl(node);
       }
       else if (type == QUALIFIED_OPERATOR) {
-        return new PurescriptQualifiedOperatorImpl(node);
+        return new QualifiedOperatorImpl(node);
       }
       else if (type == QUALIFIED_PROPER_NAME) {
-        return new PurescriptQualifiedProperNameImpl(node);
+        return new QualifiedProperNameImpl(node);
       }
       else if (type == QUALIFIED_PROPER_NAME_EXPRESSION) {
-        return new PurescriptQualifiedProperNameExpressionImpl(node);
+        return new QualifiedProperNameExpressionImpl(node);
       }
       else if (type == QUALIFIED_SYMBOL) {
-        return new PurescriptQualifiedSymbolImpl(node);
+        return new QualifiedSymbolImpl(node);
       }
       else if (type == RECORD_BINDER) {
-        return new PurescriptRecordBinderImpl(node);
+        return new RecordBinderImpl(node);
       }
       else if (type == RECORD_EXPRESSION) {
-        return new PurescriptRecordExpressionImpl(node);
+        return new RecordExpressionImpl(node);
       }
       else if (type == RECORD_TYPE) {
-        return new PurescriptRecordTypeImpl(node);
+        return new RecordTypeImpl(node);
       }
       else if (type == RECORD_UPDATE_EXPRESSION) {
-        return new PurescriptRecordUpdateExpressionImpl(node);
+        return new RecordUpdateExpressionImpl(node);
       }
       else if (type == ROLE_DECLARATION) {
-        return new PurescriptRoleDeclarationImpl(node);
+        return new RoleDeclarationImpl(node);
       }
       else if (type == ROW_TYPE) {
-        return new PurescriptRowTypeImpl(node);
+        return new RowTypeImpl(node);
       }
       else if (type == SOME_CONSTRUCTORS) {
-        return new PurescriptSomeConstructorsImpl(node);
+        return new SomeConstructorsImpl(node);
       }
       else if (type == STRING_EXPRESSION) {
-        return new PurescriptStringExpressionImpl(node);
+        return new StringExpressionImpl(node);
       }
       else if (type == STRING_TYPE) {
-        return new PurescriptStringTypeImpl(node);
+        return new StringTypeImpl(node);
       }
       else if (type == SYMBOL_EXPORT_ITEM) {
-        return new PurescriptSymbolExportItemImpl(node);
+        return new SymbolExportItemImpl(node);
       }
       else if (type == SYMBOL_EXPRESSION) {
-        return new PurescriptSymbolExpressionImpl(node);
+        return new SymbolExpressionImpl(node);
       }
       else if (type == SYMBOL_IMPORT_ITEM) {
-        return new PurescriptSymbolImportItemImpl(node);
+        return new SymbolImportItemImpl(node);
       }
       else if (type == SYMBOL_TYPE) {
-        return new PurescriptSymbolTypeImpl(node);
+        return new SymbolTypeImpl(node);
       }
       else if (type == TYPE_DECLARATION) {
-        return new PurescriptTypeDeclarationImpl(node);
+        return new TypeDeclarationImpl(node);
       }
       else if (type == TYPE_EXPORT_ITEM) {
-        return new PurescriptTypeExportItemImpl(node);
+        return new TypeExportItemImpl(node);
       }
       else if (type == TYPE_EXPRESSION) {
-        return new PurescriptTypeExpressionImpl(node);
+        return new TypeExpressionImpl(node);
       }
       else if (type == TYPE_HINT) {
-        return new PurescriptTypeHintImpl(node);
+        return new TypeHintImpl(node);
       }
       else if (type == TYPE_IMPORT_ITEM) {
-        return new PurescriptTypeImportItemImpl(node);
+        return new TypeImportItemImpl(node);
       }
       else if (type == TYPE_SIGNATURE_DECLARATION) {
-        return new PurescriptTypeSignatureDeclarationImpl(node);
+        return new TypeSignatureDeclarationImpl(node);
       }
       else if (type == TYPE_SYMBOL_EXPORT_ITEM) {
-        return new PurescriptTypeSymbolExportItemImpl(node);
+        return new TypeSymbolExportItemImpl(node);
       }
       else if (type == TYPE_SYMBOL_IMPORT_ITEM) {
-        return new PurescriptTypeSymbolImportItemImpl(node);
+        return new TypeSymbolImportItemImpl(node);
       }
       else if (type == VALUE_DECLARATION) {
-        return new PurescriptValueDeclarationImpl(node);
+        return new ValueDeclarationImpl(node);
       }
       else if (type == VALUE_DECLARATION_LET_BINDING) {
-        return new PurescriptValueDeclarationLetBindingImpl(node);
+        return new ValueDeclarationLetBindingImpl(node);
       }
       else if (type == VALUE_EXPORT_ITEM) {
-        return new PurescriptValueExportItemImpl(node);
+        return new ValueExportItemImpl(node);
       }
       else if (type == VALUE_GROUP_DECLARATION) {
-        return new PurescriptValueGroupDeclarationImpl(node);
+        return new ValueGroupDeclarationImpl(node);
       }
       else if (type == VALUE_IMPORT_ITEM) {
-        return new PurescriptValueImportItemImpl(node);
+        return new ValueImportItemImpl(node);
       }
       else if (type == VALUE_SIGNATURE) {
-        return new PurescriptValueSignatureImpl(node);
+        return new ValueSignatureImpl(node);
       }
       else if (type == VALUE_SIGNATURE_DECLARATION) {
-        return new PurescriptValueSignatureDeclarationImpl(node);
+        return new ValueSignatureDeclarationImpl(node);
       }
       else if (type == VARIABLE_TYPE) {
-        return new PurescriptVariableTypeImpl(node);
+        return new VariableTypeImpl(node);
       }
       else if (type == WHERE_BODY) {
-        return new PurescriptWhereBodyImpl(node);
+        return new WhereBodyImpl(node);
       }
       else if (type == WILDCARD) {
-        return new PurescriptWildcardImpl(node);
+        return new WildcardImpl(node);
       }
       else if (type == WILDCARD_EXPRESSION) {
-        return new PurescriptWildcardExpressionImpl(node);
+        return new WildcardExpressionImpl(node);
       }
       else if (type == WILDCARD_TYPE) {
-        return new PurescriptWildcardTypeImpl(node);
+        return new WildcardTypeImpl(node);
       }
       throw new AssertionError("Unknown element type: " + type);
     }

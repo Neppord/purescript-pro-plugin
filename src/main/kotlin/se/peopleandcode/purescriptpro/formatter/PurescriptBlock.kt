@@ -44,37 +44,37 @@ class PurescriptBlock(private val node: ASTNode, private val spacingBuilder: Spa
      *      [y]
      */
     override fun getIndent(): Indent? = when {
-        psi is PurescriptDeclarations -> Indent.getNoneIndent()
-        psi is PurescriptGuardedDecl -> Indent.getNoneIndent()
-        psi is PurescriptImports -> Indent.getNoneIndent()
-        psi is PurescriptModuleHead -> Indent.getNoneIndent()
-        psi is PurescriptModuleBody -> Indent.getNoneIndent()
-        psi is PurescriptLetBinding -> Indent.getNoneIndent()
-        psi.parent is PurescriptDeclarations -> Indent.getNoneIndent()
-        psi.parent is PurescriptImports -> Indent.getNoneIndent()
-        psi.parent is PurescriptGuardedDecl -> Indent.getNormalIndent()
+        psi is Declarations -> Indent.getNoneIndent()
+        psi is GuardedDecl -> Indent.getNoneIndent()
+        psi is Imports -> Indent.getNoneIndent()
+        psi is ModuleHead -> Indent.getNoneIndent()
+        psi is ModuleBody -> Indent.getNoneIndent()
+        psi is LetBinding -> Indent.getNoneIndent()
+        psi.parent is Declarations -> Indent.getNoneIndent()
+        psi.parent is Imports -> Indent.getNoneIndent()
+        psi.parent is GuardedDecl -> Indent.getNormalIndent()
 
-        psi is PurescriptImportItemList -> Indent.getNoneIndent()
-        psi.parent is PurescriptImportItemList -> Indent.getNormalIndent()
+        psi is ImportItemList -> Indent.getNoneIndent()
+        psi.parent is ImportItemList -> Indent.getNormalIndent()
 
 
         /*children to blocks like do, let, let-in and case should have normal indent*/
-        psi.parent is PurescriptLetStatement && !isLeaf -> Indent.getNormalIndent()
-        psi.parent is PurescriptLetExpression && !isLeaf -> Indent.getNormalIndent()
-        psi.parent is PurescriptCaseHead && !isLeaf -> Indent.getNormalIndent()
-        psi.parent is PurescriptCaseBody && !isLeaf -> Indent.getNormalIndent()
-        psi.parent is PurescriptCaseBranchBody && !isLeaf -> Indent.getNormalIndent()
+        psi.parent is LetStatement && !isLeaf -> Indent.getNormalIndent()
+        psi.parent is LetExpression && !isLeaf -> Indent.getNormalIndent()
+        psi.parent is CaseHead && !isLeaf -> Indent.getNormalIndent()
+        psi.parent is CaseBody && !isLeaf -> Indent.getNormalIndent()
+        psi.parent is CaseBranchBody && !isLeaf -> Indent.getNormalIndent()
         /* do expressions have compound statements which is just a grouping of statements
         * they should not have any indentation to them
         * */
-        psi is PurescriptStatement -> Indent.getNormalIndent()
+        psi is Statement -> Indent.getNormalIndent()
 
         /*identifier in itself should not have indentation*/
-        psi is PurescriptIdentifier -> Indent.getNoneIndent()
+        psi is Identifier -> Indent.getNoneIndent()
 
         /*no indents for expressions for now, this needs to be last since do_statement is an expression*/
-        psi.parent is PurescriptExpressionStatement -> Indent.getNoneIndent()
-        psi.parent is PurescriptExpression -> Indent.getNoneIndent()
+        psi.parent is ExpressionStatement -> Indent.getNoneIndent()
+        psi.parent is Expression -> Indent.getNoneIndent()
         else -> null
     }
 
@@ -83,12 +83,12 @@ class PurescriptBlock(private val node: ASTNode, private val spacingBuilder: Spa
      */
     override fun getChildIndent(): Indent? {
         return when( psi ) {
-            is PurescriptModuleHead,
-            is PurescriptModuleBody,
-            is PurescriptDeclarations,
-            is PurescriptGuardedDecl,
+            is ModuleHead,
+            is ModuleBody,
+            is Declarations,
+            is GuardedDecl,
 
-            is PurescriptImports,
+            is Imports,
             is PurescriptFile
             -> Indent.getNoneIndent()
             else ->Indent.getNormalIndent()

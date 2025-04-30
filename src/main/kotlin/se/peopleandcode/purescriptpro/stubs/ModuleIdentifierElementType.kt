@@ -6,18 +6,15 @@ import com.intellij.psi.stubs.StubElement
 import com.intellij.psi.stubs.StubInputStream
 import com.intellij.psi.stubs.StubOutputStream
 import se.peopleandcode.purescriptpro.PurescriptStubElementType
-import se.peopleandcode.purescriptpro.gen.impl.PurescriptModuleIdentifierImpl
-import se.peopleandcode.purescriptpro.gen.psi.PurescriptModuleIdentifier
+import se.peopleandcode.purescriptpro.gen.impl.ModuleIdentifierImpl
+import se.peopleandcode.purescriptpro.gen.psi.ModuleIdentifier
 
 object ModuleIdentifierElementType :
-    PurescriptStubElementType<ModuleIdentifierStub, PurescriptModuleIdentifier>("MODULE_NAME") {
-    override fun createPsi(stub: ModuleIdentifierStub) =
-        PurescriptModuleIdentifierImpl(stub, this)
+    PurescriptStubElementType<ModuleIdentifierStub, ModuleIdentifier>("MODULE_NAME") {
 
-    override fun createStub(
-        psi: PurescriptModuleIdentifier,
-        parentStub: StubElement<out PsiElement?>?
-    ): ModuleIdentifierStub =
+    override fun createPsi(stub: ModuleIdentifierStub) = ModuleIdentifierImpl(stub, this)
+
+    override fun createStub(psi: ModuleIdentifier, parentStub: StubElement<out PsiElement?>?): ModuleIdentifierStub =
         ModuleIdentifierStub(psi.text, parentStub)
 
     override fun serialize(stub: ModuleIdentifierStub, dataStream: StubOutputStream) {

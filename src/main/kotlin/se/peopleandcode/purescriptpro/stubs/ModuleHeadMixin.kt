@@ -3,9 +3,9 @@ package se.peopleandcode.purescriptpro.stubs
 import com.intellij.extapi.psi.StubBasedPsiElementBase
 import com.intellij.lang.ASTNode
 import com.intellij.psi.stubs.IStubElementType
-import se.peopleandcode.purescriptpro.gen.psi.PurescriptModuleHead
+import se.peopleandcode.purescriptpro.gen.psi.ModuleHead
 
-abstract class ModuleHeadMixin : StubBasedPsiElementBase<ModuleHeadStub>, PurescriptModuleHead {
+abstract class ModuleHeadMixin : StubBasedPsiElementBase<ModuleHeadStub>, ModuleHead {
     constructor(stub: ModuleHeadStub, nodeType: IStubElementType<*, *>) : super(stub, nodeType)
     constructor(node: ASTNode) : super(node)
 

@@ -1,13 +1,13 @@
 PurescriptIFileElement
-  PurescriptModuleHeadImpl(MODULE_HEAD)
+  ModuleHeadImpl(MODULE_HEAD)
     PsiElement(module)('module')
     PsiWhiteSpace(' ')
-    PurescriptModuleIdentifierImpl(MODULE_NAME)
+    ModuleIdentifierImpl(MODULE_NAME)
       PsiElement(UPPER)('NestedMultiline')
     PsiWhiteSpace(' ')
     PsiElement(where)('where')
   PsiWhiteSpace('\n\n')
   PsiComment(MULTI_LINE_COMMENT)('{- outer left {- inner -} outer right -}')
-  PurescriptModuleBodyImpl(MODULE_BODY)
-    PurescriptDeclarationsImpl(DECLARATIONS)
+  ModuleBodyImpl(MODULE_BODY)
+    DeclarationsImpl(DECLARATIONS)
       <empty list>
