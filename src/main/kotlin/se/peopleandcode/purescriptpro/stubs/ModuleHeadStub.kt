@@ -1,9 +1,0 @@
-package se.peopleandcode.purescriptpro.stubs
-
-import com.intellij.psi.PsiElement
-import com.intellij.psi.stubs.StubBase
-import com.intellij.psi.stubs.StubElement
-import se.peopleandcode.purescriptpro.gen.psi.ModuleHead
-
-class ModuleHeadStub(val moduleName: String, parent: StubElement<out PsiElement?>?) :
-    StubBase<ModuleHead>(parent, ModuleHeadElementType)

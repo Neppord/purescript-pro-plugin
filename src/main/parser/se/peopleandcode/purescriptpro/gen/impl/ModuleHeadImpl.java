@@ -8,19 +8,13 @@ import com.intellij.psi.PsiElement;
 import com.intellij.psi.PsiElementVisitor;
 import com.intellij.psi.util.PsiTreeUtil;
 import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
-import se.peopleandcode.purescriptpro.stubs.ModuleHeadMixin;
+import com.intellij.extapi.psi.ASTWrapperPsiElement;
 import se.peopleandcode.purescriptpro.gen.psi.*;
-import com.intellij.psi.stubs.IStubElementType;
-import se.peopleandcode.purescriptpro.stubs.ModuleHeadStub;
 
-public class ModuleHeadImpl extends ModuleHeadMixin implements ModuleHead {
+public class ModuleHeadImpl extends ASTWrapperPsiElement implements ModuleHead {
 
-  public ModuleHeadImpl(ASTNode node) {
+  public ModuleHeadImpl(@NotNull ASTNode node) {
     super(node);
-  }
-
-  public ModuleHeadImpl(ModuleHeadStub stub, IStubElementType stubType) {
-    super(stub, stubType);
   }
 
   public void accept(@NotNull Visitor visitor) {
@@ -42,7 +36,7 @@ public class ModuleHeadImpl extends ModuleHeadMixin implements ModuleHead {
   @Override
   @NotNull
   public ModuleIdentifier getModuleIdentifier() {
-    return notNullChild(PsiTreeUtil.getStubChildOfType(this, ModuleIdentifier.class));
+    return notNullChild(PsiTreeUtil.getChildOfType(this, ModuleIdentifier.class));
   }
 
 }

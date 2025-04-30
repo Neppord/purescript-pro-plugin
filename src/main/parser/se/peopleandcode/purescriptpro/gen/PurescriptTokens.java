@@ -5,7 +5,6 @@ import com.intellij.psi.tree.IElementType;
 import com.intellij.psi.PsiElement;
 import com.intellij.lang.ASTNode;
 import se.peopleandcode.purescriptpro.PurescriptElementType;
-import se.peopleandcode.purescriptpro.stubs.ModuleHeadMixin;
 import se.peopleandcode.purescriptpro.stubs.ModuleIdentifierMixin;
 import se.peopleandcode.purescriptpro.PurescriptTokenType;
 import se.peopleandcode.purescriptpro.gen.impl.*;
@@ -90,7 +89,7 @@ public interface PurescriptTokens {
   IElementType MODULE_ALIAS = new PurescriptElementType("MODULE_ALIAS");
   IElementType MODULE_BODY = new PurescriptElementType("MODULE_BODY");
   IElementType MODULE_EXPORT_ITEM = new PurescriptElementType("MODULE_EXPORT_ITEM");
-  IElementType MODULE_HEAD = ModuleHeadMixin.getType("MODULE_HEAD");
+  IElementType MODULE_HEAD = new PurescriptElementType("MODULE_HEAD");
   IElementType MODULE_IDENTIFIER = ModuleIdentifierMixin.getType("MODULE_IDENTIFIER");
   IElementType MODULE_REFERENCE = new PurescriptElementType("MODULE_REFERENCE");
   IElementType NAKED_BINDER_LET_BINDING = new PurescriptElementType("NAKED_BINDER_LET_BINDING");

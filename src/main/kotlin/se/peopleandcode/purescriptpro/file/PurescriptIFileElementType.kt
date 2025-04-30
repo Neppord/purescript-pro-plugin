@@ -11,7 +11,7 @@ object PurescriptIFileElementType: IStubFileElementType<PurescriptFileStub>(
     "PurescriptIFileElement",
     PurescriptLanguage
 ) {
-    override fun getStubVersion(): Int = 1
+    override fun getStubVersion(): Int = 0
     override fun getBuilder(): StubBuilder? {
         return object : DefaultStubBuilder() {
             override fun createStubForFile(file: PsiFile): StubElement<PurescriptFile> =

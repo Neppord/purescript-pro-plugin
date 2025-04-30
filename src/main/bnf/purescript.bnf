@@ -93,11 +93,6 @@ purescript_file ::= module_head module_body ;
 
 
 module_head ::= "module" module_identifier [exports] "where" <<set_offside [imports]>>
-  {
-  stubClass="se.peopleandcode.purescriptpro.stubs.ModuleHeadStub"
-  elementTypeFactory="se.peopleandcode.purescriptpro.stubs.ModuleHeadMixin.getType"
-  mixin="se.peopleandcode.purescriptpro.stubs.ModuleHeadMixin"
-  };
 
 module_identifier ::= module_name
   {
