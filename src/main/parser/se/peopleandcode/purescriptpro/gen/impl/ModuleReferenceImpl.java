@@ -8,13 +8,19 @@ import com.intellij.psi.PsiElement;
 import com.intellij.psi.PsiElementVisitor;
 import com.intellij.psi.util.PsiTreeUtil;
 import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
-import com.intellij.extapi.psi.ASTWrapperPsiElement;
+import se.peopleandcode.purescriptpro.stubs.ModuleReferenceMixin;
 import se.peopleandcode.purescriptpro.gen.psi.*;
+import com.intellij.psi.stubs.IStubElementType;
+import se.peopleandcode.purescriptpro.stubs.ModuleReferenceStub;
 
-public class ModuleReferenceImpl extends ASTWrapperPsiElement implements ModuleReference {
+public class ModuleReferenceImpl extends ModuleReferenceMixin implements ModuleReference {
 
-  public ModuleReferenceImpl(@NotNull ASTNode node) {
+  public ModuleReferenceImpl(ASTNode node) {
     super(node);
+  }
+
+  public ModuleReferenceImpl(ModuleReferenceStub stub, IStubElementType stubType) {
+    super(stub, stubType);
   }
 
   public void accept(@NotNull Visitor visitor) {

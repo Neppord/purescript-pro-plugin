@@ -4,7 +4,9 @@ package se.peopleandcode.purescriptpro.gen.psi;
 import java.util.List;
 import org.jetbrains.annotations.*;
 import com.intellij.psi.PsiElement;
+import com.intellij.psi.StubBasedPsiElement;
+import se.peopleandcode.purescriptpro.stubs.ModuleReferenceStub;
 
-public interface ModuleReference extends PsiElement {
+public interface ModuleReference extends PsiElement, StubBasedPsiElement<ModuleReferenceStub> {
 
 }

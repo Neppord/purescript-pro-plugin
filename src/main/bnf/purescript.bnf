@@ -117,7 +117,12 @@ type_export_item ::= proper_name [constructors];
 type_symbol_export_item ::= "type" symbol;
 class_export_item ::= "class" proper_name;
 module_export_item ::= "module" module_reference;
-module_reference ::= module_name;
+module_reference ::= module_name
+  {
+    stubClass="se.peopleandcode.purescriptpro.stubs.ModuleReferenceStub"
+    elementTypeFactory="se.peopleandcode.purescriptpro.stubs.ModuleReferenceMixin.getType"
+    mixin="se.peopleandcode.purescriptpro.stubs.ModuleReferenceMixin"
+  };
 
 
 
