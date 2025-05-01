@@ -6,4 +6,4 @@ import com.intellij.psi.stubs.StubElement
 import se.peopleandcode.purescriptpro.gen.psi.ModuleHead
 
 class ModuleReferenceStub(val moduleName: String, parent: StubElement<out PsiElement?>?) :
-    StubBase<ModuleHead>(parent, ModuleIdentifierElementType)
+    StubBase<ModuleHead>(parent, ModuleReferenceElementType)
