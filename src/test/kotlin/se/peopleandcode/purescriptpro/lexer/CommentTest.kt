@@ -1,7 +1,7 @@
 package se.peopleandcode.purescriptpro.lexer
 
 import com.intellij.testFramework.LexerTestCase
-import se.peopleandcode.purescriptpro.PurescriptLexer
+import se.peopleandcode.purescriptpro.parser.PurescriptLexer
 
 class CommentTest : LexerTestCase() {
     override fun createLexer() = PurescriptLexer()

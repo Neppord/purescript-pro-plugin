@@ -5,8 +5,8 @@ import com.intellij.psi.tree.IElementType;
 import com.intellij.psi.PsiElement;
 import com.intellij.lang.ASTNode;
 import se.peopleandcode.purescriptpro.PurescriptElementType;
-import se.peopleandcode.purescriptpro.stubs.ModuleIdentifierMixin;
-import se.peopleandcode.purescriptpro.stubs.ModuleReferenceMixin;
+import se.peopleandcode.purescriptpro.module.ModuleIdentifierMixin;
+import se.peopleandcode.purescriptpro.module.ModuleReferenceMixin;
 import se.peopleandcode.purescriptpro.PurescriptTokenType;
 import se.peopleandcode.purescriptpro.gen.impl.*;
 

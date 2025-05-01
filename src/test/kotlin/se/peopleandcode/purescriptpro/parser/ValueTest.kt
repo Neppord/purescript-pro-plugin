@@ -2,7 +2,7 @@ package se.peopleandcode.purescriptpro.parser
 
 import com.intellij.testFramework.ParsingTestCase
 import com.intellij.testFramework.TestDataPath
-import se.peopleandcode.purescriptpro.PurescriptParserDefinition
+import se.peopleandcode.purescriptpro.parser.PurescriptParserDefinition
 
 @TestDataPath("/testData/value")
 class ValueTest : ParsingTestCase("value", "purs", PurescriptParserDefinition()) {

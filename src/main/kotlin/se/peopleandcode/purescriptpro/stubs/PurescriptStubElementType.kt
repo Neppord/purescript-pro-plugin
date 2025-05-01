@@ -1,8 +1,9 @@
-package se.peopleandcode.purescriptpro
+package se.peopleandcode.purescriptpro.stubs
 
 import com.intellij.psi.PsiElement
 import com.intellij.psi.stubs.IStubElementType
 import com.intellij.psi.stubs.StubElement
+import se.peopleandcode.purescriptpro.PurescriptLanguage
 
 abstract class PurescriptStubElementType<StubT : StubElement<*>, PsiT : PsiElement>(debugName: String):
     IStubElementType<StubT, PsiT>(debugName, PurescriptLanguage) {

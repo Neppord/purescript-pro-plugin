@@ -1,9 +1,7 @@
-package se.peopleandcode.purescriptpro
+package se.peopleandcode.purescriptpro.parser
 
 import com.intellij.lexer.FlexAdapter
-import kotlinx.datetime.UtcOffset
 import se.peopleandcode.purescriptpro.gen._PurescriptLexer
-import kotlin.math.max
 
 class PurescriptLexer: FlexAdapter(_PurescriptLexer()) {
     private val purescriptLexer = flex as _PurescriptLexer

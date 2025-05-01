@@ -1,8 +1,7 @@
-package se.peopleandcode.purescriptpro.stubs
+package se.peopleandcode.purescriptpro.module
 
 import com.intellij.psi.stubs.StringStubIndexExtension
 import com.intellij.psi.stubs.StubIndexKey
-import se.peopleandcode.purescriptpro.gen.psi.ModuleIdentifier
 import se.peopleandcode.purescriptpro.gen.psi.ModuleReference
 
 val moduleReferenceKey = StubIndexKey.createIndexKey<String?, ModuleReference?>("purescript.module_reference")

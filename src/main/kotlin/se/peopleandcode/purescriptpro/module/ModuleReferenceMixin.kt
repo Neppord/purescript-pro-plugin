@@ -1,4 +1,4 @@
-package se.peopleandcode.purescriptpro.stubs
+package se.peopleandcode.purescriptpro.module
 
 import com.intellij.extapi.psi.StubBasedPsiElementBase
 import com.intellij.lang.ASTNode

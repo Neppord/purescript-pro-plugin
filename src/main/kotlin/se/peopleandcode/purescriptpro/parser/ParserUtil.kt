@@ -3,7 +3,7 @@ package se.peopleandcode.purescriptpro.parser
 import com.intellij.lang.PsiBuilder
 import com.intellij.lang.impl.PsiBuilderAdapter
 import com.intellij.lang.impl.PsiBuilderImpl
-import se.peopleandcode.purescriptpro.PurescriptLexer
+import se.peopleandcode.purescriptpro.parser.PurescriptLexer
 
 @Suppress("FunctionName", "UNUSED_PARAMETER")
 object ParserUtil : PurescriptPsiBuilderInjector() {

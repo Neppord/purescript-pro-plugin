@@ -1,11 +1,11 @@
-package se.peopleandcode.purescriptpro.stubs
+package se.peopleandcode.purescriptpro.module
 
 import com.intellij.psi.PsiElement
 import com.intellij.psi.stubs.IndexSink
 import com.intellij.psi.stubs.StubElement
 import com.intellij.psi.stubs.StubInputStream
 import com.intellij.psi.stubs.StubOutputStream
-import se.peopleandcode.purescriptpro.PurescriptStubElementType
+import se.peopleandcode.purescriptpro.stubs.PurescriptStubElementType
 import se.peopleandcode.purescriptpro.gen.impl.ModuleReferenceImpl
 import se.peopleandcode.purescriptpro.gen.psi.ModuleReference
 

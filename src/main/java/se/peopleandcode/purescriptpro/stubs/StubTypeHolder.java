@@ -1,6 +1,7 @@
 package se.peopleandcode.purescriptpro.stubs;
 
-import se.peopleandcode.purescriptpro.gen.psi.ModuleReference;
+import se.peopleandcode.purescriptpro.module.ModuleIdentifierElementType;
+import se.peopleandcode.purescriptpro.module.ModuleReferenceElementType;
 
 public interface StubTypeHolder {
     //ModuleHeadElementType MODULE_HEAD = ModuleHeadElementType.INSTANCE;

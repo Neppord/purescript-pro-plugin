@@ -1,4 +1,4 @@
-package se.peopleandcode.purescriptpro.stubs
+package se.peopleandcode.purescriptpro.module
 
 import com.intellij.extapi.psi.StubBasedPsiElementBase
 import com.intellij.lang.ASTNode
@@ -11,7 +11,8 @@ import se.peopleandcode.purescriptpro.gen.psi.ModuleIdentifier
 abstract class ModuleIdentifierMixin :
     StubBasedPsiElementBase<ModuleIdentifierStub>,
     ModuleIdentifier,
-    PsiNamedElement {
+    PsiNamedElement
+{
     constructor(stub: ModuleIdentifierStub, nodeType: IStubElementType<*, *>) : super(stub, nodeType)
     constructor(node: ASTNode) : super(node)
 
@@ -25,6 +26,10 @@ abstract class ModuleIdentifierMixin :
 
     override fun setName(name: @NlsSafe String): PsiElement? {
         return null
+    }
+
+    override fun getTextOffset(): Int {
+        return lastChild.textOffset
     }
 
     companion object {

@@ -1,0 +1,7 @@
+module ('module')
+WHITE_SPACE (' ')
+UPPER ('Foo')
+. ('.')
+UPPER ('Bar')
+WHITE_SPACE (' ')
+where ('where')

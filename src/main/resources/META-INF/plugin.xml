@@ -20,11 +20,11 @@
         />
         <lang.syntaxHighlighter
                 language="Purescript"
-                implementationClass="se.peopleandcode.purescriptpro.PurescriptSyntaxHighlighter"
+                implementationClass="se.peopleandcode.purescriptpro.highlighting.PurescriptSyntaxHighlighter"
         />
         <lang.parserDefinition
                 language="Purescript"
-                implementationClass="se.peopleandcode.purescriptpro.PurescriptParserDefinition"
+                implementationClass="se.peopleandcode.purescriptpro.parser.PurescriptParserDefinition"
         />
         <lang.foldingBuilder
                 language="Purescript"
@@ -36,9 +36,15 @@
         />
         <toolWindow factoryClass="se.peopleandcode.purescriptpro.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
         <stubElementTypeHolder class="se.peopleandcode.purescriptpro.stubs.StubTypeHolder"/>
-        <stubIndex implementation="se.peopleandcode.purescriptpro.stubs.ModuleIdentifierIndex"/>
-        <stubIndex implementation="se.peopleandcode.purescriptpro.stubs.ModuleReferenceIndex"/>
-        <lang.elementManipulator forClass="se.peopleandcode.purescriptpro.gen.psi.ModuleReference" implementationClass="se.peopleandcode.purescriptpro.PurescriptElementManipulator" />
+        <stubIndex implementation="se.peopleandcode.purescriptpro.module.ModuleIdentifierIndex"/>
+        <stubIndex implementation="se.peopleandcode.purescriptpro.module.ModuleReferenceIndex"/>
+        <lang.elementManipulator
+                forClass="se.peopleandcode.purescriptpro.gen.psi.ModuleReference"
+                implementationClass="se.peopleandcode.purescriptpro.module.ModuleRefernceElementManipulator"/>
+        <lang.findUsagesProvider
+                language="Purescript"
+                implementationClass="se.peopleandcode.purescriptpro.module.ModuleIdentifierFindUsagesProvider"
+        />
 
     </extensions>
 

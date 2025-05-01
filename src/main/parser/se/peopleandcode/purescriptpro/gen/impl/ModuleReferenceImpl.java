@@ -8,10 +8,10 @@ import com.intellij.psi.PsiElement;
 import com.intellij.psi.PsiElementVisitor;
 import com.intellij.psi.util.PsiTreeUtil;
 import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
-import se.peopleandcode.purescriptpro.stubs.ModuleReferenceMixin;
+import se.peopleandcode.purescriptpro.module.ModuleReferenceMixin;
 import se.peopleandcode.purescriptpro.gen.psi.*;
 import com.intellij.psi.stubs.IStubElementType;
-import se.peopleandcode.purescriptpro.stubs.ModuleReferenceStub;
+import se.peopleandcode.purescriptpro.module.ModuleReferenceStub;
 
 public class ModuleReferenceImpl extends ModuleReferenceMixin implements ModuleReference {
 

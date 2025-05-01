@@ -1,4 +1,4 @@
-package se.peopleandcode.purescriptpro
+package se.peopleandcode.purescriptpro.module
 
 import com.intellij.openapi.util.TextRange
 import com.intellij.psi.AbstractElementManipulator
@@ -6,7 +6,7 @@ import com.intellij.psi.PsiFileFactory
 import com.intellij.psi.util.PsiTreeUtil
 import se.peopleandcode.purescriptpro.gen.psi.ModuleReference
 
-class PurescriptElementManipulator: AbstractElementManipulator<ModuleReference>() {
+class ModuleRefernceElementManipulator: AbstractElementManipulator<ModuleReference>() {
     override fun handleContentChange(
         element: ModuleReference,
         range: TextRange,

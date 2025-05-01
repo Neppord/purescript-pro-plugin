@@ -1,4 +1,4 @@
-package se.peopleandcode.purescriptpro
+package se.peopleandcode.purescriptpro.highlighting
 
 import com.intellij.lexer.Lexer
 import com.intellij.openapi.editor.colors.TextAttributesKey
@@ -6,6 +6,7 @@ import com.intellij.openapi.fileTypes.SyntaxHighlighterBase
 import com.intellij.psi.tree.IElementType
 import com.intellij.psi.tree.TokenSet
 import se.peopleandcode.purescriptpro.gen.PurescriptTokens
+import se.peopleandcode.purescriptpro.parser.PurescriptLexer
 import com.intellij.openapi.editor.DefaultLanguageHighlighterColors as Default
 
 private val declaration = TokenSet.create(
