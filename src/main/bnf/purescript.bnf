@@ -96,7 +96,7 @@ module_head ::= "module" module_identifier [exports] "where" <<set_offside [impo
 
 module_identifier ::= module_name
   {
-    stubClass="se.peopleandcode.purescriptpro.module.ModuleIdentifierStub"
+    stubClass="se.peopleandcode.purescriptpro.module.ModuleIdentifierMixin.Stub"
     elementTypeFactory="se.peopleandcode.purescriptpro.module.ModuleIdentifierMixin.getType"
     mixin="se.peopleandcode.purescriptpro.module.ModuleIdentifierMixin"
   };
@@ -119,7 +119,7 @@ class_export_item ::= "class" proper_name;
 module_export_item ::= "module" module_reference;
 module_reference ::= module_name
   {
-    stubClass="se.peopleandcode.purescriptpro.module.ModuleReferenceStub"
+    stubClass="se.peopleandcode.purescriptpro.module.ModuleReferenceMixin.Stub"
     elementTypeFactory="se.peopleandcode.purescriptpro.module.ModuleReferenceMixin.getType"
     mixin="se.peopleandcode.purescriptpro.module.ModuleReferenceMixin"
   };

@@ -36,8 +36,8 @@
         />
         <toolWindow factoryClass="se.peopleandcode.purescriptpro.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
         <stubElementTypeHolder class="se.peopleandcode.purescriptpro.stubs.StubTypeHolder"/>
-        <stubIndex implementation="se.peopleandcode.purescriptpro.module.ModuleIdentifierIndex"/>
-        <stubIndex implementation="se.peopleandcode.purescriptpro.module.ModuleReferenceIndex"/>
+        <stubIndex implementation="se.peopleandcode.purescriptpro.indexes.ModuleIdentifierIndex"/>
+        <stubIndex implementation="se.peopleandcode.purescriptpro.indexes.ModuleReferenceIndex"/>
         <lang.elementManipulator
                 forClass="se.peopleandcode.purescriptpro.gen.psi.ModuleReference"
                 implementationClass="se.peopleandcode.purescriptpro.module.ModuleRefernceElementManipulator"/>

@@ -11,7 +11,7 @@ import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
 import se.peopleandcode.purescriptpro.module.ModuleReferenceMixin;
 import se.peopleandcode.purescriptpro.gen.psi.*;
 import com.intellij.psi.stubs.IStubElementType;
-import se.peopleandcode.purescriptpro.module.ModuleReferenceStub;
+import se.peopleandcode.purescriptpro.module.ModuleReferenceMixin.Stub;
 
 public class ModuleReferenceImpl extends ModuleReferenceMixin implements ModuleReference {
 
@@ -19,7 +19,7 @@ public class ModuleReferenceImpl extends ModuleReferenceMixin implements ModuleR
     super(node);
   }
 
-  public ModuleReferenceImpl(ModuleReferenceStub stub, IStubElementType stubType) {
+  public ModuleReferenceImpl(Stub stub, IStubElementType stubType) {
     super(stub, stubType);
   }
 

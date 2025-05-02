@@ -1,10 +1,10 @@
 package se.peopleandcode.purescriptpro.stubs;
 import se.peopleandcode.purescriptpro.imports.ImportMixin;
-import se.peopleandcode.purescriptpro.module.ModuleIdentifierElementType;
-import se.peopleandcode.purescriptpro.module.ModuleReferenceElementType;
+import se.peopleandcode.purescriptpro.module.ModuleIdentifierMixin;
+import se.peopleandcode.purescriptpro.module.ModuleReferenceMixin;
 
 public interface StubTypeHolder {
-    ModuleIdentifierElementType MODULE_IDENTIFIER = ModuleIdentifierElementType.INSTANCE;
-    ModuleReferenceElementType MODULE_REFERENCE = ModuleReferenceElementType.INSTANCE;
+    ModuleIdentifierMixin.Type MODULE_IDENTIFIER = ModuleIdentifierMixin.Type.INSTANCE;
+    ModuleReferenceMixin.Type MODULE_REFERENCE = ModuleReferenceMixin.Type.INSTANCE;
     ImportMixin.Type IMPORT = ImportMixin.Type.INSTANCE;
 }

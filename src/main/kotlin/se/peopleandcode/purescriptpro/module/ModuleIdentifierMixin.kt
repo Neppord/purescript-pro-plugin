@@ -6,16 +6,50 @@ import com.intellij.openapi.util.NlsSafe
 import com.intellij.psi.PsiElement
 import com.intellij.psi.PsiNamedElement
 import com.intellij.psi.stubs.IStubElementType
+import com.intellij.psi.stubs.IndexSink
+import com.intellij.psi.stubs.StubBase
+import com.intellij.psi.stubs.StubElement
+import com.intellij.psi.stubs.StubInputStream
+import com.intellij.psi.stubs.StubOutputStream
+import se.peopleandcode.purescriptpro.gen.impl.ModuleIdentifierImpl
 import se.peopleandcode.purescriptpro.gen.psi.ModuleIdentifier
+import se.peopleandcode.purescriptpro.indexes.moduleIdentifierKey
+import se.peopleandcode.purescriptpro.stubs.PurescriptStubElementType
 
 abstract class ModuleIdentifierMixin :
-    StubBasedPsiElementBase<ModuleIdentifierStub>,
+    StubBasedPsiElementBase<ModuleIdentifierMixin.Stub>,
     ModuleIdentifier,
     PsiNamedElement
 {
-    constructor(stub: ModuleIdentifierStub, nodeType: IStubElementType<*, *>) : super(stub, nodeType)
+    constructor(stub: Stub, nodeType: IStubElementType<*, *>) : super(stub, nodeType)
     constructor(node: ASTNode) : super(node)
 
+    class Stub(val moduleName: String, parent: StubElement<out PsiElement?>?) :
+        StubBase<ModuleIdentifier>(parent, Type)
+
+    object Type :
+        PurescriptStubElementType<Stub, ModuleIdentifier>("MODULE_NAME") {
+
+        override fun createPsi(stub: Stub) = ModuleIdentifierImpl(stub, this)
+
+        override fun createStub(psi: ModuleIdentifier, parentStub: StubElement<out PsiElement?>?): Stub =
+            Stub(psi.text, parentStub)
+
+        override fun serialize(stub: Stub, dataStream: StubOutputStream) {
+            dataStream.writeName(stub.moduleName)
+        }
+
+        override fun deserialize(dataStream: StubInputStream, parentStub: StubElement<*>?): Stub =
+            Stub(
+                dataStream.readNameString()!!,
+                parentStub
+            )
+
+        override fun indexStub(stub: Stub, sink: IndexSink) {
+            sink.occurrence(moduleIdentifierKey, stub.moduleName)
+        }
+
+    }
     override fun toString(): String {
         return "${this::class.simpleName}($elementType)"
     }
@@ -34,8 +68,6 @@ abstract class ModuleIdentifierMixin :
 
     companion object {
         @JvmStatic
-        fun getType(name: String?): ModuleIdentifierElementType {
-            return ModuleIdentifierElementType
-        }
+        fun getType(name: String?): Type = Type
     }
 }

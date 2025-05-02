@@ -1,4 +1,4 @@
-package se.peopleandcode.purescriptpro.module
+package se.peopleandcode.purescriptpro.indexes
 
 import com.intellij.psi.stubs.StringStubIndexExtension
 import com.intellij.psi.stubs.StubIndexKey
