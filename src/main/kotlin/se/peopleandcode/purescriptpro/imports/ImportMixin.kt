@@ -54,13 +54,10 @@ abstract class ImportMixin : StubBasedPsiElementBase<ImportMixin.Stub>, ImportDe
                 dataStream.readBoolean(),
                 dataStream.readNameString(),
             )
-        override fun indexStub(stub: Stub, sink: IndexSink) {}
     }
 
     companion object {
         @JvmStatic
-        fun getType(name: String?): Type {
-            return Type
-        }
+        fun getType(name: String?): Type = Type
     }
 }
