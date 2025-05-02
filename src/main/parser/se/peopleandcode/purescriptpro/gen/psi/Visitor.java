@@ -243,10 +243,6 @@ public class Visitor extends PsiElementVisitor {
     visitPsiElement(o);
   }
 
-  public void visitImportItemList(@NotNull ImportItemList o) {
-    visitPsiElement(o);
-  }
-
   public void visitImports(@NotNull Imports o) {
     visitPsiElement(o);
   }

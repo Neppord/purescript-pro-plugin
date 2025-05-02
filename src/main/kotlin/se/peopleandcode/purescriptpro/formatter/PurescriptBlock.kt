@@ -54,8 +54,8 @@ class PurescriptBlock(private val node: ASTNode, private val spacingBuilder: Spa
         psi.parent is Imports -> Indent.getNoneIndent()
         psi.parent is GuardedDecl -> Indent.getNormalIndent()
 
-        psi is ImportItemList -> Indent.getNoneIndent()
-        psi.parent is ImportItemList -> Indent.getNormalIndent()
+        psi is ImportDecl -> Indent.getNoneIndent()
+        psi.parent is ImportDecl -> Indent.getNormalIndent()
 
 
         /*children to blocks like do, let, let-in and case should have normal indent*/

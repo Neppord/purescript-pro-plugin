@@ -5,6 +5,7 @@ import com.intellij.psi.tree.IElementType;
 import com.intellij.psi.PsiElement;
 import com.intellij.lang.ASTNode;
 import se.peopleandcode.purescriptpro.PurescriptElementType;
+import se.peopleandcode.purescriptpro.imports.ImportMixin;
 import se.peopleandcode.purescriptpro.module.ModuleIdentifierMixin;
 import se.peopleandcode.purescriptpro.module.ModuleReferenceMixin;
 import se.peopleandcode.purescriptpro.PurescriptTokenType;
@@ -70,9 +71,8 @@ public interface PurescriptTokens {
   IElementType IDENTIFIER = new PurescriptElementType("IDENTIFIER");
   IElementType IF_EXPRESSION = new PurescriptElementType("IF_EXPRESSION");
   IElementType IMPORTS = new PurescriptElementType("IMPORTS");
-  IElementType IMPORT_DECL = new PurescriptElementType("IMPORT_DECL");
+  IElementType IMPORT_DECL = ImportMixin.getType("IMPORT_DECL");
   IElementType IMPORT_ITEM = new PurescriptElementType("IMPORT_ITEM");
-  IElementType IMPORT_ITEM_LIST = new PurescriptElementType("IMPORT_ITEM_LIST");
   IElementType INSTANCE_ARGUMENTS = new PurescriptElementType("INSTANCE_ARGUMENTS");
   IElementType INSTANCE_BODY = new PurescriptElementType("INSTANCE_BODY");
   IElementType INSTANCE_DECLARATION = new PurescriptElementType("INSTANCE_DECLARATION");
@@ -384,9 +384,6 @@ public interface PurescriptTokens {
       }
       else if (type == IMPORT_DECL) {
         return new ImportDeclImpl(node);
-      }
-      else if (type == IMPORT_ITEM_LIST) {
-        return new ImportItemListImpl(node);
       }
       else if (type == INSTANCE_ARGUMENTS) {
         return new InstanceArgumentsImpl(node);
