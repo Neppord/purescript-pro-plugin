@@ -11,7 +11,7 @@ import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
 import se.peopleandcode.purescriptpro.imports.ImportMixin;
 import se.peopleandcode.purescriptpro.gen.psi.*;
 import com.intellij.psi.stubs.IStubElementType;
-import se.peopleandcode.purescriptpro.imports.ImportStub;
+import se.peopleandcode.purescriptpro.imports.ImportMixin.Stub;
 
 public class ImportDeclImpl extends ImportMixin implements ImportDecl {
 
@@ -19,7 +19,7 @@ public class ImportDeclImpl extends ImportMixin implements ImportDecl {
     super(node);
   }
 
-  public ImportDeclImpl(ImportStub stub, IStubElementType stubType) {
+  public ImportDeclImpl(Stub stub, IStubElementType stubType) {
     super(stub, stubType);
   }
 

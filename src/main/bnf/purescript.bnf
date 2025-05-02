@@ -133,7 +133,7 @@ import_decl ::=
   "import" module_reference
   [["hiding"] "(" import_item ("," import_item)* ")"]
   ["as" module_alias] {
-    stubClass="se.peopleandcode.purescriptpro.imports.ImportStub"
+    stubClass="se.peopleandcode.purescriptpro.imports.ImportMixin.Stub"
     elementTypeFactory="se.peopleandcode.purescriptpro.imports.ImportMixin.getType"
     mixin="se.peopleandcode.purescriptpro.imports.ImportMixin"
 };

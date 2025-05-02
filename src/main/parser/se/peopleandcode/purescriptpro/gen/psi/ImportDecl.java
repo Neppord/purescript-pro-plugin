@@ -5,9 +5,9 @@ import java.util.List;
 import org.jetbrains.annotations.*;
 import com.intellij.psi.PsiElement;
 import com.intellij.psi.StubBasedPsiElement;
-import se.peopleandcode.purescriptpro.imports.ImportStub;
+import se.peopleandcode.purescriptpro.imports.ImportMixin.Stub;
 
-public interface ImportDecl extends PsiElement, StubBasedPsiElement<ImportStub> {
+public interface ImportDecl extends PsiElement, StubBasedPsiElement<Stub> {
 
   @NotNull
   List<ImportItem> getImportItemList();
