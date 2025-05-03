@@ -19,18 +19,36 @@ abstract class ValueGroupDeclarationMixin : PurescriptStubBasedPsiElement<ValueG
     constructor(stub: Stub, nodeType: IStubElementType<*, *>) : super(stub, nodeType)
     constructor(node: ASTNode) : super(node)
 
-    class Stub(parent: StubElement<out PsiElement?>?) :
-        StubBase<ValueGroupDeclaration>(parent, Type)
+    class Stub(
+        parent: StubElement<out PsiElement?>?,
+        val name: String? = null
+    ) : StubBase<ValueGroupDeclaration>(parent, Type)
 
     object Type :
         PurescriptStubElementType<Stub, ValueGroupDeclaration>("VALUE_GROUP_DECLARATION") {
         override fun createPsi(stub: Stub): ValueGroupDeclaration =
             ValueGroupDeclarationImpl(stub, this)
-        override fun createStub(psi: ValueGroupDeclaration, parentStub: StubElement<out PsiElement?>?): Stub =
-            Stub(parentStub)
+        override fun createStub(psi: ValueGroupDeclaration, parentStub: StubElement<out PsiElement?>?): Stub {
+            return Stub(
+                parentStub,
+                psi
+                    .valueDeclarationList
+                    .first()
+                    .identifierList
+                    .first()
+                    .text,
+            )
+        }
+
+        override fun serialize(stub: Stub, dataStream: StubOutputStream) {
+            dataStream.writeName(stub.name)
+        }
 
         override fun deserialize(dataStream: StubInputStream, parentStub: StubElement<*>?): Stub =
-            Stub(parentStub)
+            Stub(
+                parentStub,
+                dataStream.readNameString(),
+            )
     }
     companion object {
         @JvmStatic
