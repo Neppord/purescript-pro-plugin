@@ -1,6 +1,5 @@
 package se.peopleandcode.purescriptpro.imports
 
-import com.intellij.extapi.psi.StubBasedPsiElementBase
 import com.intellij.lang.ASTNode
 import com.intellij.psi.PsiElement
 import com.intellij.psi.stubs.IStubElementType
@@ -9,18 +8,14 @@ import com.intellij.psi.stubs.StubBase
 import com.intellij.psi.stubs.StubElement
 import com.intellij.psi.stubs.StubInputStream
 import com.intellij.psi.stubs.StubOutputStream
-import com.intellij.psi.util.elementType
 import se.peopleandcode.purescriptpro.gen.impl.TypeImportItemImpl
 import se.peopleandcode.purescriptpro.gen.psi.TypeImportItem
+import se.peopleandcode.purescriptpro.psi.PurescriptStubBasedPsiElement
 import se.peopleandcode.purescriptpro.stubs.PurescriptStubElementType
 
-abstract class TypeImportItemMixin : StubBasedPsiElementBase<TypeImportItemMixin.Stub>, TypeImportItem {
+abstract class TypeImportItemMixin : PurescriptStubBasedPsiElement<TypeImportItemMixin.Stub>, TypeImportItem {
     constructor(stub: Stub, nodeType: IStubElementType<*, *>) : super(stub, nodeType)
     constructor(node: ASTNode) : super(node)
-
-    override fun toString(): String {
-        return "${this::class.simpleName}($elementType)"
-    }
 
     class Stub(
         parent: StubElement<out PsiElement?>?,

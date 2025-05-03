@@ -1,6 +1,5 @@
 package se.peopleandcode.purescriptpro.module
 
-import com.intellij.extapi.psi.StubBasedPsiElementBase
 import com.intellij.lang.ASTNode
 import com.intellij.openapi.util.NlsSafe
 import com.intellij.psi.PsiElement
@@ -14,10 +13,11 @@ import com.intellij.psi.stubs.StubOutputStream
 import se.peopleandcode.purescriptpro.gen.impl.ModuleIdentifierImpl
 import se.peopleandcode.purescriptpro.gen.psi.ModuleIdentifier
 import se.peopleandcode.purescriptpro.indexes.moduleIdentifierKey
+import se.peopleandcode.purescriptpro.psi.PurescriptStubBasedPsiElement
 import se.peopleandcode.purescriptpro.stubs.PurescriptStubElementType
 
 abstract class ModuleIdentifierMixin :
-    StubBasedPsiElementBase<ModuleIdentifierMixin.Stub>,
+    PurescriptStubBasedPsiElement<ModuleIdentifierMixin.Stub>,
     ModuleIdentifier,
     PsiNamedElement
 {
@@ -49,9 +49,6 @@ abstract class ModuleIdentifierMixin :
             sink.occurrence(moduleIdentifierKey, stub.moduleName)
         }
 
-    }
-    override fun toString(): String {
-        return "${this::class.simpleName}($elementType)"
     }
 
     override fun getName(): String? {

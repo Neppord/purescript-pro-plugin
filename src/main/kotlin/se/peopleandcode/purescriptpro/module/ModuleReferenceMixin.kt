@@ -1,6 +1,5 @@
 package se.peopleandcode.purescriptpro.module
 
-import com.intellij.extapi.psi.StubBasedPsiElementBase
 import com.intellij.lang.ASTNode
 import com.intellij.psi.PsiElement
 import com.intellij.psi.PsiReference
@@ -17,9 +16,10 @@ import se.peopleandcode.purescriptpro.gen.psi.ModuleIdentifier
 import se.peopleandcode.purescriptpro.gen.psi.ModuleReference
 import se.peopleandcode.purescriptpro.indexes.moduleIdentifierKey
 import se.peopleandcode.purescriptpro.indexes.moduleReferenceKey
+import se.peopleandcode.purescriptpro.psi.PurescriptStubBasedPsiElement
 import se.peopleandcode.purescriptpro.stubs.PurescriptStubElementType
 
-abstract class ModuleReferenceMixin : StubBasedPsiElementBase<ModuleReferenceMixin.Stub>, ModuleReference {
+abstract class ModuleReferenceMixin : PurescriptStubBasedPsiElement<ModuleReferenceMixin.Stub>, ModuleReference {
     constructor(stub: Stub, nodeType: IStubElementType<*, *>) : super(stub, nodeType)
     constructor(node: ASTNode) : super(node)
 
@@ -50,9 +50,6 @@ abstract class ModuleReferenceMixin : StubBasedPsiElementBase<ModuleReferenceMix
 
     }
 
-    override fun toString(): String {
-        return "${this::class.simpleName}($elementType)"
-    }
 
     override fun getReference(): PsiReference? {
         val indexKey = moduleIdentifierKey
