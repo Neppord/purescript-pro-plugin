@@ -8,13 +8,19 @@ import com.intellij.psi.PsiElement;
 import com.intellij.psi.PsiElementVisitor;
 import com.intellij.psi.util.PsiTreeUtil;
 import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
-import com.intellij.extapi.psi.ASTWrapperPsiElement;
+import se.peopleandcode.purescriptpro.value.ValueGroupDeclarationMixin;
 import se.peopleandcode.purescriptpro.gen.psi.*;
+import com.intellij.psi.stubs.IStubElementType;
+import se.peopleandcode.purescriptpro.value.ValueGroupDeclarationMixin.Stub;
 
-public class ValueGroupDeclarationImpl extends ASTWrapperPsiElement implements ValueGroupDeclaration {
+public class ValueGroupDeclarationImpl extends ValueGroupDeclarationMixin implements ValueGroupDeclaration {
 
-  public ValueGroupDeclarationImpl(@NotNull ASTNode node) {
+  public ValueGroupDeclarationImpl(ASTNode node) {
     super(node);
+  }
+
+  public ValueGroupDeclarationImpl(Stub stub, IStubElementType stubType) {
+    super(stub, stubType);
   }
 
   public void accept(@NotNull Visitor visitor) {

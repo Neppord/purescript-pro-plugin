@@ -13,6 +13,7 @@ import se.peopleandcode.purescriptpro.module.ModuleReferenceMixin;
 import se.peopleandcode.purescriptpro.imports.SymbolImportItemMixin;
 import se.peopleandcode.purescriptpro.imports.TypeImportItemMixin;
 import se.peopleandcode.purescriptpro.imports.TypeSymbolImportItemMixin;
+import se.peopleandcode.purescriptpro.value.ValueGroupDeclarationMixin;
 import se.peopleandcode.purescriptpro.imports.ValueImportItemMixin;
 import se.peopleandcode.purescriptpro.PurescriptTokenType;
 import se.peopleandcode.purescriptpro.gen.impl.*;
@@ -140,7 +141,7 @@ public interface PurescriptTokens {
   IElementType VALUE_DECLARATION = new PurescriptElementType("VALUE_DECLARATION");
   IElementType VALUE_DECLARATION_LET_BINDING = new PurescriptElementType("VALUE_DECLARATION_LET_BINDING");
   IElementType VALUE_EXPORT_ITEM = new PurescriptElementType("VALUE_EXPORT_ITEM");
-  IElementType VALUE_GROUP_DECLARATION = new PurescriptElementType("VALUE_GROUP_DECLARATION");
+  IElementType VALUE_GROUP_DECLARATION = ValueGroupDeclarationMixin.getType("VALUE_GROUP_DECLARATION");
   IElementType VALUE_IMPORT_ITEM = ValueImportItemMixin.getType("VALUE_IMPORT_ITEM");
   IElementType VALUE_SIGNATURE = new PurescriptElementType("VALUE_SIGNATURE");
   IElementType VALUE_SIGNATURE_DECLARATION = new PurescriptElementType("VALUE_SIGNATURE_DECLARATION");

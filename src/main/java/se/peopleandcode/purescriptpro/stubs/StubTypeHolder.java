@@ -2,6 +2,7 @@ package se.peopleandcode.purescriptpro.stubs;
 import se.peopleandcode.purescriptpro.imports.*;
 import se.peopleandcode.purescriptpro.module.ModuleIdentifierMixin;
 import se.peopleandcode.purescriptpro.module.ModuleReferenceMixin;
+import se.peopleandcode.purescriptpro.value.ValueGroupDeclarationMixin;
 
 public interface StubTypeHolder {
     ModuleIdentifierMixin.Type MODULE_IDENTIFIER = ModuleIdentifierMixin.Type.INSTANCE;
@@ -12,4 +13,5 @@ public interface StubTypeHolder {
     SymbolImportItemMixin.Type SYMBOL_IMPORT_ITEM = SymbolImportItemMixin.Type.INSTANCE;
     TypeImportItemMixin.Type TYPE_IMPORT_ITEM = TypeImportItemMixin.Type.INSTANCE;
     TypeSymbolImportItemMixin.Type TYPE_SYMBOL_IMPORT_ITEM = TypeSymbolImportItemMixin.Type.INSTANCE;
+    ValueGroupDeclarationMixin.Type VALUE_GROUP_DECLARATION = ValueGroupDeclarationMixin.Type.INSTANCE;
 }

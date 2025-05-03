@@ -264,6 +264,11 @@ value_signature_declaration ::= value_signature;
 value_signature ::= identifier type_hint;
 value_declaration ::= identifier binder_atom* guarded_decl;
 value_group_declaration ::= (<<check_name>> (value_signature_declaration | value_declaration))+
+ {
+  stubClass="se.peopleandcode.purescriptpro.value.ValueGroupDeclarationMixin.Stub"
+  elementTypeFactory="se.peopleandcode.purescriptpro.value.ValueGroupDeclarationMixin.getType"
+  mixin="se.peopleandcode.purescriptpro.value.ValueGroupDeclarationMixin"
+}
 
 derive_new_type_declaration ::= "derive" "newtype" instance_head;
 derive_declaration ::= "derive" instance_head;
