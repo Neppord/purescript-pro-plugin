@@ -5,7 +5,7 @@ import java.util.List;
 import org.jetbrains.annotations.*;
 import com.intellij.psi.PsiElement;
 
-public interface NewtypeDeclaration extends Declaration {
+public interface NewtypeDeclaration extends PsiElement {
 
   @NotNull
   List<Identifier> getIdentifierList();

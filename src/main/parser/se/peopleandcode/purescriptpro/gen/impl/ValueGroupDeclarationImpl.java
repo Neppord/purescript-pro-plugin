@@ -8,15 +8,15 @@ import com.intellij.psi.PsiElement;
 import com.intellij.psi.PsiElementVisitor;
 import com.intellij.psi.util.PsiTreeUtil;
 import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
+import com.intellij.extapi.psi.ASTWrapperPsiElement;
 import se.peopleandcode.purescriptpro.gen.psi.*;
 
-public class ValueGroupDeclarationImpl extends DeclarationImpl implements ValueGroupDeclaration {
+public class ValueGroupDeclarationImpl extends ASTWrapperPsiElement implements ValueGroupDeclaration {
 
   public ValueGroupDeclarationImpl(@NotNull ASTNode node) {
     super(node);
   }
 
-  @Override
   public void accept(@NotNull Visitor visitor) {
     visitor.visitValueGroupDeclaration(this);
   }
@@ -29,8 +29,14 @@ public class ValueGroupDeclarationImpl extends DeclarationImpl implements ValueG
 
   @Override
   @NotNull
-  public List<Declaration> getDeclarationList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, Declaration.class);
+  public List<ValueDeclaration> getValueDeclarationList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, ValueDeclaration.class);
+  }
+
+  @Override
+  @NotNull
+  public List<ValueSignatureDeclaration> getValueSignatureDeclarationList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, ValueSignatureDeclaration.class);
   }
 
 }

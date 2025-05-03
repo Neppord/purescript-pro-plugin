@@ -5,7 +5,7 @@ import java.util.List;
 import org.jetbrains.annotations.*;
 import com.intellij.psi.PsiElement;
 
-public interface FixityDeclaration extends Declaration {
+public interface FixityDeclaration extends PsiElement {
 
   @NotNull
   Fixity getFixity();

@@ -5,7 +5,7 @@ import java.util.List;
 import org.jetbrains.annotations.*;
 import com.intellij.psi.PsiElement;
 
-public interface ClassDeclaration extends Declaration {
+public interface ClassDeclaration extends PsiElement {
 
   @NotNull
   List<Constraints> getConstraintsList();

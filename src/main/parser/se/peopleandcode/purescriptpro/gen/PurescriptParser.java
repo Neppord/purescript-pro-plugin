@@ -41,11 +41,6 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     create_token_set_(BINDER_STATEMENT, EXPRESSION_STATEMENT, LET_STATEMENT, STATEMENT),
     create_token_set_(CLASS_EXPORT_ITEM, EXPORT_ITEM, MODULE_EXPORT_ITEM, SYMBOL_EXPORT_ITEM,
       TYPE_EXPORT_ITEM, TYPE_SYMBOL_EXPORT_ITEM, VALUE_EXPORT_ITEM),
-    create_token_set_(CLASS_DECLARATION, CLASS_SIGNATURE_DECLARATION, DATA_DECLARATION, DATA_SIGNATURE_DECLARATION,
-      DECLARATION, DERIVE_DECLARATION, DERIVE_NEW_TYPE_DECLARATION, FIXITY_DECLARATION,
-      FOREIGN_IMPORT_DATA_DECLARATION, FOREIGN_IMPORT_DECLARATION, FOREIGN_IMPORT_KIND_DECLARATION, INSTANCE_DECLARATION,
-      NEWTYPE_DECLARATION, NEWTYPE_SIGNATURE_DECLARATION, ROLE_DECLARATION, TYPE_DECLARATION,
-      TYPE_SIGNATURE_DECLARATION, VALUE_DECLARATION, VALUE_GROUP_DECLARATION, VALUE_SIGNATURE_DECLARATION),
     create_token_set_(APP_TYPE, ARROW_SYMBOL_TYPE, CONSTRAINED_TYPE, CONSTRUCTOR_TYPE,
       EMPTY_TYPE, FORALL_TYPE, FUNCTION_TYPE, HINTED_TYPE,
       HOLE_TYPE, INT_TYPE, KINDED_TYPE, NEGATIVE_INT_TYPE,
@@ -851,10 +846,10 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   //     | fixity_declaration
   //     | declaration_foreign
   //     | declaration_type
-  public static boolean declaration(PsiBuilder builder_, int level_) {
+  static boolean declaration(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "declaration")) return false;
     boolean result_;
-    Marker marker_ = enter_section_(builder_, level_, _COLLAPSE_, DECLARATION, "<declaration>");
+    Marker marker_ = enter_section_(builder_);
     result_ = declaration_data(builder_, level_ + 1);
     if (!result_) result_ = declaration_class(builder_, level_ + 1);
     if (!result_) result_ = declaration_newtype(builder_, level_ + 1);
@@ -865,7 +860,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     if (!result_) result_ = fixity_declaration(builder_, level_ + 1);
     if (!result_) result_ = declaration_foreign(builder_, level_ + 1);
     if (!result_) result_ = declaration_type(builder_, level_ + 1);
-    exit_section_(builder_, level_, marker_, result_, false, null);
+    exit_section_(builder_, marker_, null, result_);
     return result_;
   }
 

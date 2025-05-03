@@ -85,7 +85,6 @@
     implements(".+import_item")=import_item
     extends(".*export_item")=export_item
     extends(".*constructors")=constructors
-    extends(".*declaration")=declaration
     extends(".*type")=type
 }
 
@@ -198,7 +197,7 @@ declarations ::=
     | <<on_offside>>
     ) declaration
   )*;
-declaration ::=
+private declaration ::=
     ( declaration_data
     | declaration_class
     | declaration_newtype

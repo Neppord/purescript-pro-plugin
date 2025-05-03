@@ -50,7 +50,6 @@ public interface PurescriptTokens {
   IElementType CONSTRUCTOR_TYPE = new PurescriptElementType("CONSTRUCTOR_TYPE");
   IElementType DATA_DECLARATION = new PurescriptElementType("DATA_DECLARATION");
   IElementType DATA_SIGNATURE_DECLARATION = new PurescriptElementType("DATA_SIGNATURE_DECLARATION");
-  IElementType DECLARATION = new PurescriptElementType("DECLARATION");
   IElementType DECLARATIONS = new PurescriptElementType("DECLARATIONS");
   IElementType DERIVE_DECLARATION = new PurescriptElementType("DERIVE_DECLARATION");
   IElementType DERIVE_NEW_TYPE_DECLARATION = new PurescriptElementType("DERIVE_NEW_TYPE_DECLARATION");
@@ -311,9 +310,6 @@ public interface PurescriptTokens {
       }
       else if (type == DATA_SIGNATURE_DECLARATION) {
         return new DataSignatureDeclarationImpl(node);
-      }
-      else if (type == DECLARATION) {
-        return new DeclarationImpl(node);
       }
       else if (type == DECLARATIONS) {
         return new DeclarationsImpl(node);

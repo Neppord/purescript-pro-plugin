@@ -5,7 +5,7 @@ import java.util.List;
 import org.jetbrains.annotations.*;
 import com.intellij.psi.PsiElement;
 
-public interface DataSignatureDeclaration extends Declaration {
+public interface DataSignatureDeclaration extends PsiElement {
 
   @NotNull
   ProperName getProperName();

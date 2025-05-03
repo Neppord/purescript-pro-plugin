@@ -5,7 +5,7 @@ import java.util.List;
 import org.jetbrains.annotations.*;
 import com.intellij.psi.PsiElement;
 
-public interface ForeignImportDataDeclaration extends Declaration {
+public interface ForeignImportDataDeclaration extends PsiElement {
 
   @NotNull
   ProperName getProperName();

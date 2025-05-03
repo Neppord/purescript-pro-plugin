@@ -88,7 +88,7 @@ public class Visitor extends PsiElementVisitor {
   }
 
   public void visitClassDeclaration(@NotNull ClassDeclaration o) {
-    visitDeclaration(o);
+    visitPsiElement(o);
   }
 
   public void visitClassExportItem(@NotNull ClassExportItem o) {
@@ -100,7 +100,7 @@ public class Visitor extends PsiElementVisitor {
   }
 
   public void visitClassSignatureDeclaration(@NotNull ClassSignatureDeclaration o) {
-    visitDeclaration(o);
+    visitPsiElement(o);
   }
 
   public void visitConstrainedType(@NotNull ConstrainedType o) {
@@ -124,14 +124,10 @@ public class Visitor extends PsiElementVisitor {
   }
 
   public void visitDataDeclaration(@NotNull DataDeclaration o) {
-    visitDeclaration(o);
+    visitPsiElement(o);
   }
 
   public void visitDataSignatureDeclaration(@NotNull DataSignatureDeclaration o) {
-    visitDeclaration(o);
-  }
-
-  public void visitDeclaration(@NotNull Declaration o) {
     visitPsiElement(o);
   }
 
@@ -140,11 +136,11 @@ public class Visitor extends PsiElementVisitor {
   }
 
   public void visitDeriveDeclaration(@NotNull DeriveDeclaration o) {
-    visitDeclaration(o);
+    visitPsiElement(o);
   }
 
   public void visitDeriveNewTypeDeclaration(@NotNull DeriveNewTypeDeclaration o) {
-    visitDeclaration(o);
+    visitPsiElement(o);
   }
 
   public void visitDoBlock(@NotNull DoBlock o) {
@@ -180,7 +176,7 @@ public class Visitor extends PsiElementVisitor {
   }
 
   public void visitFixityDeclaration(@NotNull FixityDeclaration o) {
-    visitDeclaration(o);
+    visitPsiElement(o);
   }
 
   public void visitForallType(@NotNull ForallType o) {
@@ -188,15 +184,15 @@ public class Visitor extends PsiElementVisitor {
   }
 
   public void visitForeignImportDataDeclaration(@NotNull ForeignImportDataDeclaration o) {
-    visitDeclaration(o);
+    visitPsiElement(o);
   }
 
   public void visitForeignImportDeclaration(@NotNull ForeignImportDeclaration o) {
-    visitDeclaration(o);
+    visitPsiElement(o);
   }
 
   public void visitForeignImportKindDeclaration(@NotNull ForeignImportKindDeclaration o) {
-    visitDeclaration(o);
+    visitPsiElement(o);
   }
 
   public void visitFunctionType(@NotNull FunctionType o) {
@@ -256,7 +252,7 @@ public class Visitor extends PsiElementVisitor {
   }
 
   public void visitInstanceDeclaration(@NotNull InstanceDeclaration o) {
-    visitDeclaration(o);
+    visitPsiElement(o);
   }
 
   public void visitInstanceHead(@NotNull InstanceHead o) {
@@ -336,11 +332,11 @@ public class Visitor extends PsiElementVisitor {
   }
 
   public void visitNewtypeDeclaration(@NotNull NewtypeDeclaration o) {
-    visitDeclaration(o);
+    visitPsiElement(o);
   }
 
   public void visitNewtypeSignatureDeclaration(@NotNull NewtypeSignatureDeclaration o) {
-    visitDeclaration(o);
+    visitPsiElement(o);
   }
 
   public void visitNoConstructors(@NotNull NoConstructors o) {
@@ -412,7 +408,7 @@ public class Visitor extends PsiElementVisitor {
   }
 
   public void visitRoleDeclaration(@NotNull RoleDeclaration o) {
-    visitDeclaration(o);
+    visitPsiElement(o);
   }
 
   public void visitRowType(@NotNull RowType o) {
@@ -456,7 +452,7 @@ public class Visitor extends PsiElementVisitor {
   }
 
   public void visitTypeDeclaration(@NotNull TypeDeclaration o) {
-    visitDeclaration(o);
+    visitPsiElement(o);
   }
 
   public void visitTypeExportItem(@NotNull TypeExportItem o) {
@@ -476,7 +472,7 @@ public class Visitor extends PsiElementVisitor {
   }
 
   public void visitTypeSignatureDeclaration(@NotNull TypeSignatureDeclaration o) {
-    visitDeclaration(o);
+    visitPsiElement(o);
   }
 
   public void visitTypeSymbolExportItem(@NotNull TypeSymbolExportItem o) {
@@ -488,7 +484,7 @@ public class Visitor extends PsiElementVisitor {
   }
 
   public void visitValueDeclaration(@NotNull ValueDeclaration o) {
-    visitDeclaration(o);
+    visitPsiElement(o);
   }
 
   public void visitValueDeclarationLetBinding(@NotNull ValueDeclarationLetBinding o) {
@@ -500,7 +496,7 @@ public class Visitor extends PsiElementVisitor {
   }
 
   public void visitValueGroupDeclaration(@NotNull ValueGroupDeclaration o) {
-    visitDeclaration(o);
+    visitPsiElement(o);
   }
 
   public void visitValueImportItem(@NotNull ValueImportItem o) {
@@ -512,7 +508,7 @@ public class Visitor extends PsiElementVisitor {
   }
 
   public void visitValueSignatureDeclaration(@NotNull ValueSignatureDeclaration o) {
-    visitDeclaration(o);
+    visitPsiElement(o);
   }
 
   public void visitVariableType(@NotNull VariableType o) {

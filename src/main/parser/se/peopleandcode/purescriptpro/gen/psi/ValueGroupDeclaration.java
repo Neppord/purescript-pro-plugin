@@ -5,9 +5,12 @@ import java.util.List;
 import org.jetbrains.annotations.*;
 import com.intellij.psi.PsiElement;
 
-public interface ValueGroupDeclaration extends Declaration {
+public interface ValueGroupDeclaration extends PsiElement {
 
   @NotNull
-  List<Declaration> getDeclarationList();
+  List<ValueDeclaration> getValueDeclarationList();
+
+  @NotNull
+  List<ValueSignatureDeclaration> getValueSignatureDeclarationList();
 
 }

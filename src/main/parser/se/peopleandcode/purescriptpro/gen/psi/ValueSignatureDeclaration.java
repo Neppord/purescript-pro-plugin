@@ -5,7 +5,7 @@ import java.util.List;
 import org.jetbrains.annotations.*;
 import com.intellij.psi.PsiElement;
 
-public interface ValueSignatureDeclaration extends Declaration {
+public interface ValueSignatureDeclaration extends PsiElement {
 
   @NotNull
   ValueSignature getValueSignature();
