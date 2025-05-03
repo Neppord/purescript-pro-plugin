@@ -7,7 +7,7 @@ import com.intellij.psi.PsiElement;
 import com.intellij.psi.StubBasedPsiElement;
 import se.peopleandcode.purescriptpro.imports.TypeImportItemMixin.Stub;
 
-public interface TypeImportItem extends ImportItem, StubBasedPsiElement<Stub> {
+public interface TypeImportItem extends PsiElement, StubBasedPsiElement<Stub> {
 
   @Nullable
   Constructors getConstructors();

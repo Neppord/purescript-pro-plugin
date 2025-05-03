@@ -7,7 +7,7 @@ import com.intellij.psi.PsiElement;
 import com.intellij.psi.StubBasedPsiElement;
 import se.peopleandcode.purescriptpro.imports.ValueImportItemMixin.Stub;
 
-public interface ValueImportItem extends ImportItem, StubBasedPsiElement<Stub> {
+public interface ValueImportItem extends PsiElement, StubBasedPsiElement<Stub> {
 
   @NotNull
   Identifier getIdentifier();

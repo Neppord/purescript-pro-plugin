@@ -96,7 +96,7 @@ public class Visitor extends PsiElementVisitor {
   }
 
   public void visitClassImportItem(@NotNull ClassImportItem o) {
-    visitImportItem(o);
+    visitPsiElement(o);
   }
 
   public void visitClassSignatureDeclaration(@NotNull ClassSignatureDeclaration o) {
@@ -235,10 +235,6 @@ public class Visitor extends PsiElementVisitor {
     visitPsiElement(o);
   }
 
-  public void visitImportItem(@NotNull ImportItem o) {
-    visitPsiElement(o);
-  }
-
   public void visitImports(@NotNull Imports o) {
     visitPsiElement(o);
   }
@@ -268,7 +264,7 @@ public class Visitor extends PsiElementVisitor {
   }
 
   public void visitKindImportItem(@NotNull KindImportItem o) {
-    visitImportItem(o);
+    visitPsiElement(o);
   }
 
   public void visitKindedType(@NotNull KindedType o) {
@@ -440,7 +436,7 @@ public class Visitor extends PsiElementVisitor {
   }
 
   public void visitSymbolImportItem(@NotNull SymbolImportItem o) {
-    visitImportItem(o);
+    visitPsiElement(o);
   }
 
   public void visitSymbolType(@NotNull SymbolType o) {
@@ -468,7 +464,7 @@ public class Visitor extends PsiElementVisitor {
   }
 
   public void visitTypeImportItem(@NotNull TypeImportItem o) {
-    visitImportItem(o);
+    visitPsiElement(o);
   }
 
   public void visitTypeSignatureDeclaration(@NotNull TypeSignatureDeclaration o) {
@@ -480,7 +476,7 @@ public class Visitor extends PsiElementVisitor {
   }
 
   public void visitTypeSymbolImportItem(@NotNull TypeSymbolImportItem o) {
-    visitImportItem(o);
+    visitPsiElement(o);
   }
 
   public void visitValueDeclaration(@NotNull ValueDeclaration o) {
@@ -500,7 +496,7 @@ public class Visitor extends PsiElementVisitor {
   }
 
   public void visitValueImportItem(@NotNull ValueImportItem o) {
-    visitImportItem(o);
+    visitPsiElement(o);
   }
 
   public void visitValueSignature(@NotNull ValueSignature o) {

@@ -7,7 +7,7 @@ import com.intellij.psi.PsiElement;
 import com.intellij.psi.StubBasedPsiElement;
 import se.peopleandcode.purescriptpro.imports.TypeSymbolImportItemMixin.Stub;
 
-public interface TypeSymbolImportItem extends ImportItem, StubBasedPsiElement<Stub> {
+public interface TypeSymbolImportItem extends PsiElement, StubBasedPsiElement<Stub> {
 
   @Nullable
   PsiElement getSymbol();
