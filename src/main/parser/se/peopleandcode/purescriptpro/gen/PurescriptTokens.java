@@ -72,7 +72,6 @@ public interface PurescriptTokens {
   IElementType IF_EXPRESSION = new PurescriptElementType("IF_EXPRESSION");
   IElementType IMPORTS = new PurescriptElementType("IMPORTS");
   IElementType IMPORT_DECL = ImportMixin.getType("IMPORT_DECL");
-  IElementType IMPORT_ITEM = new PurescriptElementType("IMPORT_ITEM");
   IElementType INSTANCE_ARGUMENTS = new PurescriptElementType("INSTANCE_ARGUMENTS");
   IElementType INSTANCE_BODY = new PurescriptElementType("INSTANCE_BODY");
   IElementType INSTANCE_DECLARATION = new PurescriptElementType("INSTANCE_DECLARATION");

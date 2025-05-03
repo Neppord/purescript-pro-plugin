@@ -82,7 +82,7 @@
     extends(".*expression")=expression
     extends(".*let_binding")=let_binding
     extends(".*statement")=statement
-    extends(".*import_item")=import_item
+    implements(".+import_item")=import_item
     extends(".*export_item")=export_item
     extends(".*constructors")=constructors
     extends(".*declaration")=declaration
@@ -131,21 +131,24 @@ module_body ::= << set_offside declarations >>;
 imports ::= (<<on_offside>> import_decl)+;
 import_decl ::=
   "import" module_reference
-  [["hiding"] "(" import_item ("," import_item)* ")"]
+  [["hiding"] "(" import_item_ ("," import_item_)* ")"]
   ["as" module_alias] {
     stubClass="se.peopleandcode.purescriptpro.imports.ImportMixin.Stub"
     elementTypeFactory="se.peopleandcode.purescriptpro.imports.ImportMixin.getType"
     mixin="se.peopleandcode.purescriptpro.imports.ImportMixin"
 };
-import_item ::=
+
+fake import_item ::= ;
+private import_item_ ::=
      ( symbol_import_item
      | type_import_item
      | type_symbol_import_item
      | class_import_item
      | kind_import_item
      | value_import_item
-     );
-type_symbol_import_item ::= "type" symbol;
+     )
+
+type_symbol_import_item ::= "type" symbol
 class_import_item ::= "class" proper_name;
 kind_import_item ::= "kind" proper_name;
 type_import_item ::= proper_name [constructors];
