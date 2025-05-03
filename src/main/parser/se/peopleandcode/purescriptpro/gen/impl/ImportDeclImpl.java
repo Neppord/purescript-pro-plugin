@@ -36,13 +36,13 @@ public class ImportDeclImpl extends ImportMixin implements ImportDecl {
   @Override
   @NotNull
   public List<ClassImportItem> getClassImportItemList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, ClassImportItem.class);
+    return PsiTreeUtil.getStubChildrenOfTypeAsList(this, ClassImportItem.class);
   }
 
   @Override
   @NotNull
   public List<KindImportItem> getKindImportItemList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, KindImportItem.class);
+    return PsiTreeUtil.getStubChildrenOfTypeAsList(this, KindImportItem.class);
   }
 
   @Override
@@ -60,19 +60,19 @@ public class ImportDeclImpl extends ImportMixin implements ImportDecl {
   @Override
   @NotNull
   public List<SymbolImportItem> getSymbolImportItemList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, SymbolImportItem.class);
+    return PsiTreeUtil.getStubChildrenOfTypeAsList(this, SymbolImportItem.class);
   }
 
   @Override
   @NotNull
   public List<TypeImportItem> getTypeImportItemList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, TypeImportItem.class);
+    return PsiTreeUtil.getStubChildrenOfTypeAsList(this, TypeImportItem.class);
   }
 
   @Override
   @NotNull
   public List<TypeSymbolImportItem> getTypeSymbolImportItemList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, TypeSymbolImportItem.class);
+    return PsiTreeUtil.getStubChildrenOfTypeAsList(this, TypeSymbolImportItem.class);
   }
 
   @Override

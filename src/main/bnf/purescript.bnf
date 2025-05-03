@@ -149,10 +149,35 @@ private import_item_ ::=
      )
 
 type_symbol_import_item ::= "type" symbol
-class_import_item ::= "class" proper_name;
-kind_import_item ::= "kind" proper_name;
-type_import_item ::= proper_name [constructors];
-symbol_import_item ::= symbol;
+{
+    stubClass="se.peopleandcode.purescriptpro.imports.TypeSymbolImportItemMixin.Stub"
+    elementTypeFactory="se.peopleandcode.purescriptpro.imports.TypeSymbolImportItemMixin.getType"
+    mixin="se.peopleandcode.purescriptpro.imports.TypeSymbolImportItemMixin"
+};
+class_import_item ::= "class" proper_name
+{
+    stubClass="se.peopleandcode.purescriptpro.imports.ClassImportItemMixin.Stub"
+    elementTypeFactory="se.peopleandcode.purescriptpro.imports.ClassImportItemMixin.getType"
+    mixin="se.peopleandcode.purescriptpro.imports.ClassImportItemMixin"
+};
+kind_import_item ::= "kind" proper_name
+{
+    stubClass="se.peopleandcode.purescriptpro.imports.KindImportItemMixin.Stub"
+    elementTypeFactory="se.peopleandcode.purescriptpro.imports.KindImportItemMixin.getType"
+    mixin="se.peopleandcode.purescriptpro.imports.KindImportItemMixin"
+};
+type_import_item ::= proper_name [constructors]
+{
+    stubClass="se.peopleandcode.purescriptpro.imports.TypeImportItemMixin.Stub"
+    elementTypeFactory="se.peopleandcode.purescriptpro.imports.TypeImportItemMixin.getType"
+    mixin="se.peopleandcode.purescriptpro.imports.TypeImportItemMixin"
+};
+symbol_import_item ::= symbol
+{
+    stubClass="se.peopleandcode.purescriptpro.imports.SymbolImportItemMixin.Stub"
+    elementTypeFactory="se.peopleandcode.purescriptpro.imports.SymbolImportItemMixin.getType"
+    mixin="se.peopleandcode.purescriptpro.imports.SymbolImportItemMixin"
+};
 value_import_item ::= identifier
 {
     stubClass="se.peopleandcode.purescriptpro.imports.ValueImportItemMixin.Stub"
