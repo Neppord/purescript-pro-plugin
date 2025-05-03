@@ -4,8 +4,10 @@ package se.peopleandcode.purescriptpro.gen.psi;
 import java.util.List;
 import org.jetbrains.annotations.*;
 import com.intellij.psi.PsiElement;
+import com.intellij.psi.StubBasedPsiElement;
+import se.peopleandcode.purescriptpro.imports.ValueImportItemMixin.Stub;
 
-public interface ValueImportItem extends ImportItem {
+public interface ValueImportItem extends ImportItem, StubBasedPsiElement<Stub> {
 
   @NotNull
   Identifier getIdentifier();

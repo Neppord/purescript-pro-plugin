@@ -78,7 +78,7 @@ public class ImportDeclImpl extends ImportMixin implements ImportDecl {
   @Override
   @NotNull
   public List<ValueImportItem> getValueImportItemList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, ValueImportItem.class);
+    return PsiTreeUtil.getStubChildrenOfTypeAsList(this, ValueImportItem.class);
   }
 
 }
