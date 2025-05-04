@@ -8,15 +8,15 @@ import com.intellij.psi.PsiElement;
 import com.intellij.psi.PsiElementVisitor;
 import com.intellij.psi.util.PsiTreeUtil;
 import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
+import se.peopleandcode.purescriptpro.expressions.QualifiedIdentifierExpressionMixin;
 import se.peopleandcode.purescriptpro.gen.psi.*;
 
-public class QualifiedIdentifierExpressionImpl extends ExpressionImpl implements QualifiedIdentifierExpression {
+public class QualifiedIdentifierExpressionImpl extends QualifiedIdentifierExpressionMixin implements QualifiedIdentifierExpression {
 
   public QualifiedIdentifierExpressionImpl(@NotNull ASTNode node) {
     super(node);
   }
 
-  @Override
   public void accept(@NotNull Visitor visitor) {
     visitor.visitQualifiedIdentifierExpression(this);
   }

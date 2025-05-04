@@ -535,7 +535,9 @@ identifier
   | "representational"
   | "phantom"
   ;
-qualified_identifier_expression ::= qualification identifier
+qualified_identifier_expression ::= qualification identifier {
+  mixin="se.peopleandcode.purescriptpro.expressions.QualifiedIdentifierExpressionMixin"
+}
 private qualification ::= [(UPPER "." )+];
 private symbol ::= SYMBOL | "(..)" ;
 proper_name ::= UPPER ;
