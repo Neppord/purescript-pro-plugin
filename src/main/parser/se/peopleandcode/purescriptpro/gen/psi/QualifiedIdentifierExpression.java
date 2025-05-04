@@ -10,4 +10,7 @@ public interface QualifiedIdentifierExpression extends Expression {
   @NotNull
   Identifier getIdentifier();
 
+  @Nullable
+  Qualification getQualification();
+
 }

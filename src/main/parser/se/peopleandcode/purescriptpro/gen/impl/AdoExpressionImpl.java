@@ -39,4 +39,10 @@ public class AdoExpressionImpl extends ExpressionImpl implements AdoExpression {
     return PsiTreeUtil.getChildOfType(this, Expression.class);
   }
 
+  @Override
+  @Nullable
+  public Qualification getQualification() {
+    return PsiTreeUtil.getChildOfType(this, Qualification.class);
+  }
+
 }

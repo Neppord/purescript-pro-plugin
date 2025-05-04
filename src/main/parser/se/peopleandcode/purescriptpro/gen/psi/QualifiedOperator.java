@@ -10,4 +10,7 @@ public interface QualifiedOperator extends PsiElement {
   @NotNull
   Op getOp();
 
+  @Nullable
+  Qualification getQualification();
+
 }

@@ -38,9 +38,14 @@
         <stubElementTypeHolder class="se.peopleandcode.purescriptpro.stubs.StubTypeHolder"/>
         <stubIndex implementation="se.peopleandcode.purescriptpro.indexes.ModuleIdentifierIndex"/>
         <stubIndex implementation="se.peopleandcode.purescriptpro.indexes.ModuleReferenceIndex"/>
+        <stubIndex implementation="se.peopleandcode.purescriptpro.indexes.TopLevelValueIndex"/>
+        <stubIndex implementation="se.peopleandcode.purescriptpro.indexes.ImportWithAliasIndex"/>
         <lang.elementManipulator
                 forClass="se.peopleandcode.purescriptpro.gen.psi.ModuleReference"
                 implementationClass="se.peopleandcode.purescriptpro.module.ModuleRefernceElementManipulator"/>
+        <lang.elementManipulator
+                forClass="se.peopleandcode.purescriptpro.gen.psi.QualifiedIdentifierExpression"
+                implementationClass="se.peopleandcode.purescriptpro.DefaultElementManipulator"/>
         <lang.findUsagesProvider
                 language="Purescript"
                 implementationClass="se.peopleandcode.purescriptpro.module.ModuleIdentifierFindUsagesProvider"

@@ -13,4 +13,7 @@ public interface AdoExpression extends Expression {
   @Nullable
   Expression getExpression();
 
+  @Nullable
+  Qualification getQualification();
+
 }

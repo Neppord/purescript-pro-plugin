@@ -33,4 +33,10 @@ public class QualifiedOperatorImpl extends ASTWrapperPsiElement implements Quali
     return notNullChild(PsiTreeUtil.getChildOfType(this, Op.class));
   }
 
+  @Override
+  @Nullable
+  public Qualification getQualification() {
+    return PsiTreeUtil.getChildOfType(this, Qualification.class);
+  }
+
 }

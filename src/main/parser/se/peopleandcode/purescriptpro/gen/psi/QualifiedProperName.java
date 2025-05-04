@@ -10,4 +10,7 @@ public interface QualifiedProperName extends PsiElement {
   @NotNull
   ProperName getProperName();
 
+  @Nullable
+  Qualification getQualification();
+
 }

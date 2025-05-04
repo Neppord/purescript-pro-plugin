@@ -367,6 +367,10 @@ public class Visitor extends PsiElementVisitor {
     visitPsiElement(o);
   }
 
+  public void visitQualification(@NotNull Qualification o) {
+    visitPsiElement(o);
+  }
+
   public void visitQualifiedIdentifierExpression(@NotNull QualifiedIdentifierExpression o) {
     visitExpression(o);
   }

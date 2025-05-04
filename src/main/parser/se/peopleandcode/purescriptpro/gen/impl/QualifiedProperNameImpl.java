@@ -33,4 +33,10 @@ public class QualifiedProperNameImpl extends ASTWrapperPsiElement implements Qua
     return notNullChild(PsiTreeUtil.getChildOfType(this, ProperName.class));
   }
 
+  @Override
+  @Nullable
+  public Qualification getQualification() {
+    return PsiTreeUtil.getChildOfType(this, Qualification.class);
+  }
+
 }

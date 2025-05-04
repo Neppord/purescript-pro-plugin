@@ -33,4 +33,10 @@ public class QualifiedIdentifierExpressionImpl extends QualifiedIdentifierExpres
     return notNullChild(PsiTreeUtil.getChildOfType(this, Identifier.class));
   }
 
+  @Override
+  @Nullable
+  public Qualification getQualification() {
+    return PsiTreeUtil.getChildOfType(this, Qualification.class);
+  }
+
 }

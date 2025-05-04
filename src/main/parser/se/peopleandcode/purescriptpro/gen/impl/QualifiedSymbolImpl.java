@@ -29,6 +29,12 @@ public class QualifiedSymbolImpl extends ASTWrapperPsiElement implements Qualifi
 
   @Override
   @Nullable
+  public Qualification getQualification() {
+    return PsiTreeUtil.getChildOfType(this, Qualification.class);
+  }
+
+  @Override
+  @Nullable
   public PsiElement getSymbol() {
     return findChildByType(SYMBOL);
   }

@@ -13,6 +13,8 @@ import com.intellij.psi.util.elementType
 import se.peopleandcode.purescriptpro.gen.PurescriptTokens
 import se.peopleandcode.purescriptpro.gen.impl.ImportDeclImpl
 import se.peopleandcode.purescriptpro.gen.psi.ImportDecl
+import se.peopleandcode.purescriptpro.indexes.ImportWithAliasIndex
+import se.peopleandcode.purescriptpro.indexes.importWithAliasKey
 import se.peopleandcode.purescriptpro.psi.PurescriptStubBasedPsiElement
 import se.peopleandcode.purescriptpro.stubs.PurescriptStubElementType
 
@@ -50,6 +52,13 @@ abstract class ImportMixin : PurescriptStubBasedPsiElement<ImportMixin.Stub>, Im
                 dataStream.readBoolean(),
                 dataStream.readNameString(),
             )
+
+        override fun indexStub(
+            stub: Stub,
+            sink: IndexSink
+        ) {
+            stub.alias?.let { sink.occurrence(importWithAliasKey, it) }
+        }
     }
 
     companion object {

@@ -33,4 +33,10 @@ public class DoExpressionImpl extends ExpressionImpl implements DoExpression {
     return notNullChild(PsiTreeUtil.getChildOfType(this, DoBlock.class));
   }
 
+  @Override
+  @Nullable
+  public Qualification getQualification() {
+    return PsiTreeUtil.getChildOfType(this, Qualification.class);
+  }
+
 }

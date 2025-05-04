@@ -8,6 +8,9 @@ import com.intellij.psi.PsiElement;
 public interface QualifiedSymbol extends PsiElement {
 
   @Nullable
+  Qualification getQualification();
+
+  @Nullable
   PsiElement getSymbol();
 
 }

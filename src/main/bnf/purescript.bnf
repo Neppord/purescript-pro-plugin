@@ -439,8 +439,8 @@ call_expression ::= expression (same_line_or_indented expr5) ;
 
 let_expression ::= 'let' let_block 'in' expression {pin=1 pin=3};
 lambda_expression ::= '\\' binder_atom+ RIGHT_ARROW expression;
-do_expression ::=  qualification "do" do_block {pin="do"};
-ado_expression ::=  qualification "ado" do_block 'in' expression {pin="ado"};
+do_expression ::=  qualification? "do" do_block {pin="do"};
+ado_expression ::=  qualification? "ado" do_block 'in' expression {pin="ado"};
 do_block ::= <<block statement>>;
 
 if_expression ::= 'if' expression 'then' expression 'else' expression {
@@ -535,15 +535,16 @@ identifier
   | "representational"
   | "phantom"
   ;
-qualified_identifier_expression ::= qualification identifier {
+qualified_identifier_expression ::= qualification? identifier {
   mixin="se.peopleandcode.purescriptpro.expressions.QualifiedIdentifierExpressionMixin"
 }
-private qualification ::= [(UPPER "." )+];
+qualification ::= (UPPER "." )+;
+
 private symbol ::= SYMBOL | "(..)" ;
 proper_name ::= UPPER ;
-qualified_proper_name ::= qualification proper_name ;
-qualified_symbol ::=  qualification symbol ;
-qualified_operator ::= qualification op ;
+qualified_proper_name ::= qualification? proper_name ;
+qualified_symbol ::=  qualification? symbol ;
+qualified_operator ::= qualification? op ;
 op ::= (OPERATOR | LEFT_FAT_ARROW | '-' | ':') ;
 private module_name ::= UPPER ("." UPPER)*;
 private string ::= RAW_STRING | STRING;

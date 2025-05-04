@@ -110,6 +110,7 @@ public interface PurescriptTokens {
   IElementType PARENTHESIS_EXPRESSION = new PurescriptElementType("PARENTHESIS_EXPRESSION");
   IElementType PARENTHESIS_TYPE = new PurescriptElementType("PARENTHESIS_TYPE");
   IElementType PROPER_NAME = new PurescriptElementType("PROPER_NAME");
+  IElementType QUALIFICATION = new PurescriptElementType("QUALIFICATION");
   IElementType QUALIFIED_IDENTIFIER_EXPRESSION = new PurescriptElementType("QUALIFIED_IDENTIFIER_EXPRESSION");
   IElementType QUALIFIED_OPERATOR = new PurescriptElementType("QUALIFIED_OPERATOR");
   IElementType QUALIFIED_PROPER_NAME = new PurescriptElementType("QUALIFIED_PROPER_NAME");
@@ -479,6 +480,9 @@ public interface PurescriptTokens {
       }
       else if (type == PROPER_NAME) {
         return new ProperNameImpl(node);
+      }
+      else if (type == QUALIFICATION) {
+        return new QualificationImpl(node);
       }
       else if (type == QUALIFIED_IDENTIFIER_EXPRESSION) {
         return new QualifiedIdentifierExpressionImpl(node);

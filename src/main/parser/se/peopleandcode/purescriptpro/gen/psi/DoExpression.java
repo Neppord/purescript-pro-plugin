@@ -10,4 +10,7 @@ public interface DoExpression extends Expression {
   @NotNull
   DoBlock getDoBlock();
 
+  @Nullable
+  Qualification getQualification();
+
 }
