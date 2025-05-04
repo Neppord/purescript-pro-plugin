@@ -3,7 +3,7 @@ PurescriptIFileElement
     PsiElement(module)('module')
     PsiWhiteSpace(' ')
     ModuleIdentifierImpl(MODULE_NAME)
-      PsiElement(UPPER)('ParenthesisInExports')
+      PsiElement(UPPER)('DedentedExportItem')
     PsiWhiteSpace('\n  ')
     ExportsImpl(EXPORTS)
       PsiElement(()('(')
