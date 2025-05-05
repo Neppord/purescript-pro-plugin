@@ -39,6 +39,7 @@ abstract class QualifiedIdentifierExpressionMixin(node: ASTNode) :
         }
     }
 
+
     private fun getUnqualifiedReference(): PsiReferenceBase.Immediate<QualifiedIdentifierExpressionMixin>? {
         return referenceFromFile(this.containingFile)
     }

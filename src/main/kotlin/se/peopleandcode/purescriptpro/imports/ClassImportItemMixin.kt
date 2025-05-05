@@ -8,6 +8,7 @@ import com.intellij.psi.stubs.StubElement
 import com.intellij.psi.stubs.StubInputStream
 import com.intellij.psi.stubs.StubOutputStream
 import com.intellij.psi.util.PsiTreeUtil
+import se.peopleandcode.purescriptpro.gen.impl.ClassImportItemImpl
 import se.peopleandcode.purescriptpro.gen.psi.ClassImportItem
 import se.peopleandcode.purescriptpro.gen.psi.ProperName
 import se.peopleandcode.purescriptpro.psi.PurescriptStubBasedPsiElement
@@ -28,26 +29,16 @@ abstract class ClassImportItemMixin : PurescriptStubBasedPsiElement<ClassImportI
 
     object Type :
         PurescriptStubElementType<Stub, ClassImportItem>("CLASS_IMPORT_ITEM") {
-        override fun createPsi(stub: Stub): ClassImportItem {
-            // This will be implemented by the parser generator
-            throw UnsupportedOperationException("This method should be overridden by the parser generator")
-        }
-
+        override fun createPsi(stub: Stub): ClassImportItem = ClassImportItemImpl(stub, this)
         override fun createStub(psi: ClassImportItem, parentStub: StubElement<out PsiElement?>?): Stub =
-            Stub(
-                parentStub,
-                psi.properName.text
-            )
+            Stub(parentStub, psi.properName.text)
 
         override fun serialize(stub: Stub, dataStream: StubOutputStream) {
             dataStream.writeName(stub.properName)
         }
 
         override fun deserialize(dataStream: StubInputStream, parentStub: StubElement<*>?): Stub =
-            Stub(
-                parentStub,
-                dataStream.readNameString()!!
-            )
+            Stub(parentStub, dataStream.readNameString()!!)
     }
 
     companion object {

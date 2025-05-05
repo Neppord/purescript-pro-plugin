@@ -8,6 +8,7 @@ import com.intellij.psi.stubs.StubElement
 import com.intellij.psi.stubs.StubInputStream
 import com.intellij.psi.stubs.StubOutputStream
 import se.peopleandcode.purescriptpro.gen.PurescriptTokens
+import se.peopleandcode.purescriptpro.gen.impl.TypeSymbolImportItemImpl
 import se.peopleandcode.purescriptpro.gen.psi.TypeSymbolImportItem
 import se.peopleandcode.purescriptpro.psi.PurescriptStubBasedPsiElement
 import se.peopleandcode.purescriptpro.stubs.PurescriptStubElementType
@@ -27,26 +28,17 @@ abstract class TypeSymbolImportItemMixin : PurescriptStubBasedPsiElement<TypeSym
 
     object Type :
         PurescriptStubElementType<Stub, TypeSymbolImportItem>("TYPE_SYMBOL_IMPORT_ITEM") {
-        override fun createPsi(stub: Stub): TypeSymbolImportItem {
-            // This will be implemented by the parser generator
-            throw UnsupportedOperationException("This method should be overridden by the parser generator")
-        }
+        override fun createPsi(stub: Stub): TypeSymbolImportItem = TypeSymbolImportItemImpl(stub, this)
 
         override fun createStub(psi: TypeSymbolImportItem, parentStub: StubElement<out PsiElement?>?): Stub =
-            Stub(
-                parentStub,
-                psi.symbol?.text ?: ""
-            )
+            Stub(parentStub, psi.symbol!!.text)
 
         override fun serialize(stub: Stub, dataStream: StubOutputStream) {
             dataStream.writeName(stub.symbol)
         }
 
         override fun deserialize(dataStream: StubInputStream, parentStub: StubElement<*>?): Stub =
-            Stub(
-                parentStub,
-                dataStream.readNameString() ?: ""
-            )
+            Stub(parentStub, dataStream.readNameString()!!)
     }
 
     companion object {

@@ -4,6 +4,7 @@ package se.peopleandcode.purescriptpro.gen.psi;
 import org.jetbrains.annotations.*;
 import com.intellij.psi.PsiElementVisitor;
 import com.intellij.psi.PsiElement;
+import com.intellij.psi.PsiNameIdentifierOwner;
 
 public class Visitor extends PsiElementVisitor {
 
@@ -496,7 +497,7 @@ public class Visitor extends PsiElementVisitor {
   }
 
   public void visitValueGroupDeclaration(@NotNull ValueGroupDeclaration o) {
-    visitPsiElement(o);
+    visitPsiNameIdentifierOwner(o);
   }
 
   public void visitValueImportItem(@NotNull ValueImportItem o) {
@@ -529,6 +530,10 @@ public class Visitor extends PsiElementVisitor {
 
   public void visitWildcardType(@NotNull WildcardType o) {
     visitType(o);
+  }
+
+  public void visitPsiNameIdentifierOwner(@NotNull PsiNameIdentifierOwner o) {
+    visitElement(o);
   }
 
   public void visitPsiElement(@NotNull PsiElement o) {
