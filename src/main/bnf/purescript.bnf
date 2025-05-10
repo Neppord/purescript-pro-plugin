@@ -87,10 +87,11 @@
     extends(".*type")=type
 }
 
-purescript_file ::= module_head module_body ;
+purescript_file ::=
+  "module" module_identifier exports? "where"
+  << set_offside (imports? declarations) >>
+  ;
 
-
-module_head ::= "module" module_identifier [exports] "where" <<set_offside [imports]>>
 
 module_identifier ::= module_name
   {
@@ -123,8 +124,6 @@ module_reference ::= module_name
   };
 
 
-
-module_body ::= << set_offside declarations >>;
 
 imports ::= (<<on_offside>> import_decl)+;
 import_decl ::=

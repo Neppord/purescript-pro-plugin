@@ -1999,17 +1999,6 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // << set_offside declarations >>
-  public static boolean module_body(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "module_body")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_, level_, _NONE_, MODULE_BODY, "<module body>");
-    result_ = set_offside(builder_, level_ + 1, PurescriptParser::declarations);
-    exit_section_(builder_, level_, marker_, result_, false, null);
-    return result_;
-  }
-
-  /* ********************************************************** */
   // "module" module_reference
   public static boolean module_export_item(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "module_export_item")) return false;
@@ -2020,36 +2009,6 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     result_ = result_ && module_reference(builder_, level_ + 1);
     exit_section_(builder_, marker_, MODULE_EXPORT_ITEM, result_);
     return result_;
-  }
-
-  /* ********************************************************** */
-  // "module" module_identifier [exports] "where" <<set_offside [imports]>>
-  public static boolean module_head(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "module_head")) return false;
-    if (!nextTokenIs(builder_, MODULE)) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_);
-    result_ = consumeToken(builder_, MODULE);
-    result_ = result_ && module_identifier(builder_, level_ + 1);
-    result_ = result_ && module_head_2(builder_, level_ + 1);
-    result_ = result_ && consumeToken(builder_, WHERE);
-    result_ = result_ && set_offside(builder_, level_ + 1, PurescriptParser::module_head_4_0);
-    exit_section_(builder_, marker_, MODULE_HEAD, result_);
-    return result_;
-  }
-
-  // [exports]
-  private static boolean module_head_2(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "module_head_2")) return false;
-    exports(builder_, level_ + 1);
-    return true;
-  }
-
-  // [imports]
-  private static boolean module_head_4_0(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "module_head_4_0")) return false;
-    imports(builder_, level_ + 1);
-    return true;
   }
 
   /* ********************************************************** */
@@ -2303,16 +2262,45 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // module_head module_body
+  // "module" module_identifier exports? "where"
+  //   << set_offside (imports? declarations) >>
   static boolean purescript_file(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "purescript_file")) return false;
     if (!nextTokenIs(builder_, MODULE)) return false;
     boolean result_;
     Marker marker_ = enter_section_(builder_);
-    result_ = module_head(builder_, level_ + 1);
-    result_ = result_ && module_body(builder_, level_ + 1);
+    result_ = consumeToken(builder_, MODULE);
+    result_ = result_ && module_identifier(builder_, level_ + 1);
+    result_ = result_ && purescript_file_2(builder_, level_ + 1);
+    result_ = result_ && consumeToken(builder_, WHERE);
+    result_ = result_ && set_offside(builder_, level_ + 1, PurescriptParser::purescript_file_4_0);
     exit_section_(builder_, marker_, null, result_);
     return result_;
+  }
+
+  // exports?
+  private static boolean purescript_file_2(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "purescript_file_2")) return false;
+    exports(builder_, level_ + 1);
+    return true;
+  }
+
+  // imports? declarations
+  private static boolean purescript_file_4_0(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "purescript_file_4_0")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = purescript_file_4_0_0(builder_, level_ + 1);
+    result_ = result_ && declarations(builder_, level_ + 1);
+    exit_section_(builder_, marker_, null, result_);
+    return result_;
+  }
+
+  // imports?
+  private static boolean purescript_file_4_0_0(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "purescript_file_4_0_0")) return false;
+    imports(builder_, level_ + 1);
+    return true;
   }
 
   /* ********************************************************** */

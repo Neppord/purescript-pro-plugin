@@ -5,11 +5,9 @@ import se.peopleandcode.purescriptpro.Icons
 import se.peopleandcode.purescriptpro.PurescriptLanguage
 import javax.swing.Icon
 
-class PurescriptFileType: LanguageFileType(PurescriptLanguage) {
-    override fun getName(): String = "Purescript"
+object PurescriptFileType: LanguageFileType(PurescriptLanguage) {
+    override fun getName(): String = "Purescript file"
     override fun getDescription(): String = "Purescript file"
     override fun getDefaultExtension(): String = "purs"
     override fun getIcon(): Icon? = Icons.FILE
 }
-
-val purescriptFileType = PurescriptFileType()

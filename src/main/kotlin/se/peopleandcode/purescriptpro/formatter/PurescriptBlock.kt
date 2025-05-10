@@ -8,7 +8,9 @@ import com.intellij.lang.ASTNode
 import com.intellij.lang.tree.util.children
 import com.intellij.psi.TokenType.WHITE_SPACE
 import com.intellij.psi.formatter.common.AbstractBlock
+import com.intellij.psi.util.elementType
 import se.peopleandcode.purescriptpro.file.PurescriptFile
+import se.peopleandcode.purescriptpro.gen.PurescriptTokens
 import se.peopleandcode.purescriptpro.gen.psi.*
 
 class PurescriptBlock(private val node: ASTNode, private val spacingBuilder: SpacingBuilder) :
@@ -44,18 +46,16 @@ class PurescriptBlock(private val node: ASTNode, private val spacingBuilder: Spa
      *      [y]
      */
     override fun getIndent(): Indent? = when {
+        psi is Imports -> Indent.getNoneIndent()
+        psi is ImportDecl -> Indent.getNoneIndent()
         psi is Declarations -> Indent.getNoneIndent()
         psi is GuardedDecl -> Indent.getNoneIndent()
-        psi is Imports -> Indent.getNoneIndent()
-        psi is ModuleHead -> Indent.getNoneIndent()
-        psi is ModuleBody -> Indent.getNoneIndent()
         psi is LetBinding -> Indent.getNoneIndent()
         psi.parent is Declarations -> Indent.getNoneIndent()
-        psi.parent is Imports -> Indent.getNoneIndent()
-        psi.parent is GuardedDecl -> Indent.getNormalIndent()
+        psi.parent is ValueGroupDeclaration -> Indent.getNoneIndent()
 
-        psi is ImportDecl -> Indent.getNoneIndent()
-        psi.parent is ImportDecl -> Indent.getNormalIndent()
+        psi.parent is ImportDecl -> null
+        psi.parent is GuardedDecl -> Indent.getNormalIndent()
 
 
         /*children to blocks like do, let, let-in and case should have normal indent*/
@@ -83,11 +83,8 @@ class PurescriptBlock(private val node: ASTNode, private val spacingBuilder: Spa
      */
     override fun getChildIndent(): Indent? {
         return when( psi ) {
-            is ModuleHead,
-            is ModuleBody,
             is Declarations,
             is GuardedDecl,
-
             is Imports,
             is PurescriptFile
             -> Indent.getNoneIndent()

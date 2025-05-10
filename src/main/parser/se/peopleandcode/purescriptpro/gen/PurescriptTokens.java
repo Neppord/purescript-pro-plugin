@@ -93,9 +93,7 @@ public interface PurescriptTokens {
   IElementType LET_STATEMENT = new PurescriptElementType("LET_STATEMENT");
   IElementType MINUS_EXPRESSION = new PurescriptElementType("MINUS_EXPRESSION");
   IElementType MODULE_ALIAS = new PurescriptElementType("MODULE_ALIAS");
-  IElementType MODULE_BODY = new PurescriptElementType("MODULE_BODY");
   IElementType MODULE_EXPORT_ITEM = new PurescriptElementType("MODULE_EXPORT_ITEM");
-  IElementType MODULE_HEAD = new PurescriptElementType("MODULE_HEAD");
   IElementType MODULE_IDENTIFIER = ModuleIdentifierMixin.getType("MODULE_IDENTIFIER");
   IElementType MODULE_REFERENCE = ModuleReferenceMixin.getType("MODULE_REFERENCE");
   IElementType NAKED_BINDER_LET_BINDING = new PurescriptElementType("NAKED_BINDER_LET_BINDING");
@@ -430,14 +428,8 @@ public interface PurescriptTokens {
       else if (type == MODULE_ALIAS) {
         return new ModuleAliasImpl(node);
       }
-      else if (type == MODULE_BODY) {
-        return new ModuleBodyImpl(node);
-      }
       else if (type == MODULE_EXPORT_ITEM) {
         return new ModuleExportItemImpl(node);
-      }
-      else if (type == MODULE_HEAD) {
-        return new ModuleHeadImpl(node);
       }
       else if (type == MODULE_IDENTIFIER) {
         return new ModuleIdentifierImpl(node);

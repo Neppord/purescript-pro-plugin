@@ -1,13 +1,11 @@
 PurescriptIFileElement
-  ModuleHeadImpl(MODULE_HEAD)
-    PsiElement(module)('module')
-    PsiWhiteSpace(' ')
-    ModuleIdentifierImpl(MODULE_NAME)
-      PsiElement(UPPER)('Foo')
-      PsiElement(.)('.')
-      PsiElement(UPPER)('Bar')
-    PsiWhiteSpace(' ')
-    PsiElement(where)('where')
-  ModuleBodyImpl(MODULE_BODY)
-    DeclarationsImpl(DECLARATIONS)
-      <empty list>
+  PsiElement(module)('module')
+  PsiWhiteSpace(' ')
+  ModuleIdentifierImpl(MODULE_NAME)
+    PsiElement(UPPER)('Foo')
+    PsiElement(.)('.')
+    PsiElement(UPPER)('Bar')
+  PsiWhiteSpace(' ')
+  PsiElement(where)('where')
+  DeclarationsImpl(DECLARATIONS)
+    <empty list>

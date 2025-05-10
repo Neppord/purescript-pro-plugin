@@ -300,16 +300,8 @@ public class Visitor extends PsiElementVisitor {
     visitPsiElement(o);
   }
 
-  public void visitModuleBody(@NotNull ModuleBody o) {
-    visitPsiElement(o);
-  }
-
   public void visitModuleExportItem(@NotNull ModuleExportItem o) {
     visitExportItem(o);
-  }
-
-  public void visitModuleHead(@NotNull ModuleHead o) {
-    visitPsiElement(o);
   }
 
   public void visitModuleIdentifier(@NotNull ModuleIdentifier o) {

@@ -6,5 +6,5 @@ import com.intellij.psi.FileViewProvider
 import se.peopleandcode.purescriptpro.PurescriptLanguage
 
 class PurescriptFile(viewProvider: FileViewProvider): PsiFileBase(viewProvider, PurescriptLanguage) {
-    override fun getFileType(): FileType = purescriptFileType
+    override fun getFileType(): FileType = PurescriptFileType
 }

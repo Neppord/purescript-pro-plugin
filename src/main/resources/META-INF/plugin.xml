@@ -5,17 +5,18 @@
     <vendor>People and Code AB</vendor>
 
     <depends>com.intellij.modules.platform</depends>
-    <depends>JavaScript</depends>
-    <depends>org.intellij.plugins.markdown</depends>
-    <depends>com.intellij.database</depends>
+<!--    <depends>JavaScript</depends>-->
+<!--    <depends>org.intellij.plugins.markdown</depends>-->
+<!--    <depends>com.intellij.database</depends>-->
 
     <resource-bundle>messages.MyBundle</resource-bundle>
 
     <extensions defaultExtensionNs="com.intellij">
         <fileType
-                name="Purescript"
+                name="Purescript file"
                 language="Purescript"
                 implementationClass="se.peopleandcode.purescriptpro.file.PurescriptFileType"
+                fieldName="INSTANCE"
                 extensions="purs"
         />
         <lang.syntaxHighlighter
@@ -35,7 +36,9 @@
                 implementationClass="se.peopleandcode.purescriptpro.formatter.PurescriptFormattingModelBuilder"
         />
         <toolWindow factoryClass="se.peopleandcode.purescriptpro.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
-        <stubElementTypeHolder class="se.peopleandcode.purescriptpro.stubs.StubTypeHolder"/>
+        <stubElementTypeHolder
+                class="se.peopleandcode.purescriptpro.stubs.StubTypeHolder"
+                externalIdPrefix="purescript."/>
         <stubIndex implementation="se.peopleandcode.purescriptpro.indexes.ModuleIdentifierIndex"/>
         <stubIndex implementation="se.peopleandcode.purescriptpro.indexes.ModuleReferenceIndex"/>
         <stubIndex implementation="se.peopleandcode.purescriptpro.indexes.TopLevelValueIndex"/>

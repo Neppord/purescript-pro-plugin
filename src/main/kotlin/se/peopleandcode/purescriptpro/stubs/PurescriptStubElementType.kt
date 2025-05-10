@@ -11,7 +11,7 @@ abstract class PurescriptStubElementType<StubT : StubElement<*>, PsiT : PsiEleme
     IStubElementType<StubT, PsiT>(debugName, PurescriptLanguage) {
 
     override fun getExternalId(): String {
-        return "purescript.$this"
+        return "purescript.$debugName"
     }
     override fun serialize(stub: StubT, dataStream: StubOutputStream) {}
     override fun indexStub(stub: StubT, sink: IndexSink) {}

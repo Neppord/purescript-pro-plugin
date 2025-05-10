@@ -1,15 +1,13 @@
 PurescriptIFileElement
-  ModuleHeadImpl(MODULE_HEAD)
-    PsiElement(module)('module')
-    PsiWhiteSpace(' ')
-    ModuleIdentifierImpl(MODULE_NAME)
-      PsiElement(UPPER)('SimpleMultiline')
-    PsiWhiteSpace(' ')
-    PsiElement(where)('where')
+  PsiElement(module)('module')
+  PsiWhiteSpace(' ')
+  ModuleIdentifierImpl(MODULE_NAME)
+    PsiElement(UPPER)('SimpleMultiline')
+  PsiWhiteSpace(' ')
+  PsiElement(where)('where')
   PsiWhiteSpace('\n\n')
   PsiComment(MULTI_LINE_COMMENT)('{- one line -}')
   PsiWhiteSpace('\n')
   PsiComment(MULTI_LINE_COMMENT)('{-\n  three lines\n-}')
-  ModuleBodyImpl(MODULE_BODY)
-    DeclarationsImpl(DECLARATIONS)
-      <empty list>
+  DeclarationsImpl(DECLARATIONS)
+    <empty list>
