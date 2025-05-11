@@ -19,7 +19,7 @@ abstract class QualifiedIdentifierExpressionMixin(node: ASTNode) :
 {
     override fun getReference(): PsiReference? {
         return when(qualification) {
-            null ->  getUnqualifiedReference()
+            null -> LocalIdentifierReference(this)
             else -> {
                 val scope = GlobalSearchScope.fileScope(containingFile)
                 val imports = StubIndex.getElements(
