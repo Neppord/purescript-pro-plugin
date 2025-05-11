@@ -43,7 +43,7 @@ abstract class ValueGroupDeclarationMixin :
             ValueGroupDeclarationImpl(stub, this)
         override fun createStub(psi: ValueGroupDeclaration, parentStub: StubElement<out PsiElement?>?): Stub {
             val name = psi.nameIdentifier?.text ?: error("ValueGroupDeclaration has no name")
-            val isToplevel = PsiTreeUtil.getParentOfType(psi, Declarations::class.java) != null
+            val isToplevel = psi.parent is Declarations
             return Stub(parentStub, name, isToplevel)
         }
 
