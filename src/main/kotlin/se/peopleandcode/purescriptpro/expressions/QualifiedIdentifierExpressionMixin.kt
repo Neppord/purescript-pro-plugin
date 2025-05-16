@@ -19,7 +19,7 @@ abstract class QualifiedIdentifierExpressionMixin(node: ASTNode) :
 {
     override fun getReference(): PsiReference? {
         return when(qualification) {
-            null -> LocalIdentifierReference(this)
+            null -> NoneQualifiedIdentifierReference(this)
             else -> {
                 val scope = GlobalSearchScope.fileScope(containingFile)
                 val imports = StubIndex.getElements(
@@ -39,10 +39,6 @@ abstract class QualifiedIdentifierExpressionMixin(node: ASTNode) :
         }
     }
 
-
-    private fun getUnqualifiedReference(): PsiReferenceBase.Immediate<QualifiedIdentifierExpressionMixin>? {
-        return referenceFromFile(this.containingFile)
-    }
 
     private fun referenceFromFile(psiFile: PsiFile): PsiReferenceBase.Immediate<QualifiedIdentifierExpressionMixin>? {
         val scope = GlobalSearchScope.fileScope(psiFile)

@@ -9,7 +9,7 @@ import se.peopleandcode.purescriptpro.gen.psi.QualifiedIdentifierExpression
 import se.peopleandcode.purescriptpro.gen.psi.ValueGroupDeclaration
 import se.peopleandcode.purescriptpro.indexes.topLevelValueKey
 
-class LocalIdentifierReference(element: QualifiedIdentifierExpression) :
+class NoneQualifiedIdentifierReference(element: QualifiedIdentifierExpression) :
     PsiReferenceBase<QualifiedIdentifierExpression>(
         element,
         TextRange.create(0, element.textLength)
