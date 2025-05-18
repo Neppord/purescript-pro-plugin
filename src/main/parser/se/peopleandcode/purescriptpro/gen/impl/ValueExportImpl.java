@@ -8,17 +8,23 @@ import com.intellij.psi.PsiElement;
 import com.intellij.psi.PsiElementVisitor;
 import com.intellij.psi.util.PsiTreeUtil;
 import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
-import com.intellij.extapi.psi.ASTWrapperPsiElement;
+import se.peopleandcode.purescriptpro.module.ValueExportMixin;
 import se.peopleandcode.purescriptpro.gen.psi.*;
+import com.intellij.psi.stubs.IStubElementType;
+import se.peopleandcode.purescriptpro.module.ValueExportMixin.Stub;
 
-public class ValueExportItemImpl extends ASTWrapperPsiElement implements ValueExportItem {
+public class ValueExportImpl extends ValueExportMixin implements ValueExport {
 
-  public ValueExportItemImpl(@NotNull ASTNode node) {
+  public ValueExportImpl(ASTNode node) {
     super(node);
   }
 
+  public ValueExportImpl(Stub stub, IStubElementType stubType) {
+    super(stub, stubType);
+  }
+
   public void accept(@NotNull Visitor visitor) {
-    visitor.visitValueExportItem(this);
+    visitor.visitValueExport(this);
   }
 
   @Override

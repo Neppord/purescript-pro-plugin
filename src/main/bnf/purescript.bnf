@@ -101,14 +101,19 @@ module_identifier ::= module_name
 module_alias ::= module_name;
 
 
-private export_item ::= value_export_item
+private export_item ::= value_export
   | symbol_export_item
   | type_export_item
   | type_symbol_export_item
   | class_export_item
   | module_export_item
   ;
-value_export_item ::= identifier;
+value_export ::= identifier
+  {
+    stubClass="se.peopleandcode.purescriptpro.module.ValueExportMixin.Stub"
+    elementTypeFactory="se.peopleandcode.purescriptpro.module.ValueExportMixin.getType"
+    mixin="se.peopleandcode.purescriptpro.module.ValueExportMixin"
+  };
 symbol_export_item ::= symbol;
 type_export_item ::= proper_name [constructors];
 type_symbol_export_item ::= "type" symbol;

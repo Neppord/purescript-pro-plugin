@@ -476,7 +476,7 @@ public class Visitor extends PsiElementVisitor {
     visitLetBinding(o);
   }
 
-  public void visitValueExportItem(@NotNull ValueExportItem o) {
+  public void visitValueExport(@NotNull ValueExport o) {
     visitPsiElement(o);
   }
 

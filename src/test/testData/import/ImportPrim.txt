@@ -6,7 +6,7 @@ PurescriptIFileElement
   PsiWhiteSpace(' ')
   PsiElement(()('(')
   PsiWhiteSpace(' ')
-  ValueExportItemImpl(VALUE_EXPORT_ITEM)
+  ValueExportImpl(VALUE_EXPORT)
     IdentifierImpl(IDENTIFIER)
       PsiElement(LOWER)('readJSON'')
   PsiWhiteSpace(' ')

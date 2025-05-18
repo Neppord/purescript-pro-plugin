@@ -13,6 +13,7 @@ import se.peopleandcode.purescriptpro.module.ModuleReferenceMixin;
 import se.peopleandcode.purescriptpro.imports.SymbolImportItemMixin;
 import se.peopleandcode.purescriptpro.imports.TypeImportItemMixin;
 import se.peopleandcode.purescriptpro.imports.TypeSymbolImportItemMixin;
+import se.peopleandcode.purescriptpro.module.ValueExportMixin;
 import se.peopleandcode.purescriptpro.value.ValueGroupDeclarationMixin;
 import se.peopleandcode.purescriptpro.imports.ValueImportItemMixin;
 import se.peopleandcode.purescriptpro.PurescriptTokenType;
@@ -137,7 +138,7 @@ public interface PurescriptTokens {
   IElementType TYPE_SYMBOL_IMPORT_ITEM = TypeSymbolImportItemMixin.getType("TYPE_SYMBOL_IMPORT_ITEM");
   IElementType VALUE_DECLARATION = new PurescriptElementType("VALUE_DECLARATION");
   IElementType VALUE_DECLARATION_LET_BINDING = new PurescriptElementType("VALUE_DECLARATION_LET_BINDING");
-  IElementType VALUE_EXPORT_ITEM = new PurescriptElementType("VALUE_EXPORT_ITEM");
+  IElementType VALUE_EXPORT = ValueExportMixin.getType("VALUE_EXPORT");
   IElementType VALUE_GROUP_DECLARATION = ValueGroupDeclarationMixin.getType("VALUE_GROUP_DECLARATION");
   IElementType VALUE_IMPORT_ITEM = ValueImportItemMixin.getType("VALUE_IMPORT_ITEM");
   IElementType VALUE_SIGNATURE = new PurescriptElementType("VALUE_SIGNATURE");
@@ -555,8 +556,8 @@ public interface PurescriptTokens {
       else if (type == VALUE_DECLARATION_LET_BINDING) {
         return new ValueDeclarationLetBindingImpl(node);
       }
-      else if (type == VALUE_EXPORT_ITEM) {
-        return new ValueExportItemImpl(node);
+      else if (type == VALUE_EXPORT) {
+        return new ValueExportImpl(node);
       }
       else if (type == VALUE_GROUP_DECLARATION) {
         return new ValueGroupDeclarationImpl(node);

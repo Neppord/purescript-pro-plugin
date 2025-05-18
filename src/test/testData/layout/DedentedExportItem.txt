@@ -6,7 +6,7 @@ PurescriptIFileElement
   PsiWhiteSpace('\n  ')
   PsiElement(()('(')
   PsiWhiteSpace(' \n')
-  ValueExportItemImpl(VALUE_EXPORT_ITEM)
+  ValueExportImpl(VALUE_EXPORT)
     IdentifierImpl(IDENTIFIER)
       PsiElement(LOWER)('fn')
   PsiWhiteSpace('\n  ')
