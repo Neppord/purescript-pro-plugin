@@ -5,7 +5,7 @@ import java.util.List;
 import org.jetbrains.annotations.*;
 import com.intellij.psi.PsiElement;
 
-public interface TypeExportItem extends ExportItem {
+public interface TypeExportItem extends PsiElement {
 
   @Nullable
   Constructors getConstructors();

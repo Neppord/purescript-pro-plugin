@@ -5,7 +5,7 @@ import java.util.List;
 import org.jetbrains.annotations.*;
 import com.intellij.psi.PsiElement;
 
-public interface ModuleExportItem extends ExportItem {
+public interface ModuleExportItem extends PsiElement {
 
   @NotNull
   ModuleReference getModuleReference();

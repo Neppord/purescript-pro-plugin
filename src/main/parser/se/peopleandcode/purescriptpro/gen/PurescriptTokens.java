@@ -57,8 +57,6 @@ public interface PurescriptTokens {
   IElementType DO_BLOCK = new PurescriptElementType("DO_BLOCK");
   IElementType DO_EXPRESSION = new PurescriptElementType("DO_EXPRESSION");
   IElementType EMPTY_TYPE = new PurescriptElementType("EMPTY_TYPE");
-  IElementType EXPORTS = new PurescriptElementType("EXPORTS");
-  IElementType EXPORT_ITEM = new PurescriptElementType("EXPORT_ITEM");
   IElementType EXPRESSION = new PurescriptElementType("EXPRESSION");
   IElementType EXPRESSION_STATEMENT = new PurescriptElementType("EXPRESSION_STATEMENT");
   IElementType FIXITY = new PurescriptElementType("FIXITY");
@@ -328,9 +326,6 @@ public interface PurescriptTokens {
       }
       else if (type == EMPTY_TYPE) {
         return new EmptyTypeImpl(node);
-      }
-      else if (type == EXPORTS) {
-        return new ExportsImpl(node);
       }
       else if (type == EXPRESSION_STATEMENT) {
         return new ExpressionStatementImpl(node);

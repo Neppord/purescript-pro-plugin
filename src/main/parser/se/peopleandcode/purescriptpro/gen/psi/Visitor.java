@@ -93,7 +93,7 @@ public class Visitor extends PsiElementVisitor {
   }
 
   public void visitClassExportItem(@NotNull ClassExportItem o) {
-    visitExportItem(o);
+    visitPsiElement(o);
   }
 
   public void visitClassImportItem(@NotNull ClassImportItem o) {
@@ -154,14 +154,6 @@ public class Visitor extends PsiElementVisitor {
 
   public void visitEmptyType(@NotNull EmptyType o) {
     visitType(o);
-  }
-
-  public void visitExportItem(@NotNull ExportItem o) {
-    visitPsiElement(o);
-  }
-
-  public void visitExports(@NotNull Exports o) {
-    visitPsiElement(o);
   }
 
   public void visitExpression(@NotNull Expression o) {
@@ -301,7 +293,7 @@ public class Visitor extends PsiElementVisitor {
   }
 
   public void visitModuleExportItem(@NotNull ModuleExportItem o) {
-    visitExportItem(o);
+    visitPsiElement(o);
   }
 
   public void visitModuleIdentifier(@NotNull ModuleIdentifier o) {
@@ -425,7 +417,7 @@ public class Visitor extends PsiElementVisitor {
   }
 
   public void visitSymbolExportItem(@NotNull SymbolExportItem o) {
-    visitExportItem(o);
+    visitPsiElement(o);
   }
 
   public void visitSymbolExpression(@NotNull SymbolExpression o) {
@@ -449,7 +441,7 @@ public class Visitor extends PsiElementVisitor {
   }
 
   public void visitTypeExportItem(@NotNull TypeExportItem o) {
-    visitExportItem(o);
+    visitPsiElement(o);
   }
 
   public void visitTypeExpression(@NotNull TypeExpression o) {
@@ -469,7 +461,7 @@ public class Visitor extends PsiElementVisitor {
   }
 
   public void visitTypeSymbolExportItem(@NotNull TypeSymbolExportItem o) {
-    visitExportItem(o);
+    visitPsiElement(o);
   }
 
   public void visitTypeSymbolImportItem(@NotNull TypeSymbolImportItem o) {
@@ -485,7 +477,7 @@ public class Visitor extends PsiElementVisitor {
   }
 
   public void visitValueExportItem(@NotNull ValueExportItem o) {
-    visitExportItem(o);
+    visitPsiElement(o);
   }
 
   public void visitValueGroupDeclaration(@NotNull ValueGroupDeclaration o) {

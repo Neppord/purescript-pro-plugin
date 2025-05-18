@@ -5,7 +5,7 @@ import java.util.List;
 import org.jetbrains.annotations.*;
 import com.intellij.psi.PsiElement;
 
-public interface ClassExportItem extends ExportItem {
+public interface ClassExportItem extends PsiElement {
 
   @NotNull
   ProperName getProperName();

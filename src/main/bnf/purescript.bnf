@@ -82,13 +82,12 @@
     extends(".*expression")=expression
     extends(".*let_binding")=let_binding
     extends(".*statement")=statement
-    extends(".*export_item")=export_item
     extends(".*constructors")=constructors
     extends(".*type")=type
 }
 
 purescript_file ::=
-  "module" module_identifier exports? "where"
+  "module" module_identifier ("(" <<ignore_offside (export_item ("," export_item)*) >>")")? "where"
   << set_offside (imports? declarations) >>
   ;
 
@@ -102,8 +101,7 @@ module_identifier ::= module_name
 module_alias ::= module_name;
 
 
-exports ::= "(" <<ignore_offside (export_item ("," export_item)*) >>")";
-export_item ::= value_export_item
+private export_item ::= value_export_item
   | symbol_export_item
   | type_export_item
   | type_symbol_export_item

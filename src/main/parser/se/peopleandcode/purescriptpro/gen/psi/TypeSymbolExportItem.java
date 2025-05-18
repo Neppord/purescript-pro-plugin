@@ -5,7 +5,7 @@ import java.util.List;
 import org.jetbrains.annotations.*;
 import com.intellij.psi.PsiElement;
 
-public interface TypeSymbolExportItem extends ExportItem {
+public interface TypeSymbolExportItem extends PsiElement {
 
   @Nullable
   PsiElement getSymbol();
