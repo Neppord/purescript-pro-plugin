@@ -54,6 +54,8 @@ abstract class ValueGroupDeclarationMixin :
             if (stub.isToplevel) {
                 sink.occurrence(topLevelValueKey, stub.name)
                 sink.occurrence(Find.topLevelValuesInModuleKey, stub.currentModuleName())
+                // TODO check that the module has exported the module
+                sink.occurrence(Find.exportedTopLevelValuesInModuleKey, stub.currentModuleName())
             }
         }
     }
