@@ -55,20 +55,20 @@ class Find(val project: Project) {
         private fun importOnly(importedModule: String, values: Set<String>): ValueGroupDeclarationImpl? {
             if (valueName !in values) return null
             if (importedModule in visited) return null
-            // cant add module if we have not imported all values
+            else visited.add(importedModule)
             return local(importedModule) ?: recursive(importedModule)
         }
 
         private fun importAllBut(importedModule: String, values: Set<String>): ValueGroupDeclarationImpl? {
             if (valueName in values) return null
             if (importedModule in visited) return null
-            // cant add module if we have not imported all values
+            else visited.add(importedModule)
             return local(importedModule) ?: recursive(importedModule)
         }
 
         private fun importAll(importedModule: String): ValueGroupDeclarationImpl? {
             if (importedModule in visited) return null
-            visited.add(importedModule)
+            else visited.add(importedModule)
             return local(importedModule) ?: recursive(importedModule)
         }
 
