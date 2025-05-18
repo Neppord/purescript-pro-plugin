@@ -4,21 +4,11 @@ import com.intellij.lang.ASTNode
 import com.intellij.openapi.util.NlsSafe
 import com.intellij.psi.PsiElement
 import com.intellij.psi.PsiNameIdentifierOwner
-import com.intellij.psi.stubs.IStubElementType
-import com.intellij.psi.stubs.IndexSink
-import com.intellij.psi.stubs.StubBase
-import com.intellij.psi.stubs.StubElement
-import com.intellij.psi.stubs.StubInputStream
-import com.intellij.psi.stubs.StubOutputStream
-import com.intellij.psi.util.PsiTreeUtil
-import org.jetbrains.concurrency.first
-import se.peopleandcode.purescriptpro.file.PurescriptFileStub
-import se.peopleandcode.purescriptpro.file.PurescriptIFileElementType
+import com.intellij.psi.stubs.*
 import se.peopleandcode.purescriptpro.gen.impl.ValueGroupDeclarationImpl
 import se.peopleandcode.purescriptpro.gen.psi.Declarations
-import se.peopleandcode.purescriptpro.gen.psi.ValueDeclaration
 import se.peopleandcode.purescriptpro.gen.psi.ValueGroupDeclaration
-import se.peopleandcode.purescriptpro.gen.psi.ValueSignatureDeclaration
+import se.peopleandcode.purescriptpro.indexes.Find
 import se.peopleandcode.purescriptpro.indexes.topLevelValueKey
 import se.peopleandcode.purescriptpro.psi.PurescriptStubBasedPsiElement
 import se.peopleandcode.purescriptpro.stubs.PurescriptStubElement
@@ -61,7 +51,10 @@ abstract class ValueGroupDeclarationMixin :
             )
 
         override fun indexStub(stub: Stub, sink: IndexSink) {
-            if (stub.isToplevel) sink.occurrence(topLevelValueKey, stub.name)
+            if (stub.isToplevel) {
+                sink.occurrence(topLevelValueKey, stub.name)
+                sink.occurrence(Find.topLevelValuesInModuleKey, stub.currentModuleName())
+            }
         }
     }
 

@@ -5,8 +5,11 @@ import com.intellij.psi.PsiElement
 import com.intellij.psi.PsiReferenceBase
 import com.intellij.psi.search.GlobalSearchScope
 import com.intellij.psi.stubs.StubIndex
+import se.peopleandcode.purescriptpro.file.PurescriptFile
+import se.peopleandcode.purescriptpro.file.PurescriptFileStub
 import se.peopleandcode.purescriptpro.gen.psi.QualifiedIdentifierExpression
 import se.peopleandcode.purescriptpro.gen.psi.ValueGroupDeclaration
+import se.peopleandcode.purescriptpro.indexes.Find
 import se.peopleandcode.purescriptpro.indexes.topLevelValueKey
 
 class NoneQualifiedIdentifierReference(element: QualifiedIdentifierExpression) :
@@ -27,9 +30,10 @@ class NoneQualifiedIdentifierReference(element: QualifiedIdentifierExpression) :
     ).firstOrNull()
 
     override fun getVariants(): Array<out Any?> {
-        return StubIndex
-            .getInstance()
-            .getAllKeys(topLevelValueKey, project)
-            .toTypedArray<String>()
+        val file = element.containingFile as PurescriptFile
+        val moduleName = file.moduleName
+        return Find(project)
+            .topLevelValuesInModule(moduleName)
+            .toTypedArray()
     }
 }

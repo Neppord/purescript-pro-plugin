@@ -43,6 +43,7 @@
         <stubIndex implementation="se.peopleandcode.purescriptpro.indexes.ModuleReferenceIndex"/>
         <stubIndex implementation="se.peopleandcode.purescriptpro.indexes.TopLevelValueIndex"/>
         <stubIndex implementation="se.peopleandcode.purescriptpro.indexes.ImportWithAliasIndex"/>
+        <stubIndex implementation="se.peopleandcode.purescriptpro.indexes.Find$TopLevelValuesInModuleIndex"/>
         <lang.elementManipulator
                 forClass="se.peopleandcode.purescriptpro.gen.psi.ModuleReference"
                 implementationClass="se.peopleandcode.purescriptpro.module.ModuleRefernceElementManipulator"/>
