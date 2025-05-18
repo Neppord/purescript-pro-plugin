@@ -114,7 +114,7 @@ private export_item ::= value_export
   | type_export_item
   | type_symbol_export_item
   | class_export_item
-  | module_export_item
+  | module_export
   ;
 value_export ::= identifier
   {
@@ -126,7 +126,12 @@ symbol_export_item ::= symbol;
 type_export_item ::= proper_name [constructors];
 type_symbol_export_item ::= "type" symbol;
 class_export_item ::= "class" proper_name;
-module_export_item ::= "module" module_reference;
+module_export ::= "module" module_reference
+  {
+    stubClass="se.peopleandcode.purescriptpro.module.ModuleExportMixin.Stub"
+    elementTypeFactory="se.peopleandcode.purescriptpro.module.ModuleExportMixin.getType"
+    mixin="se.peopleandcode.purescriptpro.module.ModuleExportMixin"
+  };
 module_reference ::= module_name
   {
     stubClass="se.peopleandcode.purescriptpro.module.ModuleReferenceMixin.Stub"

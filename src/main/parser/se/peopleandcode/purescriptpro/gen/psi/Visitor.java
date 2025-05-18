@@ -300,7 +300,7 @@ public class Visitor extends PsiElementVisitor {
     visitPsiElement(o);
   }
 
-  public void visitModuleExportItem(@NotNull ModuleExportItem o) {
+  public void visitModuleExport(@NotNull ModuleExport o) {
     visitPsiElement(o);
   }
 

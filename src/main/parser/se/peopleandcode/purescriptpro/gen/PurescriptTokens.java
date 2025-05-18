@@ -10,6 +10,7 @@ import se.peopleandcode.purescriptpro.module.ExportsMixin;
 import se.peopleandcode.purescriptpro.imports.ImportMixin;
 import se.peopleandcode.purescriptpro.imports.ImportItemsMixin;
 import se.peopleandcode.purescriptpro.imports.KindImportItemMixin;
+import se.peopleandcode.purescriptpro.module.ModuleExportMixin;
 import se.peopleandcode.purescriptpro.module.ModuleIdentifierMixin;
 import se.peopleandcode.purescriptpro.module.ModuleReferenceMixin;
 import se.peopleandcode.purescriptpro.imports.SymbolImportItemMixin;
@@ -96,7 +97,7 @@ public interface PurescriptTokens {
   IElementType LET_STATEMENT = new PurescriptElementType("LET_STATEMENT");
   IElementType MINUS_EXPRESSION = new PurescriptElementType("MINUS_EXPRESSION");
   IElementType MODULE_ALIAS = new PurescriptElementType("MODULE_ALIAS");
-  IElementType MODULE_EXPORT_ITEM = new PurescriptElementType("MODULE_EXPORT_ITEM");
+  IElementType MODULE_EXPORT = ModuleExportMixin.getType("MODULE_EXPORT");
   IElementType MODULE_IDENTIFIER = ModuleIdentifierMixin.getType("MODULE_IDENTIFIER");
   IElementType MODULE_REFERENCE = ModuleReferenceMixin.getType("MODULE_REFERENCE");
   IElementType NAKED_BINDER_LET_BINDING = new PurescriptElementType("NAKED_BINDER_LET_BINDING");
@@ -434,8 +435,8 @@ public interface PurescriptTokens {
       else if (type == MODULE_ALIAS) {
         return new ModuleAliasImpl(node);
       }
-      else if (type == MODULE_EXPORT_ITEM) {
-        return new ModuleExportItemImpl(node);
+      else if (type == MODULE_EXPORT) {
+        return new ModuleExportImpl(node);
       }
       else if (type == MODULE_IDENTIFIER) {
         return new ModuleIdentifierImpl(node);

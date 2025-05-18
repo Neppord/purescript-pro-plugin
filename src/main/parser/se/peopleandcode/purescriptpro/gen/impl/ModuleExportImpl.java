@@ -8,17 +8,23 @@ import com.intellij.psi.PsiElement;
 import com.intellij.psi.PsiElementVisitor;
 import com.intellij.psi.util.PsiTreeUtil;
 import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
-import com.intellij.extapi.psi.ASTWrapperPsiElement;
+import se.peopleandcode.purescriptpro.module.ModuleExportMixin;
 import se.peopleandcode.purescriptpro.gen.psi.*;
+import com.intellij.psi.stubs.IStubElementType;
+import se.peopleandcode.purescriptpro.module.ModuleExportMixin.Stub;
 
-public class ModuleExportItemImpl extends ASTWrapperPsiElement implements ModuleExportItem {
+public class ModuleExportImpl extends ModuleExportMixin implements ModuleExport {
 
-  public ModuleExportItemImpl(@NotNull ASTNode node) {
+  public ModuleExportImpl(ASTNode node) {
     super(node);
   }
 
+  public ModuleExportImpl(Stub stub, IStubElementType stubType) {
+    super(stub, stubType);
+  }
+
   public void accept(@NotNull Visitor visitor) {
-    visitor.visitModuleExportItem(this);
+    visitor.visitModuleExport(this);
   }
 
   @Override
@@ -30,7 +36,7 @@ public class ModuleExportItemImpl extends ASTWrapperPsiElement implements Module
   @Override
   @NotNull
   public ModuleReference getModuleReference() {
-    return notNullChild(PsiTreeUtil.getChildOfType(this, ModuleReference.class));
+    return notNullChild(PsiTreeUtil.getStubChildOfType(this, ModuleReference.class));
   }
 
 }
