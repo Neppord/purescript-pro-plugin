@@ -5,6 +5,7 @@ import com.intellij.openapi.util.NlsSafe
 import com.intellij.psi.PsiElement
 import com.intellij.psi.PsiNameIdentifierOwner
 import com.intellij.psi.stubs.*
+import com.intellij.psi.util.childLeafs
 import se.peopleandcode.purescriptpro.gen.impl.ValueGroupDeclarationImpl
 import se.peopleandcode.purescriptpro.gen.psi.Declarations
 import se.peopleandcode.purescriptpro.gen.psi.ValueGroupDeclaration

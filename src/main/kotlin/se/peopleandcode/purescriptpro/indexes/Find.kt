@@ -23,8 +23,10 @@ class Find(val project: Project) {
         ValueGroupDeclaration::class.java
     ).toList()
 
-    abstract class ValueGroupIndex(val version: Int, val key: ValueGroupKey) :
-        StringStubIndexExtension<ValueGroupDeclaration>() {
+    abstract class ValueGroupIndex(
+        private val version: Int,
+        private val key: ValueGroupKey
+    ) : StringStubIndexExtension<ValueGroupDeclaration>() {
         override fun getVersion() = version
         override fun getKey(): ValueGroupKey = key
     }

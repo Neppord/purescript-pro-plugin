@@ -87,9 +87,17 @@
 }
 
 purescript_file ::=
-  "module" module_identifier ("(" <<ignore_offside (export_item ("," export_item)*) >>")")? "where"
+  "module" module_identifier exports? "where"
   << set_offside (imports? declarations) >>
   ;
+
+exports ::= "(" <<ignore_offside (export_item ("," export_item)*) >>")"
+  {
+    stubClass="se.peopleandcode.purescriptpro.module.ExportsMixin.Stub"
+    elementTypeFactory="se.peopleandcode.purescriptpro.module.ExportsMixin.getType"
+    mixin="se.peopleandcode.purescriptpro.module.ExportsMixin"
+  }
+;
 
 
 module_identifier ::= module_name

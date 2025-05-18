@@ -156,6 +156,10 @@ public class Visitor extends PsiElementVisitor {
     visitType(o);
   }
 
+  public void visitExports(@NotNull Exports o) {
+    visitPsiElement(o);
+  }
+
   public void visitExpression(@NotNull Expression o) {
     visitPsiElement(o);
   }
