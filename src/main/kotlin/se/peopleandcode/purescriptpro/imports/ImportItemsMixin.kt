@@ -5,6 +5,7 @@ import com.intellij.psi.PsiElement
 import com.intellij.psi.stubs.IStubElementType
 import com.intellij.psi.stubs.StubElement
 import com.intellij.psi.stubs.StubInputStream
+import com.intellij.psi.util.childLeafs
 import se.peopleandcode.purescriptpro.gen.impl.ImportItemsImpl
 import se.peopleandcode.purescriptpro.gen.psi.ImportItems
 import se.peopleandcode.purescriptpro.psi.PurescriptStubBasedPsiElement
@@ -20,11 +21,11 @@ abstract class ImportItemsMixin : PurescriptStubBasedPsiElement<ImportItemsMixin
     object Type :
         PurescriptStubElementType<Stub, ImportItems>("IMPORT_ITEMS") {
         override fun createPsi(stub: Stub) = ImportItemsImpl(stub, this)
-        override fun createStub(psi: ImportItems, parentStub: StubElement<out PsiElement?>?): Stub =
-            Stub(parentStub)
-        override fun deserialize(dataStream: StubInputStream, parentStub: StubElement<*>?): Stub =
-            Stub(parentStub)
+        override fun createStub(psi: ImportItems, parent: StubElement<out PsiElement?>?): Stub = Stub(parent)
+        override fun deserialize(data: StubInputStream, parent: StubElement<*>?): Stub = Stub(parent)
     }
+
+    val isHiding: Boolean get() = childLeafs().any { it.text == "hiding" }
 
     companion object {
         @JvmStatic

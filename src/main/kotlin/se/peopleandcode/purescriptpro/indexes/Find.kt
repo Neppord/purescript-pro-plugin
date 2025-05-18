@@ -9,6 +9,7 @@ import com.intellij.psi.stubs.StubIndexKey.createIndexKey
 import se.peopleandcode.purescriptpro.gen.impl.ImportDeclImpl
 import se.peopleandcode.purescriptpro.gen.psi.ImportDecl
 import se.peopleandcode.purescriptpro.gen.psi.ValueGroupDeclaration
+import se.peopleandcode.purescriptpro.imports.ImportItemsMixin
 
 typealias ValueGroupKey = StubIndexKey<String?, ValueGroupDeclaration>
 typealias ImportKey = StubIndexKey<String?, ImportDecl>
@@ -18,18 +19,26 @@ typealias ImportKey = StubIndexKey<String?, ImportDecl>
  */
 class Find(val project: Project) {
 
-
     fun topLevelValuesInModule(moduleName: String) = values(topLevelValuesInModuleKey, moduleName)
     fun exportedTopLevelValuesInModule(moduleName: String) = values(exportedTopLevelValuesInModuleKey, moduleName)
     fun importedValuesInModule(moduleName: String) =
         imports(importWithoutAliasInModuleKey, moduleName)
             .filterIsInstance<ImportDeclImpl>()
             .flatMap { import ->
-                exportedTopLevelValuesInModule(import.importedModule)
+                val exported = exportedTopLevelValuesInModule(import.importedModule)
+                val importItems = import.importItems as? ImportItemsMixin
+                when (importItems) {
+                    null -> exported
+                    else -> {
+                        val nameSet = importItems.valueImportItemList.map { it.text.trim() }.toSet()
+                        if (importItems.isHiding) exported.filter { it.name !in nameSet }
+                        else exported.filter { it.name in nameSet }
+                    }
+                }
             }
 
-    fun values(key: ValueGroupKey, value: String): Collection<ValueGroupDeclaration> =
-        StubIndex.getElements(key, value, project, null, ValueGroupDeclaration::class.java)
+    fun values(key: ValueGroupKey, value: String, scope: GlobalSearchScope? = null): Collection<ValueGroupDeclaration> =
+        StubIndex.getElements(key, value, project, scope, ValueGroupDeclaration::class.java)
 
     fun imports(key: ImportKey, value: String, scope: GlobalSearchScope? = null): Collection<ImportDecl> =
         StubIndex.getElements(key, value, project, scope, ImportDecl::class.java)
