@@ -16,26 +16,33 @@ import se.peopleandcode.purescriptpro.stubs.PurescriptStubElementType
 abstract class ImportItemsMixin : PurescriptStubBasedPsiElement<ImportItemsMixin.Stub>, ImportItems {
     constructor(stub: Stub, nodeType: IStubElementType<*, *>) : super(stub, nodeType)
     constructor(node: ASTNode) : super(node)
-    class Stub(parent: StubElement<out PsiElement?>?, val isHiding: Boolean)
-        : PurescriptStubElement<ImportItems>(parent, Type) {
-        val values: Set<String> by lazy {
-            childrenStubs
-                .filterIsInstance<ValueImportMixin.Stub>()
-                .map { it.identifier }
-                .toSet()
-        }
-    }
+    class Stub(
+        parent: StubElement<out PsiElement?>?,
+        val isHiding: Boolean,
+        val values: Set<String>,
+    ) : PurescriptStubElement<ImportItems>(parent, Type)
 
     object Type :
         PurescriptStubElementType<Stub, ImportItemsImpl>("IMPORT_ITEMS") {
         override fun createPsi(stub: Stub) = ImportItemsImpl(stub, this)
         override fun createStub(psi: ImportItemsImpl, parent: StubElement<out PsiElement?>?): Stub =
-            Stub(parent, psi.isHiding)
-        override fun deserialize(data: StubInputStream, parent: StubElement<*>?): Stub =
-            Stub(parent, data.readBoolean())
+            Stub(parent, psi.isHiding, psi.values)
+        override fun deserialize(data: StubInputStream, parent: StubElement<*>?): Stub {
+            val isHiding = data.readBoolean()
+            val setSize = data.readInt()
+            val values = mutableSetOf<String>()
+            for (i in 0 until setSize) {
+                values.add(data.readNameString()!!)
+            }
+            return Stub(parent, isHiding, values)
+        }
 
         override fun serialize(stub: Stub, dataStream: StubOutputStream) {
             dataStream.writeBoolean(stub.isHiding)
+            dataStream.writeInt(stub.values.size)
+            for (value in stub.values) {
+                dataStream.writeName(value)
+            }
         }
     }
 

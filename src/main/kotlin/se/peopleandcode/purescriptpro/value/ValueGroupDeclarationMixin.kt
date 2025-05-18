@@ -30,12 +30,12 @@ abstract class ValueGroupDeclarationMixin :
     ) : PurescriptStubElement<ValueGroupDeclaration>(parent, Type)
 
     object Type :
-        PurescriptStubElementType<Stub, ValueGroupDeclaration>("VALUE_GROUP_DECLARATION") {
-        override fun createPsi(stub: Stub): ValueGroupDeclaration =
+        PurescriptStubElementType<Stub, ValueGroupDeclarationImpl>("VALUE_GROUP_DECLARATION") {
+        override fun createPsi(stub: Stub): ValueGroupDeclarationImpl =
             ValueGroupDeclarationImpl(stub, this)
 
-        override fun createStub(psi: ValueGroupDeclaration, parent: StubElement<out PsiElement?>?): Stub {
-            val name = psi.name ?: error("ValueGroupDeclaration has no name")
+        override fun createStub(psi: ValueGroupDeclarationImpl, parent: StubElement<out PsiElement?>?): Stub {
+            val name = psi.nameIdentifier.text ?: error("ValueGroupDeclaration has no name")
             val isToplevel = psi.parent is Declarations
             val fileStub = when(parent) {
                 is PurescriptFileStub -> parent

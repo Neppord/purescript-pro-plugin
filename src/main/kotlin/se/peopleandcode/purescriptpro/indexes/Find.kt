@@ -25,14 +25,76 @@ class Find(val project: Project) {
             .asSequence()
             .flatMap(this::valuesFromImport)
 
+    fun importedValueInModule(valueName:String, moduleName: String): ValueGroupDeclarationImpl? =
+        Query(this, valueName, moduleName).find()
+    
+    class Query(val find: Find, val valueName: String, val moduleName: String) {
+        val visited = mutableSetOf<String>()
+        fun find(): ValueGroupDeclarationImpl? = find(moduleName)
+        fun find(at:String): ValueGroupDeclarationImpl? {
+            if (at in visited) return null
+            visited.add(at)
+
+            val imports = find.imports(importWithoutAliasInModuleKey, moduleName)
+            for (import in imports) {
+                val res = valueFromImport(import)
+                if (res != null) return res
+            }
+            return null
+        }
+
+        private fun valueFromImport(import: ImportDeclImpl): ValueGroupDeclarationImpl? {
+            val importItems = import.importItems as? ImportItemsMixin
+            return when {
+                importItems == null -> importAll(import.importedModule)
+                importItems.isHiding -> importAllBut(import.importedModule, importItems.values)
+                else -> importOnly(import.importedModule, importItems.values)
+            }
+        }
+
+        private fun importOnly(importedModule: String, values: Set<String>): ValueGroupDeclarationImpl? {
+            if (valueName !in values) return null
+            if (importedModule in visited) return null
+            // cant add module if we have not imported all values
+            return local(importedModule) ?: recursive(importedModule)
+        }
+
+        private fun importAllBut(importedModule: String, values: Set<String>): ValueGroupDeclarationImpl? {
+            if (valueName in values) return null
+            if (importedModule in visited) return null
+            // cant add module if we have not imported all values
+            return local(importedModule) ?: recursive(importedModule)
+        }
+
+        private fun importAll(importedModule: String): ValueGroupDeclarationImpl? {
+            if (importedModule in visited) return null
+            visited.add(importedModule)
+            return local(importedModule) ?: recursive(importedModule)
+        }
+
+        private fun recursive(importedModule: String): ValueGroupDeclarationImpl? {
+            for (recursiveImport in find.exportedImportsInModule(importedModule)) {
+                val export = valueFromImport(recursiveImport)
+                if (export != null) return export
+            }
+            return null
+        }
+
+
+        private fun local(moduleName: String): ValueGroupDeclarationImpl? =
+            find.exportedTopLevelValuesInModule(moduleName)
+                .firstOrNull { it.name == valueName }
+    }
+
     fun valuesFromImport(import: ImportDeclImpl): Sequence<ValueGroupDeclarationImpl> = sequence {
         val exported = exportedTopLevelValuesInModule(import.importedModule)
         val importItems = import.importItems as? ImportItemsMixin
-        yieldAll(when {
-            importItems == null -> exported
-            importItems.isHiding -> exported.filter { it.name !in importItems.values }
-            else -> exported.filter { it.name in importItems.values }
-        })
+        if (importItems == null) yieldAll(exported)
+        else {
+            val set = importItems.values
+            if (importItems.isHiding) for (e in exported) if (e.name !in set) yield(e)
+            else for (e in exported) if (e.name in set) yield(e)
+        }
         for (recursiveImport in exportedImportsInModule(import.importedModule)) {
             yieldAll(valuesFromImport(recursiveImport))
         }

@@ -28,9 +28,7 @@ class NoneQualifiedIdentifierReference(element: QualifiedIdentifierExpression) :
             ValueGroupDeclaration::class.java
         ).firstOrNull()
         val file = element.containingFile as PurescriptFile
-        return local ?: Find(project)
-            .importedValuesInModule(file.moduleName)
-            .firstOrNull() { it.name == name }
+        return local ?: Find(project).importedValueInModule(name, file.moduleName)
     }
 
     override fun getVariants(): Array<out Any?> {
