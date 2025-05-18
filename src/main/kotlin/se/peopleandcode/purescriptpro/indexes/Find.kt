@@ -7,12 +7,11 @@ import com.intellij.psi.stubs.StubIndex
 import com.intellij.psi.stubs.StubIndexKey
 import com.intellij.psi.stubs.StubIndexKey.createIndexKey
 import se.peopleandcode.purescriptpro.gen.impl.ImportDeclImpl
-import se.peopleandcode.purescriptpro.gen.psi.ImportDecl
-import se.peopleandcode.purescriptpro.gen.psi.ValueGroupDeclaration
+import se.peopleandcode.purescriptpro.gen.impl.ValueGroupDeclarationImpl
 import se.peopleandcode.purescriptpro.imports.ImportItemsMixin
 
-typealias ValueGroupKey = StubIndexKey<String?, ValueGroupDeclaration>
-typealias ImportKey = StubIndexKey<String?, ImportDecl>
+typealias ValueGroupKey = StubIndexKey<String?, ValueGroupDeclarationImpl>
+typealias ImportKey = StubIndexKey<String?, ImportDeclImpl>
 
 /**
  * The Finder uses indexes and stubs to traverse and find psi elements quickly
@@ -23,7 +22,6 @@ class Find(val project: Project) {
     fun exportedTopLevelValuesInModule(moduleName: String) = values(exportedTopLevelValuesInModuleKey, moduleName)
     fun importedValuesInModule(moduleName: String) =
         imports(importWithoutAliasInModuleKey, moduleName)
-            .filterIsInstance<ImportDeclImpl>()
             .flatMap { import ->
                 val exported = exportedTopLevelValuesInModule(import.importedModule)
                 val importItems = import.importItems as? ImportItemsMixin
@@ -37,16 +35,16 @@ class Find(val project: Project) {
                 }
             }
 
-    fun values(key: ValueGroupKey, value: String, scope: GlobalSearchScope? = null): Collection<ValueGroupDeclaration> =
-        StubIndex.getElements(key, value, project, scope, ValueGroupDeclaration::class.java)
+    fun values(key: ValueGroupKey, value: String, scope: GlobalSearchScope? = null): Collection<ValueGroupDeclarationImpl> =
+        StubIndex.getElements(key, value, project, scope, ValueGroupDeclarationImpl::class.java)
 
-    fun imports(key: ImportKey, value: String, scope: GlobalSearchScope? = null): Collection<ImportDecl> =
-        StubIndex.getElements(key, value, project, scope, ImportDecl::class.java)
+    fun imports(key: ImportKey, value: String, scope: GlobalSearchScope? = null): Collection<ImportDeclImpl> =
+        StubIndex.getElements(key, value, project, scope, ImportDeclImpl::class.java)
 
     abstract class ImportIndex(
         private val version: Int,
         private val key: ImportKey
-    ) : StringStubIndexExtension<ImportDecl>() {
+    ) : StringStubIndexExtension<ImportDeclImpl>() {
         override fun getVersion() = version
         override fun getKey(): ImportKey = key
     }
@@ -57,7 +55,7 @@ class Find(val project: Project) {
     abstract class ValueGroupIndex(
         private val version: Int,
         private val key: ValueGroupKey
-    ) : StringStubIndexExtension<ValueGroupDeclaration>() {
+    ) : StringStubIndexExtension<ValueGroupDeclarationImpl>() {
         override fun getVersion() = version
         override fun getKey(): ValueGroupKey = key
     }
