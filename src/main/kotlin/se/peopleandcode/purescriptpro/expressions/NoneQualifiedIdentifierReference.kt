@@ -1,11 +1,13 @@
 package se.peopleandcode.purescriptpro.expressions
 
+import com.intellij.openapi.util.NlsSafe
 import com.intellij.openapi.util.TextRange
 import com.intellij.psi.PsiElement
 import com.intellij.psi.PsiReferenceBase
 import com.intellij.psi.search.GlobalSearchScope.fileScope
 import com.intellij.psi.stubs.StubIndex
 import se.peopleandcode.purescriptpro.file.PurescriptFile
+import se.peopleandcode.purescriptpro.gen.impl.ValueGroupDeclarationImpl
 import se.peopleandcode.purescriptpro.gen.psi.QualifiedIdentifierExpression
 import se.peopleandcode.purescriptpro.gen.psi.ValueGroupDeclaration
 import se.peopleandcode.purescriptpro.indexes.Find
@@ -17,7 +19,7 @@ class NoneQualifiedIdentifierReference(element: QualifiedIdentifierExpression) :
         TextRange.create(0, element.textLength)
     ) {
     val project = element.project
-    val name = element.identifier.text
+    val name: String = element.identifier.text
 
     override fun resolve(): PsiElement? {
         val local = StubIndex.getElements(
@@ -38,5 +40,12 @@ class NoneQualifiedIdentifierReference(element: QualifiedIdentifierExpression) :
         val declarations = find.topLevelValuesInModule(moduleName) +
                 find.importedValuesInModule(moduleName)
         return declarations.toTypedArray()
+    }
+
+    override fun isReferenceTo(defenition: PsiElement): Boolean {
+        return when (defenition) {
+            is ValueGroupDeclarationImpl -> defenition.name == name
+            else -> false
+        }
     }
 }
