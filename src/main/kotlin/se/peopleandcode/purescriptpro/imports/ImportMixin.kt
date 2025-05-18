@@ -4,7 +4,6 @@ import com.intellij.lang.ASTNode
 import com.intellij.psi.PsiElement
 import com.intellij.psi.stubs.IStubElementType
 import com.intellij.psi.stubs.IndexSink
-import com.intellij.psi.stubs.StubBase
 import com.intellij.psi.stubs.StubElement
 import com.intellij.psi.stubs.StubInputStream
 import com.intellij.psi.stubs.StubOutputStream
@@ -13,7 +12,7 @@ import com.intellij.psi.util.elementType
 import se.peopleandcode.purescriptpro.gen.PurescriptTokens
 import se.peopleandcode.purescriptpro.gen.impl.ImportDeclImpl
 import se.peopleandcode.purescriptpro.gen.psi.ImportDecl
-import se.peopleandcode.purescriptpro.indexes.ImportWithAliasIndex
+import se.peopleandcode.purescriptpro.indexes.Find
 import se.peopleandcode.purescriptpro.indexes.importWithAliasKey
 import se.peopleandcode.purescriptpro.psi.PurescriptStubBasedPsiElement
 import se.peopleandcode.purescriptpro.stubs.PurescriptStubElement
@@ -58,9 +57,15 @@ abstract class ImportMixin : PurescriptStubBasedPsiElement<ImportMixin.Stub>, Im
             stub: Stub,
             sink: IndexSink
         ) {
-            stub.alias?.let { sink.occurrence(importWithAliasKey, it) }
+            if (stub.alias != null) {
+                sink.occurrence(importWithAliasKey, stub.alias)
+            } else {
+                sink.occurrence(Find.importWithoutAliasInModuleKey, stub.fileStub.moduleName)
+            }
         }
     }
+
+    val importedModule: String = stub?.moduleName ?: moduleReference.text
 
     companion object {
         @JvmStatic

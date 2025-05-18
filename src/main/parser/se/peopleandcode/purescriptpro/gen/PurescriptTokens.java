@@ -8,6 +8,7 @@ import se.peopleandcode.purescriptpro.PurescriptElementType;
 import se.peopleandcode.purescriptpro.imports.ClassImportItemMixin;
 import se.peopleandcode.purescriptpro.module.ExportsMixin;
 import se.peopleandcode.purescriptpro.imports.ImportMixin;
+import se.peopleandcode.purescriptpro.imports.ImportItemsMixin;
 import se.peopleandcode.purescriptpro.imports.KindImportItemMixin;
 import se.peopleandcode.purescriptpro.module.ModuleIdentifierMixin;
 import se.peopleandcode.purescriptpro.module.ModuleReferenceMixin;
@@ -79,6 +80,7 @@ public interface PurescriptTokens {
   IElementType IF_EXPRESSION = new PurescriptElementType("IF_EXPRESSION");
   IElementType IMPORTS = new PurescriptElementType("IMPORTS");
   IElementType IMPORT_DECL = ImportMixin.getType("IMPORT_DECL");
+  IElementType IMPORT_ITEMS = ImportItemsMixin.getType("IMPORT_ITEMS");
   IElementType INSTANCE_ARGUMENTS = new PurescriptElementType("INSTANCE_ARGUMENTS");
   IElementType INSTANCE_BODY = new PurescriptElementType("INSTANCE_BODY");
   IElementType INSTANCE_DECLARATION = new PurescriptElementType("INSTANCE_DECLARATION");
@@ -386,6 +388,9 @@ public interface PurescriptTokens {
       }
       else if (type == IMPORT_DECL) {
         return new ImportDeclImpl(node);
+      }
+      else if (type == IMPORT_ITEMS) {
+        return new ImportItemsImpl(node);
       }
       else if (type == INSTANCE_ARGUMENTS) {
         return new InstanceArgumentsImpl(node);

@@ -11,6 +11,7 @@ import com.intellij.psi.formatter.common.AbstractBlock
 import com.intellij.psi.util.elementType
 import se.peopleandcode.purescriptpro.file.PurescriptFile
 import se.peopleandcode.purescriptpro.gen.PurescriptTokens
+import se.peopleandcode.purescriptpro.gen.PurescriptTokens.IMPORT_ITEMS
 import se.peopleandcode.purescriptpro.gen.psi.*
 
 class PurescriptBlock(private val node: ASTNode, private val spacingBuilder: SpacingBuilder) :
@@ -24,6 +25,12 @@ class PurescriptBlock(private val node: ASTNode, private val spacingBuilder: Spa
     override fun buildChildren(): MutableList<Block> = node
         .children()
         .filter { it.elementType !in arrayOf(WHITE_SPACE) }
+        .flatMap {
+            when (it.elementType) {
+                IMPORT_ITEMS -> it.children()
+                else -> sequenceOf(it)
+            }
+        }
         .map { PurescriptBlock(it, spacingBuilder) }
         .toMutableList()
 

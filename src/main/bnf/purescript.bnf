@@ -139,12 +139,20 @@ module_reference ::= module_name
 imports ::= (<<on_offside>> import_decl)+;
 import_decl ::=
   "import" module_reference
-  [["hiding"] "(" import_item_ ("," import_item_)* ")"]
+  import_items?
   ["as" module_alias] {
     stubClass="se.peopleandcode.purescriptpro.imports.ImportMixin.Stub"
     elementTypeFactory="se.peopleandcode.purescriptpro.imports.ImportMixin.getType"
     mixin="se.peopleandcode.purescriptpro.imports.ImportMixin"
 };
+
+import_items ::= ["hiding"] "(" import_item_ ("," import_item_)* ")"
+{
+    stubClass="se.peopleandcode.purescriptpro.imports.ImportItemsMixin.Stub"
+    elementTypeFactory="se.peopleandcode.purescriptpro.imports.ImportItemsMixin.getType"
+    mixin="se.peopleandcode.purescriptpro.imports.ImportItemsMixin"
+};
+
 
 private import_item_ ::=
      ( symbol_import_item

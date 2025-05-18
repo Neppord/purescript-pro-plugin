@@ -1596,7 +1596,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
 
   /* ********************************************************** */
   // "import" module_reference
-  //   [["hiding"] "(" import_item_ ("," import_item_)* ")"]
+  //   import_items?
   //   ["as" module_alias]
   public static boolean import_decl(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "import_decl")) return false;
@@ -1611,54 +1611,11 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     return result_;
   }
 
-  // [["hiding"] "(" import_item_ ("," import_item_)* ")"]
+  // import_items?
   private static boolean import_decl_2(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "import_decl_2")) return false;
-    import_decl_2_0(builder_, level_ + 1);
+    import_items(builder_, level_ + 1);
     return true;
-  }
-
-  // ["hiding"] "(" import_item_ ("," import_item_)* ")"
-  private static boolean import_decl_2_0(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "import_decl_2_0")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_);
-    result_ = import_decl_2_0_0(builder_, level_ + 1);
-    result_ = result_ && consumeToken(builder_, LEFT_PAREN);
-    result_ = result_ && import_item_(builder_, level_ + 1);
-    result_ = result_ && import_decl_2_0_3(builder_, level_ + 1);
-    result_ = result_ && consumeToken(builder_, RIGHT_PAREN);
-    exit_section_(builder_, marker_, null, result_);
-    return result_;
-  }
-
-  // ["hiding"]
-  private static boolean import_decl_2_0_0(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "import_decl_2_0_0")) return false;
-    consumeToken(builder_, HIDING);
-    return true;
-  }
-
-  // ("," import_item_)*
-  private static boolean import_decl_2_0_3(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "import_decl_2_0_3")) return false;
-    while (true) {
-      int pos_ = current_position_(builder_);
-      if (!import_decl_2_0_3_0(builder_, level_ + 1)) break;
-      if (!empty_element_parsed_guard_(builder_, "import_decl_2_0_3", pos_)) break;
-    }
-    return true;
-  }
-
-  // "," import_item_
-  private static boolean import_decl_2_0_3_0(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "import_decl_2_0_3_0")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_);
-    result_ = consumeToken(builder_, COMMA);
-    result_ = result_ && import_item_(builder_, level_ + 1);
-    exit_section_(builder_, marker_, null, result_);
-    return result_;
   }
 
   // ["as" module_alias]
@@ -1695,6 +1652,51 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     if (!result_) result_ = class_import_item(builder_, level_ + 1);
     if (!result_) result_ = kind_import_item(builder_, level_ + 1);
     if (!result_) result_ = value_import_item(builder_, level_ + 1);
+    return result_;
+  }
+
+  /* ********************************************************** */
+  // ["hiding"] "(" import_item_ ("," import_item_)* ")"
+  public static boolean import_items(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "import_items")) return false;
+    if (!nextTokenIs(builder_, "<import items>", HIDING, LEFT_PAREN)) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_, level_, _NONE_, IMPORT_ITEMS, "<import items>");
+    result_ = import_items_0(builder_, level_ + 1);
+    result_ = result_ && consumeToken(builder_, LEFT_PAREN);
+    result_ = result_ && import_item_(builder_, level_ + 1);
+    result_ = result_ && import_items_3(builder_, level_ + 1);
+    result_ = result_ && consumeToken(builder_, RIGHT_PAREN);
+    exit_section_(builder_, level_, marker_, result_, false, null);
+    return result_;
+  }
+
+  // ["hiding"]
+  private static boolean import_items_0(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "import_items_0")) return false;
+    consumeToken(builder_, HIDING);
+    return true;
+  }
+
+  // ("," import_item_)*
+  private static boolean import_items_3(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "import_items_3")) return false;
+    while (true) {
+      int pos_ = current_position_(builder_);
+      if (!import_items_3_0(builder_, level_ + 1)) break;
+      if (!empty_element_parsed_guard_(builder_, "import_items_3", pos_)) break;
+    }
+    return true;
+  }
+
+  // "," import_item_
+  private static boolean import_items_3_0(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "import_items_3_0")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = consumeToken(builder_, COMMA);
+    result_ = result_ && import_item_(builder_, level_ + 1);
+    exit_section_(builder_, marker_, null, result_);
     return result_;
   }
 

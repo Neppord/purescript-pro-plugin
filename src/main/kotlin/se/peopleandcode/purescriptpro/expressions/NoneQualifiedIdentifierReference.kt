@@ -32,8 +32,9 @@ class NoneQualifiedIdentifierReference(element: QualifiedIdentifierExpression) :
     override fun getVariants(): Array<out Any?> {
         val file = element.containingFile as PurescriptFile
         val moduleName = file.moduleName
-        return Find(project)
-            .topLevelValuesInModule(moduleName)
-            .toTypedArray()
+        val find = Find(project)
+        val declarations = find.topLevelValuesInModule(moduleName) +
+                find.importedValuesInModule(moduleName)
+        return declarations.toTypedArray()
     }
 }
