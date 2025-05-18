@@ -12,6 +12,7 @@ import se.peopleandcode.purescriptpro.gen.impl.ClassImportItemImpl
 import se.peopleandcode.purescriptpro.gen.psi.ClassImportItem
 import se.peopleandcode.purescriptpro.gen.psi.ProperName
 import se.peopleandcode.purescriptpro.psi.PurescriptStubBasedPsiElement
+import se.peopleandcode.purescriptpro.stubs.PurescriptStubElement
 import se.peopleandcode.purescriptpro.stubs.PurescriptStubElementType
 
 abstract class ClassImportItemMixin : PurescriptStubBasedPsiElement<ClassImportItemMixin.Stub>, ClassImportItem {
@@ -25,7 +26,7 @@ abstract class ClassImportItemMixin : PurescriptStubBasedPsiElement<ClassImportI
     class Stub(
         parent: StubElement<out PsiElement?>?,
         val properName: String,
-    ) : StubBase<ClassImportItem>(parent, Type)
+    ) : PurescriptStubElement<ClassImportItem>(parent, Type)
 
     object Type :
         PurescriptStubElementType<Stub, ClassImportItem>("CLASS_IMPORT_ITEM") {

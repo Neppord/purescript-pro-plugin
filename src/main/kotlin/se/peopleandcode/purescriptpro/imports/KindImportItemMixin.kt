@@ -11,6 +11,7 @@ import com.intellij.psi.stubs.StubOutputStream
 import se.peopleandcode.purescriptpro.gen.impl.KindImportItemImpl
 import se.peopleandcode.purescriptpro.gen.psi.KindImportItem
 import se.peopleandcode.purescriptpro.psi.PurescriptStubBasedPsiElement
+import se.peopleandcode.purescriptpro.stubs.PurescriptStubElement
 import se.peopleandcode.purescriptpro.stubs.PurescriptStubElementType
 
 abstract class KindImportItemMixin : PurescriptStubBasedPsiElement<KindImportItemMixin.Stub>, KindImportItem {
@@ -20,7 +21,7 @@ abstract class KindImportItemMixin : PurescriptStubBasedPsiElement<KindImportIte
     class Stub(
         parent: StubElement<out PsiElement?>?,
         val properName: String,
-    ) : StubBase<KindImportItem>(parent, Type)
+    ) : PurescriptStubElement<KindImportItem>(parent, Type)
 
     object Type :
         PurescriptStubElementType<Stub, KindImportItem>("KIND_IMPORT_ITEM") {

@@ -11,6 +11,7 @@ import com.intellij.psi.stubs.StubOutputStream
 import se.peopleandcode.purescriptpro.gen.impl.SymbolImportItemImpl
 import se.peopleandcode.purescriptpro.gen.psi.SymbolImportItem
 import se.peopleandcode.purescriptpro.psi.PurescriptStubBasedPsiElement
+import se.peopleandcode.purescriptpro.stubs.PurescriptStubElement
 import se.peopleandcode.purescriptpro.stubs.PurescriptStubElementType
 
 abstract class SymbolImportItemMixin : PurescriptStubBasedPsiElement<SymbolImportItemMixin.Stub>, SymbolImportItem {
@@ -20,7 +21,7 @@ abstract class SymbolImportItemMixin : PurescriptStubBasedPsiElement<SymbolImpor
     class Stub(
         parent: StubElement<out PsiElement?>?,
         val symbol: String?,
-    ) : StubBase<SymbolImportItem>(parent, Type)
+    ) : PurescriptStubElement<SymbolImportItem>(parent, Type)
 
     object Type :
         PurescriptStubElementType<Stub, SymbolImportItem>("SYMBOL_IMPORT_ITEM") {

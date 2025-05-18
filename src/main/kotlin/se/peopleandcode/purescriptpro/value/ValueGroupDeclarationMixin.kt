@@ -21,6 +21,7 @@ import se.peopleandcode.purescriptpro.gen.psi.ValueGroupDeclaration
 import se.peopleandcode.purescriptpro.gen.psi.ValueSignatureDeclaration
 import se.peopleandcode.purescriptpro.indexes.topLevelValueKey
 import se.peopleandcode.purescriptpro.psi.PurescriptStubBasedPsiElement
+import se.peopleandcode.purescriptpro.stubs.PurescriptStubElement
 import se.peopleandcode.purescriptpro.stubs.PurescriptStubElementType
 
 abstract class ValueGroupDeclarationMixin :
@@ -35,7 +36,7 @@ abstract class ValueGroupDeclarationMixin :
         parent: StubElement<out PsiElement?>?,
         val name: String,
         val isToplevel: Boolean,
-    ) : StubBase<ValueGroupDeclaration>(parent, Type)
+    ) : PurescriptStubElement<ValueGroupDeclaration>(parent, Type)
 
     object Type :
         PurescriptStubElementType<Stub, ValueGroupDeclaration>("VALUE_GROUP_DECLARATION") {

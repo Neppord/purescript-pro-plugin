@@ -11,6 +11,7 @@ import se.peopleandcode.purescriptpro.gen.PurescriptTokens
 import se.peopleandcode.purescriptpro.gen.impl.TypeSymbolImportItemImpl
 import se.peopleandcode.purescriptpro.gen.psi.TypeSymbolImportItem
 import se.peopleandcode.purescriptpro.psi.PurescriptStubBasedPsiElement
+import se.peopleandcode.purescriptpro.stubs.PurescriptStubElement
 import se.peopleandcode.purescriptpro.stubs.PurescriptStubElementType
 
 abstract class TypeSymbolImportItemMixin : PurescriptStubBasedPsiElement<TypeSymbolImportItemMixin.Stub>, TypeSymbolImportItem {
@@ -24,7 +25,7 @@ abstract class TypeSymbolImportItemMixin : PurescriptStubBasedPsiElement<TypeSym
     class Stub(
         parent: StubElement<out PsiElement?>?,
         val symbol: String,
-    ) : StubBase<TypeSymbolImportItem>(parent, Type)
+    ) : PurescriptStubElement<TypeSymbolImportItem>(parent, Type)
 
     object Type :
         PurescriptStubElementType<Stub, TypeSymbolImportItem>("TYPE_SYMBOL_IMPORT_ITEM") {

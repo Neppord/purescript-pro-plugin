@@ -16,6 +16,7 @@ import se.peopleandcode.purescriptpro.gen.psi.ImportDecl
 import se.peopleandcode.purescriptpro.indexes.ImportWithAliasIndex
 import se.peopleandcode.purescriptpro.indexes.importWithAliasKey
 import se.peopleandcode.purescriptpro.psi.PurescriptStubBasedPsiElement
+import se.peopleandcode.purescriptpro.stubs.PurescriptStubElement
 import se.peopleandcode.purescriptpro.stubs.PurescriptStubElementType
 
 abstract class ImportMixin : PurescriptStubBasedPsiElement<ImportMixin.Stub>, ImportDecl {
@@ -26,7 +27,7 @@ abstract class ImportMixin : PurescriptStubBasedPsiElement<ImportMixin.Stub>, Im
         val moduleName: String,
         val isHiding: Boolean,
         val alias: String?,
-    ) : StubBase<ImportDecl>(parent, Type)
+    ) : PurescriptStubElement<ImportDecl>(parent, Type)
 
     object Type :
         PurescriptStubElementType<Stub, ImportDecl>("IMPORT_DECL") {

@@ -14,6 +14,7 @@ import se.peopleandcode.purescriptpro.gen.impl.ModuleIdentifierImpl
 import se.peopleandcode.purescriptpro.gen.psi.ModuleIdentifier
 import se.peopleandcode.purescriptpro.indexes.moduleIdentifierKey
 import se.peopleandcode.purescriptpro.psi.PurescriptStubBasedPsiElement
+import se.peopleandcode.purescriptpro.stubs.PurescriptStubElement
 import se.peopleandcode.purescriptpro.stubs.PurescriptStubElementType
 
 abstract class ModuleIdentifierMixin :
@@ -25,7 +26,7 @@ abstract class ModuleIdentifierMixin :
     constructor(node: ASTNode) : super(node)
 
     class Stub(val moduleName: String, parent: StubElement<out PsiElement?>?) :
-        StubBase<ModuleIdentifier>(parent, Type)
+        PurescriptStubElement<ModuleIdentifier>(parent, Type)
 
     object Type :
         PurescriptStubElementType<Stub, ModuleIdentifier>("MODULE_NAME") {
