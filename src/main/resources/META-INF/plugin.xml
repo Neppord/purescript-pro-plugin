@@ -44,6 +44,7 @@
         <stubIndex implementation="se.peopleandcode.purescriptpro.indexes.TopLevelValueIndex"/>
         <stubIndex implementation="se.peopleandcode.purescriptpro.indexes.ImportWithAliasIndex"/>
         <stubIndex implementation="se.peopleandcode.purescriptpro.indexes.Find$ImportWithoutAliasInModuleIndex"/>
+        <stubIndex implementation="se.peopleandcode.purescriptpro.indexes.Find$ExportedImportsInModuleIndex"/>
         <stubIndex implementation="se.peopleandcode.purescriptpro.indexes.Find$TopLevelValuesInModuleIndex"/>
         <stubIndex implementation="se.peopleandcode.purescriptpro.indexes.Find$ExportedTopLevelValuesInModuleIndex"/>
         <lang.elementManipulator

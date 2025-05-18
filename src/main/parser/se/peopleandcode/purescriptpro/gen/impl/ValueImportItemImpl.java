@@ -8,12 +8,12 @@ import com.intellij.psi.PsiElement;
 import com.intellij.psi.PsiElementVisitor;
 import com.intellij.psi.util.PsiTreeUtil;
 import static se.peopleandcode.purescriptpro.gen.PurescriptTokens.*;
-import se.peopleandcode.purescriptpro.imports.ValueImportItemMixin;
+import se.peopleandcode.purescriptpro.imports.ValueImportMixin;
 import se.peopleandcode.purescriptpro.gen.psi.*;
 import com.intellij.psi.stubs.IStubElementType;
-import se.peopleandcode.purescriptpro.imports.ValueImportItemMixin.Stub;
+import se.peopleandcode.purescriptpro.imports.ValueImportMixin.Stub;
 
-public class ValueImportItemImpl extends ValueImportItemMixin implements ValueImportItem {
+public class ValueImportItemImpl extends ValueImportMixin implements ValueImportItem {
 
   public ValueImportItemImpl(ASTNode node) {
     super(node);

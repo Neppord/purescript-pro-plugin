@@ -200,9 +200,9 @@ symbol_import_item ::= symbol
 };
 value_import_item ::= identifier
 {
-    stubClass="se.peopleandcode.purescriptpro.imports.ValueImportItemMixin.Stub"
-    elementTypeFactory="se.peopleandcode.purescriptpro.imports.ValueImportItemMixin.getType"
-    mixin="se.peopleandcode.purescriptpro.imports.ValueImportItemMixin"
+    stubClass="se.peopleandcode.purescriptpro.imports.ValueImportMixin.Stub"
+    elementTypeFactory="se.peopleandcode.purescriptpro.imports.ValueImportMixin.getType"
+    mixin="se.peopleandcode.purescriptpro.imports.ValueImportMixin"
 };
 
 constructors ::= all_constructors | no_constructors | some_constructors ;

@@ -5,7 +5,7 @@ import java.util.List;
 import org.jetbrains.annotations.*;
 import com.intellij.psi.PsiElement;
 import com.intellij.psi.StubBasedPsiElement;
-import se.peopleandcode.purescriptpro.imports.ValueImportItemMixin.Stub;
+import se.peopleandcode.purescriptpro.imports.ValueImportMixin.Stub;
 
 public interface ValueImportItem extends PsiElement, StubBasedPsiElement<Stub> {
 

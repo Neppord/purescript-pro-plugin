@@ -9,6 +9,7 @@ import com.intellij.psi.stubs.StubInputStream
 import com.intellij.psi.stubs.StubOutputStream
 import com.intellij.psi.util.childLeafs
 import com.intellij.psi.util.elementType
+import se.peopleandcode.purescriptpro.file.PurescriptFileStub
 import se.peopleandcode.purescriptpro.gen.PurescriptTokens
 import se.peopleandcode.purescriptpro.gen.impl.ImportDeclImpl
 import se.peopleandcode.purescriptpro.gen.psi.ImportDecl
@@ -25,23 +26,39 @@ abstract class ImportMixin : PurescriptStubBasedPsiElement<ImportMixin.Stub>, Im
         parent: StubElement<out PsiElement?>?,
         val moduleName: String,
         val isHiding: Boolean,
+        val isExported: Boolean,
         val alias: String?,
     ) : PurescriptStubElement<ImportDecl>(parent, Type)
 
     object Type :
         PurescriptStubElementType<Stub, ImportDecl>("IMPORT_DECL") {
         override fun createPsi(stub: Stub) = ImportDeclImpl(stub, this)
-        override fun createStub(psi: ImportDecl, parentStub: StubElement<out PsiElement?>?): Stub =
-            Stub(
-                parentStub,
-                psi.moduleReference.text,
+        override fun createStub(psi: ImportDecl, parent: StubElement<out PsiElement?>?): Stub {
+            val fileStub = when(parent) {
+                is PurescriptFileStub -> parent
+                is PurescriptStubElement -> parent.fileStub
+                else -> error("ValueGroupDeclaration has no parent")
+            }
+            val name = psi.moduleReference.text
+            val alias = psi.moduleAlias?.text
+            val isExported = when {
+                fileStub.exportsAll -> false
+                alias == null -> fileStub.moduleExports.any {it.moduleName == name}
+                else -> fileStub.moduleExports.any {it.moduleName == alias}
+            }
+            return Stub(
+                parent,
+                name,
                 psi.childLeafs().any { it.elementType == PurescriptTokens.HIDING },
-                psi.moduleAlias?.text
+                isExported,
+                alias
             )
+        }
 
         override fun serialize(stub: Stub, dataStream: StubOutputStream) {
             dataStream.writeName(stub.moduleName)
             dataStream.writeBoolean(stub.isHiding)
+            dataStream.writeBoolean(stub.isExported)
             dataStream.writeName(stub.alias)
         }
 
@@ -49,6 +66,7 @@ abstract class ImportMixin : PurescriptStubBasedPsiElement<ImportMixin.Stub>, Im
             Stub(
                 parentStub,
                 dataStream.readNameString()!!,
+                dataStream.readBoolean(),
                 dataStream.readBoolean(),
                 dataStream.readNameString(),
             )
@@ -61,6 +79,9 @@ abstract class ImportMixin : PurescriptStubBasedPsiElement<ImportMixin.Stub>, Im
                 sink.occurrence(importWithAliasKey, stub.alias)
             } else {
                 sink.occurrence(Find.importWithoutAliasInModuleKey, stub.fileStub.moduleName)
+            }
+            if (stub.isExported) {
+                sink.occurrence(Find.exportedImportsInModuleKey, stub.fileStub.moduleName)
             }
         }
     }

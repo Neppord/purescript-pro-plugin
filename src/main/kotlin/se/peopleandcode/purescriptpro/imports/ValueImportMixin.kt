@@ -3,8 +3,6 @@ package se.peopleandcode.purescriptpro.imports
 import com.intellij.lang.ASTNode
 import com.intellij.psi.PsiElement
 import com.intellij.psi.stubs.IStubElementType
-import com.intellij.psi.stubs.IndexSink
-import com.intellij.psi.stubs.StubBase
 import com.intellij.psi.stubs.StubElement
 import com.intellij.psi.stubs.StubInputStream
 import com.intellij.psi.stubs.StubOutputStream
@@ -14,33 +12,25 @@ import se.peopleandcode.purescriptpro.psi.PurescriptStubBasedPsiElement
 import se.peopleandcode.purescriptpro.stubs.PurescriptStubElement
 import se.peopleandcode.purescriptpro.stubs.PurescriptStubElementType
 
-abstract class ValueImportItemMixin : PurescriptStubBasedPsiElement<ValueImportItemMixin.Stub>, ValueImportItem {
+abstract class ValueImportMixin : PurescriptStubBasedPsiElement<ValueImportMixin.Stub>, ValueImportItem {
     constructor(stub: Stub, nodeType: IStubElementType<*, *>) : super(stub, nodeType)
     constructor(node: ASTNode) : super(node)
 
-    class Stub(
-        parent: StubElement<out PsiElement?>?,
-        val identifier: String,
-    ) : PurescriptStubElement<ValueImportItem>(parent, Type)
+    class Stub(parent: StubElement<out PsiElement?>?, val identifier: String) :
+        PurescriptStubElement<ValueImportItem>(parent, Type)
 
     object Type :
         PurescriptStubElementType<Stub, ValueImportItem>("VALUE_IMPORT_ITEM") {
         override fun createPsi(stub: Stub) = ValueImportItemImpl(stub, this)
         override fun createStub(psi: ValueImportItem, parentStub: StubElement<out PsiElement?>?): Stub =
-            Stub(
-                parentStub,
-                psi.identifier.text
-            )
+            Stub(parentStub, psi.identifier.text)
 
         override fun serialize(stub: Stub, dataStream: StubOutputStream) {
             dataStream.writeName(stub.identifier)
         }
 
         override fun deserialize(dataStream: StubInputStream, parentStub: StubElement<*>?): Stub =
-            Stub(
-                parentStub,
-                dataStream.readNameString()!!
-            )
+            Stub(parentStub, dataStream.readNameString()!!)
     }
 
     companion object {

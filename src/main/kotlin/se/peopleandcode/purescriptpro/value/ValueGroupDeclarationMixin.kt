@@ -72,22 +72,14 @@ abstract class ValueGroupDeclarationMixin :
         }
     }
 
-    override fun setName(name: @NlsSafe String): PsiElement? {
-        return null
-    }
-
-    override fun getName(): String? {
-        return stub?.name ?: nameIdentifier.text
-    }
-
+    override fun setName(name: @NlsSafe String): PsiElement? = null
+    override fun getName(): String? = stub?.name ?: nameIdentifier.text
     override fun getNameIdentifier(): PsiElement {
         return valueDeclarationList.firstOrNull()?.identifierList?.firstOrNull()
             ?: valueSignatureDeclarationList.first().valueSignature.identifier
     }
 
-    override fun getTextOffset(): Int {
-        return nameIdentifier.textOffset
-    }
+    override fun getTextOffset(): Int = nameIdentifier.textOffset
 
     companion object {
         @JvmStatic

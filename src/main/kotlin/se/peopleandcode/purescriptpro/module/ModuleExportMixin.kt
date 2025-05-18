@@ -25,7 +25,7 @@ abstract class ModuleExportMixin :
         override fun createPsi(stub: Stub) = ModuleExportImpl(stub, this)
 
         override fun createStub(psi: ModuleExport, parentStub: StubElement<out PsiElement?>?): Stub =
-            Stub(parentStub, psi.text)
+            Stub(parentStub, psi.moduleReference.text)
 
         override fun serialize(stub: Stub, dataStream: StubOutputStream) {
             dataStream.writeName(stub.moduleName)
@@ -40,7 +40,7 @@ abstract class ModuleExportMixin :
 
     }
 
-    override fun getName(): String = stub?.moduleName ?: text
+    override fun getName(): String = stub?.moduleName ?: moduleReference.text
 
     companion object {
         @JvmStatic

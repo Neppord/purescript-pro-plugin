@@ -20,20 +20,25 @@ class Find(val project: Project) {
 
     fun topLevelValuesInModule(moduleName: String) = values(topLevelValuesInModuleKey, moduleName)
     fun exportedTopLevelValuesInModule(moduleName: String) = values(exportedTopLevelValuesInModuleKey, moduleName)
-    fun importedValuesInModule(moduleName: String) =
+    fun importedValuesInModule(moduleName: String): Sequence<ValueGroupDeclarationImpl> =
         imports(importWithoutAliasInModuleKey, moduleName)
-            .flatMap { import ->
-                val exported = exportedTopLevelValuesInModule(import.importedModule)
-                val importItems = import.importItems as? ImportItemsMixin
-                when (importItems) {
-                    null -> exported
-                    else -> {
-                        val nameSet = importItems.valueImportItemList.map { it.text.trim() }.toSet()
-                        if (importItems.isHiding) exported.filter { it.name !in nameSet }
-                        else exported.filter { it.name in nameSet }
-                    }
-                }
-            }
+            .asSequence()
+            .flatMap(this::valuesFromImport)
+
+    fun valuesFromImport(import: ImportDeclImpl): Sequence<ValueGroupDeclarationImpl> = sequence {
+        val exported = exportedTopLevelValuesInModule(import.importedModule)
+        val importItems = import.importItems as? ImportItemsMixin
+        yieldAll(when {
+            importItems == null -> exported
+            importItems.isHiding -> exported.filter { it.name !in importItems.values }
+            else -> exported.filter { it.name in importItems.values }
+        })
+        for (recursiveImport in exportedImportsInModule(import.importedModule)) {
+            yieldAll(valuesFromImport(recursiveImport))
+        }
+    }
+
+    fun exportedImportsInModule(moduleName: String) = imports(exportedImportsInModuleKey, moduleName)
 
     fun values(key: ValueGroupKey, value: String, scope: GlobalSearchScope? = null): Collection<ValueGroupDeclarationImpl> =
         StubIndex.getElements(key, value, project, scope, ValueGroupDeclarationImpl::class.java)
@@ -50,6 +55,7 @@ class Find(val project: Project) {
     }
 
     class ImportWithoutAliasInModuleIndex : ImportIndex(0, importWithoutAliasInModuleKey)
+    class ExportedImportsInModuleIndex : ImportIndex(0, exportedImportsInModuleKey)
 
 
     abstract class ValueGroupIndex(
@@ -65,6 +71,7 @@ class Find(val project: Project) {
 
     companion object {
         val importWithoutAliasInModuleKey: ImportKey = createIndexKey("purescript.import_without_alias_in_module")
+        val exportedImportsInModuleKey: ImportKey = createIndexKey("purescript.exported_imports_in_module")
         val topLevelValuesInModuleKey: ValueGroupKey =
             createIndexKey("purescript.top_level_values_in_module")
         val exportedTopLevelValuesInModuleKey: ValueGroupKey =
