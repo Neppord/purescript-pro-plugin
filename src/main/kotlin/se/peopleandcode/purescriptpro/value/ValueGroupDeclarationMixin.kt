@@ -5,6 +5,7 @@ import com.intellij.openapi.util.NlsSafe
 import com.intellij.psi.PsiElement
 import com.intellij.psi.PsiNameIdentifierOwner
 import com.intellij.psi.stubs.*
+import se.peopleandcode.purescriptpro.file.PurescriptFile
 import se.peopleandcode.purescriptpro.file.PurescriptFileStub
 import se.peopleandcode.purescriptpro.gen.impl.ValueGroupDeclarationImpl
 import se.peopleandcode.purescriptpro.gen.psi.Declarations
@@ -78,6 +79,8 @@ abstract class ValueGroupDeclarationMixin :
         return valueDeclarationList.firstOrNull()?.identifierList?.firstOrNull()
             ?: valueSignatureDeclarationList.first().valueSignature.identifier
     }
+
+    val moduleName get() = (containingFile as PurescriptFile).moduleName
 
     override fun getTextOffset(): Int = nameIdentifier.textOffset
 

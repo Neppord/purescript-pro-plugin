@@ -20,6 +20,8 @@ class NoneQualifiedIdentifierReference(element: QualifiedIdentifierExpression) :
     ) {
     val project = element.project
     val name: String = element.identifier.text
+    val containingFile get() = element.containingFile as PurescriptFile
+    val moduleName get() = containingFile.moduleName
 
     override fun resolve(): PsiElement? {
         val local = StubIndex.getElements(
@@ -29,13 +31,10 @@ class NoneQualifiedIdentifierReference(element: QualifiedIdentifierExpression) :
             fileScope(element.originalElement.containingFile),
             ValueGroupDeclaration::class.java
         ).firstOrNull()
-        val file = element.containingFile as PurescriptFile
-        return local ?: Find(project).importedValueInModule(name, file.moduleName)
+        return local ?: Find(project).importedValueInModule(name, moduleName)
     }
 
     override fun getVariants(): Array<out Any?> {
-        val file = element.containingFile as PurescriptFile
-        val moduleName = file.moduleName
         val find = Find(project)
         val declarations = find.topLevelValuesInModule(moduleName) +
                 find.importedValuesInModule(moduleName)
@@ -48,4 +47,6 @@ class NoneQualifiedIdentifierReference(element: QualifiedIdentifierExpression) :
             else -> false
         }
     }
+
+    override fun getCanonicalText(): @NlsSafe String = "$moduleName.$name"
 }

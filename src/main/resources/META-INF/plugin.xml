@@ -55,11 +55,7 @@
                 implementationClass="se.peopleandcode.purescriptpro.DefaultElementManipulator"/>
         <lang.findUsagesProvider
                 language="Purescript"
-                implementationClass="se.peopleandcode.purescriptpro.module.ModuleIdentifierFindUsagesProvider"
-        />
-        <lang.findUsagesProvider
-                language="Purescript"
-                implementationClass="se.peopleandcode.purescriptpro.value.ValueGroupFindUsagesProvider"
+                implementationClass="se.peopleandcode.purescriptpro.PurescriptFindUsagesProvider"
         />
 
     </extensions>
