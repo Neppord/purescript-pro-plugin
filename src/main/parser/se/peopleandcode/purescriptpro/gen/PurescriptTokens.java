@@ -35,6 +35,7 @@ public interface PurescriptTokens {
   IElementType BACKTICK_EXPRESSION = new PurescriptElementType("BACKTICK_EXPRESSION");
   IElementType BACKTICK_OPERATOR = new PurescriptElementType("BACKTICK_OPERATOR");
   IElementType BINDER = new PurescriptElementType("BINDER");
+  IElementType BINDER_ATOM = new PurescriptElementType("BINDER_ATOM");
   IElementType BINDER_STATEMENT = new PurescriptElementType("BINDER_STATEMENT");
   IElementType BOOLEAN_EXPRESSION = new PurescriptElementType("BOOLEAN_EXPRESSION");
   IElementType CALL_EXPRESSION = new PurescriptElementType("CALL_EXPRESSION");
@@ -101,6 +102,7 @@ public interface PurescriptTokens {
   IElementType MODULE_IDENTIFIER = ModuleIdentifierMixin.getType("MODULE_IDENTIFIER");
   IElementType MODULE_REFERENCE = ModuleReferenceMixin.getType("MODULE_REFERENCE");
   IElementType NAKED_BINDER_LET_BINDING = new PurescriptElementType("NAKED_BINDER_LET_BINDING");
+  IElementType NAMED_BINDER = new PurescriptElementType("NAMED_BINDER");
   IElementType NEGATIVE_INT_TYPE = new PurescriptElementType("NEGATIVE_INT_TYPE");
   IElementType NEWTYPE_DECLARATION = new PurescriptElementType("NEWTYPE_DECLARATION");
   IElementType NEWTYPE_SIGNATURE_DECLARATION = new PurescriptElementType("NEWTYPE_SIGNATURE_DECLARATION");
@@ -257,6 +259,9 @@ public interface PurescriptTokens {
       }
       else if (type == BINDER) {
         return new BinderImpl(node);
+      }
+      else if (type == BINDER_ATOM) {
+        return new BinderAtomImpl(node);
       }
       else if (type == BINDER_STATEMENT) {
         return new BinderStatementImpl(node);
@@ -446,6 +451,9 @@ public interface PurescriptTokens {
       }
       else if (type == NAKED_BINDER_LET_BINDING) {
         return new NakedBinderLetBindingImpl(node);
+      }
+      else if (type == NAMED_BINDER) {
+        return new NamedBinderImpl(node);
       }
       else if (type == NEGATIVE_INT_TYPE) {
         return new NegativeIntTypeImpl(node);

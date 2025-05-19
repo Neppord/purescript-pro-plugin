@@ -129,7 +129,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   public static boolean binder(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "binder")) return false;
     boolean result_;
-    Marker marker_ = enter_section_(builder_, level_, _COLLAPSE_, BINDER, "<binder>");
+    Marker marker_ = enter_section_(builder_, level_, _NONE_, BINDER, "<binder>");
     result_ = binder2(builder_, level_ + 1);
     result_ = result_ && binder_1(builder_, level_ + 1);
     exit_section_(builder_, level_, marker_, result_, false, null);
@@ -197,7 +197,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
 
   /* ********************************************************** */
   // wildcard
-  //      |   identifier ["@" binder_atom]
+  //      |   named_binder
   //      |   qualified_proper_name
   //      |   boolean
   //      |   CHAR
@@ -206,12 +206,12 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
   //      |   array_binder
   //      |   record_binder
   //      |   "(" possibly_typed_binder ")"
-  static boolean binder_atom(PsiBuilder builder_, int level_) {
+  public static boolean binder_atom(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "binder_atom")) return false;
     boolean result_;
-    Marker marker_ = enter_section_(builder_);
+    Marker marker_ = enter_section_(builder_, level_, _NONE_, BINDER_ATOM, "<binder atom>");
     result_ = wildcard(builder_, level_ + 1);
-    if (!result_) result_ = binder_atom_1(builder_, level_ + 1);
+    if (!result_) result_ = named_binder(builder_, level_ + 1);
     if (!result_) result_ = qualified_proper_name(builder_, level_ + 1);
     if (!result_) result_ = boolean_$(builder_, level_ + 1);
     if (!result_) result_ = consumeToken(builder_, CHAR);
@@ -220,36 +220,7 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     if (!result_) result_ = array_binder(builder_, level_ + 1);
     if (!result_) result_ = record_binder(builder_, level_ + 1);
     if (!result_) result_ = binder_atom_9(builder_, level_ + 1);
-    exit_section_(builder_, marker_, null, result_);
-    return result_;
-  }
-
-  // identifier ["@" binder_atom]
-  private static boolean binder_atom_1(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "binder_atom_1")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_);
-    result_ = identifier(builder_, level_ + 1);
-    result_ = result_ && binder_atom_1_1(builder_, level_ + 1);
-    exit_section_(builder_, marker_, null, result_);
-    return result_;
-  }
-
-  // ["@" binder_atom]
-  private static boolean binder_atom_1_1(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "binder_atom_1_1")) return false;
-    binder_atom_1_1_0(builder_, level_ + 1);
-    return true;
-  }
-
-  // "@" binder_atom
-  private static boolean binder_atom_1_1_0(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "binder_atom_1_1_0")) return false;
-    boolean result_;
-    Marker marker_ = enter_section_(builder_);
-    result_ = consumeToken(builder_, AT);
-    result_ = result_ && binder_atom(builder_, level_ + 1);
-    exit_section_(builder_, marker_, null, result_);
+    exit_section_(builder_, level_, marker_, result_, false, null);
     return result_;
   }
 
@@ -2089,6 +2060,36 @@ public class PurescriptParser implements PsiParser, LightPsiParser {
     Marker marker_ = enter_section_(builder_, level_, _NONE_, NAKED_BINDER_LET_BINDING, "<naked binder let binding>");
     result_ = naked_binder(builder_, level_ + 1);
     exit_section_(builder_, level_, marker_, result_, false, null);
+    return result_;
+  }
+
+  /* ********************************************************** */
+  // identifier ["@" binder_atom]
+  public static boolean named_binder(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "named_binder")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_, level_, _NONE_, NAMED_BINDER, "<named binder>");
+    result_ = identifier(builder_, level_ + 1);
+    result_ = result_ && named_binder_1(builder_, level_ + 1);
+    exit_section_(builder_, level_, marker_, result_, false, null);
+    return result_;
+  }
+
+  // ["@" binder_atom]
+  private static boolean named_binder_1(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "named_binder_1")) return false;
+    named_binder_1_0(builder_, level_ + 1);
+    return true;
+  }
+
+  // "@" binder_atom
+  private static boolean named_binder_1_0(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "named_binder_1_0")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = consumeToken(builder_, AT);
+    result_ = result_ && binder_atom(builder_, level_ + 1);
+    exit_section_(builder_, marker_, null, result_);
     return result_;
   }
 

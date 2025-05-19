@@ -337,9 +337,10 @@ private possibly_typed_binder ::= binder [type_hint];
 binder ::= binder2 (binder_operator_tail)*;
 private binder_operator_tail ::= qualified_operator binder2 {pin=1};
 private binder2 ::= binder_atom+ | "-" number
-private binder_atom
+
+binder_atom
      ::= wildcard
-     |   identifier ["@" binder_atom]
+     |   named_binder
      |   qualified_proper_name
      |   boolean
      |   CHAR
@@ -349,6 +350,12 @@ private binder_atom
      |   record_binder
      |   "(" possibly_typed_binder ")"
      ;
+
+named_binder ::= identifier ["@" binder_atom] {
+  implements="com.intellij.psi.PsiNameIdentifierOwner"
+  mixin="se.peopleandcode.purescriptpro.value.NamedBinderMixin"
+};
+
 
 record_binder ::= "{" (record_item_binder ",")* record_item_binder? "}";
 array_binder ::= "[" (possibly_typed_binder ",")* possibly_typed_binder?  "]";

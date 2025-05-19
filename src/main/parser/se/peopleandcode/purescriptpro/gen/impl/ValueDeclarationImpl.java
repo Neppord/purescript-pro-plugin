@@ -29,14 +29,8 @@ public class ValueDeclarationImpl extends ASTWrapperPsiElement implements ValueD
 
   @Override
   @NotNull
-  public List<ArrayBinder> getArrayBinderList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, ArrayBinder.class);
-  }
-
-  @Override
-  @NotNull
-  public List<Binder> getBinderList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, Binder.class);
+  public List<BinderAtom> getBinderAtomList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, BinderAtom.class);
   }
 
   @Override
@@ -47,32 +41,8 @@ public class ValueDeclarationImpl extends ASTWrapperPsiElement implements ValueD
 
   @Override
   @NotNull
-  public List<Identifier> getIdentifierList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, Identifier.class);
-  }
-
-  @Override
-  @NotNull
-  public List<QualifiedProperName> getQualifiedProperNameList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, QualifiedProperName.class);
-  }
-
-  @Override
-  @NotNull
-  public List<RecordBinder> getRecordBinderList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, RecordBinder.class);
-  }
-
-  @Override
-  @NotNull
-  public List<TypeHint> getTypeHintList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, TypeHint.class);
-  }
-
-  @Override
-  @NotNull
-  public List<Wildcard> getWildcardList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, Wildcard.class);
+  public Identifier getIdentifier() {
+    return notNullChild(PsiTreeUtil.getChildOfType(this, Identifier.class));
   }
 
 }

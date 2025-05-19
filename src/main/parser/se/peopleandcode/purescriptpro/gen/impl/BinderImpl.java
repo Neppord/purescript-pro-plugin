@@ -29,50 +29,14 @@ public class BinderImpl extends ASTWrapperPsiElement implements Binder {
 
   @Override
   @NotNull
-  public List<ArrayBinder> getArrayBinderList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, ArrayBinder.class);
-  }
-
-  @Override
-  @NotNull
-  public List<Binder> getBinderList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, Binder.class);
-  }
-
-  @Override
-  @NotNull
-  public List<Identifier> getIdentifierList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, Identifier.class);
+  public List<BinderAtom> getBinderAtomList() {
+    return PsiTreeUtil.getChildrenOfTypeAsList(this, BinderAtom.class);
   }
 
   @Override
   @NotNull
   public List<QualifiedOperator> getQualifiedOperatorList() {
     return PsiTreeUtil.getChildrenOfTypeAsList(this, QualifiedOperator.class);
-  }
-
-  @Override
-  @NotNull
-  public List<QualifiedProperName> getQualifiedProperNameList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, QualifiedProperName.class);
-  }
-
-  @Override
-  @NotNull
-  public List<RecordBinder> getRecordBinderList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, RecordBinder.class);
-  }
-
-  @Override
-  @NotNull
-  public List<TypeHint> getTypeHintList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, TypeHint.class);
-  }
-
-  @Override
-  @NotNull
-  public List<Wildcard> getWildcardList() {
-    return PsiTreeUtil.getChildrenOfTypeAsList(this, Wildcard.class);
   }
 
 }

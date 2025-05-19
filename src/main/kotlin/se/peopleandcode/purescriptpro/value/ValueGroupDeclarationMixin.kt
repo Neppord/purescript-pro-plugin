@@ -76,7 +76,7 @@ abstract class ValueGroupDeclarationMixin :
     override fun setName(name: @NlsSafe String): PsiElement? = null
     override fun getName(): String? = stub?.name ?: nameIdentifier.text
     override fun getNameIdentifier(): PsiElement {
-        return valueDeclarationList.firstOrNull()?.identifierList?.firstOrNull()
+        return valueDeclarationList.firstOrNull()?.identifier
             ?: valueSignatureDeclarationList.first().valueSignature.identifier
     }
 

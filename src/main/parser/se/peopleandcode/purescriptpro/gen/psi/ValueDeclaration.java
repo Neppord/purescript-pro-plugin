@@ -8,27 +8,12 @@ import com.intellij.psi.PsiElement;
 public interface ValueDeclaration extends PsiElement {
 
   @NotNull
-  List<ArrayBinder> getArrayBinderList();
-
-  @NotNull
-  List<Binder> getBinderList();
+  List<BinderAtom> getBinderAtomList();
 
   @NotNull
   GuardedDecl getGuardedDecl();
 
   @NotNull
-  List<Identifier> getIdentifierList();
-
-  @NotNull
-  List<QualifiedProperName> getQualifiedProperNameList();
-
-  @NotNull
-  List<RecordBinder> getRecordBinderList();
-
-  @NotNull
-  List<TypeHint> getTypeHintList();
-
-  @NotNull
-  List<Wildcard> getWildcardList();
+  Identifier getIdentifier();
 
 }

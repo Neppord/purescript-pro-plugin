@@ -8,28 +8,10 @@ import com.intellij.psi.PsiElement;
 public interface LambdaExpression extends Expression {
 
   @NotNull
-  List<ArrayBinder> getArrayBinderList();
-
-  @NotNull
-  List<Binder> getBinderList();
+  List<BinderAtom> getBinderAtomList();
 
   @Nullable
   Expression getExpression();
-
-  @NotNull
-  List<Identifier> getIdentifierList();
-
-  @NotNull
-  List<QualifiedProperName> getQualifiedProperNameList();
-
-  @NotNull
-  List<RecordBinder> getRecordBinderList();
-
-  @NotNull
-  List<TypeHint> getTypeHintList();
-
-  @NotNull
-  List<Wildcard> getWildcardList();
 
   @NotNull
   PsiElement getRightArrow();

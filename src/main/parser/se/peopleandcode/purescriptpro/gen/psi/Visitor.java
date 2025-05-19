@@ -52,6 +52,10 @@ public class Visitor extends PsiElementVisitor {
     visitPsiElement(o);
   }
 
+  public void visitBinderAtom(@NotNull BinderAtom o) {
+    visitPsiElement(o);
+  }
+
   public void visitBinderStatement(@NotNull BinderStatement o) {
     visitStatement(o);
   }
@@ -314,6 +318,10 @@ public class Visitor extends PsiElementVisitor {
 
   public void visitNakedBinderLetBinding(@NotNull NakedBinderLetBinding o) {
     visitLetBinding(o);
+  }
+
+  public void visitNamedBinder(@NotNull NamedBinder o) {
+    visitPsiNameIdentifierOwner(o);
   }
 
   public void visitNegativeIntType(@NotNull NegativeIntType o) {

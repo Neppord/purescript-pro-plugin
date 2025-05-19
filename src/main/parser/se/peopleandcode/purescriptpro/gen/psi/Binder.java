@@ -8,27 +8,9 @@ import com.intellij.psi.PsiElement;
 public interface Binder extends PsiElement {
 
   @NotNull
-  List<ArrayBinder> getArrayBinderList();
-
-  @NotNull
-  List<Binder> getBinderList();
-
-  @NotNull
-  List<Identifier> getIdentifierList();
+  List<BinderAtom> getBinderAtomList();
 
   @NotNull
   List<QualifiedOperator> getQualifiedOperatorList();
-
-  @NotNull
-  List<QualifiedProperName> getQualifiedProperNameList();
-
-  @NotNull
-  List<RecordBinder> getRecordBinderList();
-
-  @NotNull
-  List<TypeHint> getTypeHintList();
-
-  @NotNull
-  List<Wildcard> getWildcardList();
 
 }
