@@ -59,7 +59,7 @@ class NoneQualifiedIdentifierReference(element: QualifiedIdentifierExpression) :
             is ValueGroupDeclarationImpl -> defenition.name == name
             is NamedBinderImpl -> defenition.name == name
             else -> false
-        }
+        } && super.isReferenceTo(defenition)
     }
 
     override fun getCanonicalText(): @NlsSafe String = "$moduleName.$name"
