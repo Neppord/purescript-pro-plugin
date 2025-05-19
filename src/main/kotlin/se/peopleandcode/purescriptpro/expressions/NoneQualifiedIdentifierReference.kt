@@ -6,9 +6,13 @@ import com.intellij.psi.PsiElement
 import com.intellij.psi.PsiReferenceBase
 import com.intellij.psi.search.GlobalSearchScope.fileScope
 import com.intellij.psi.stubs.StubIndex
+import com.intellij.psi.util.parents
 import se.peopleandcode.purescriptpro.file.PurescriptFile
+import se.peopleandcode.purescriptpro.gen.impl.NamedBinderImpl
+import se.peopleandcode.purescriptpro.gen.impl.ValueDeclarationImpl
 import se.peopleandcode.purescriptpro.gen.impl.ValueGroupDeclarationImpl
 import se.peopleandcode.purescriptpro.gen.psi.QualifiedIdentifierExpression
+import se.peopleandcode.purescriptpro.gen.psi.ValueDeclaration
 import se.peopleandcode.purescriptpro.gen.psi.ValueGroupDeclaration
 import se.peopleandcode.purescriptpro.indexes.Find
 import se.peopleandcode.purescriptpro.indexes.topLevelValueKey
@@ -24,6 +28,15 @@ class NoneQualifiedIdentifierReference(element: QualifiedIdentifierExpression) :
     val moduleName get() = containingFile.moduleName
 
     override fun resolve(): PsiElement? {
+        for (p in element.parents(withSelf = false)) {
+            when (p) {
+                is ValueDeclarationImpl -> p
+                    .binderAtomList
+                    .mapNotNull { it.namedBinder }
+                    .firstOrNull { it.name == name }
+                    ?.also { return it }
+            }
+        }
         val local = StubIndex.getElements(
             topLevelValueKey,
             name,
@@ -44,6 +57,7 @@ class NoneQualifiedIdentifierReference(element: QualifiedIdentifierExpression) :
     override fun isReferenceTo(defenition: PsiElement): Boolean {
         return when (defenition) {
             is ValueGroupDeclarationImpl -> defenition.name == name
+            is NamedBinderImpl -> defenition.name == name
             else -> false
         }
     }
