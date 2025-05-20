@@ -5,10 +5,11 @@ import com.intellij.testFramework.TestDataPath
 import com.intellij.testFramework.assertInstanceOf
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
 import se.peopleandcode.purescriptpro.gen.psi.ModuleIdentifier
+import se.peopleandcode.purescriptpro.gen.psi.ValueGroupDeclaration
 
 @TestDataPath("\$CONTENT_ROOT/testData/reference")
 class ReferenceTest: BasePlatformTestCase() {
-
+    override fun getTestDataPath() = "src/test/testData/reference/"
     fun configureByText(vararg fileContents: String): PsiReference {
         val (first, second) = fileContents
             .flatMap { it.split("^---+$".toRegex(RegexOption.MULTILINE)) }
@@ -36,5 +37,48 @@ class ReferenceTest: BasePlatformTestCase() {
         assertInstanceOf<ModuleIdentifier>(resolved)
     }
 
-    override fun getTestDataPath() = "src/test/testData/reference/"
+    fun `test expression identifier reference resolve value declaration in same file`() {
+        val reference = configureByText(
+            """
+                |module Foo where
+                |x = 1
+                |y = {-caret-}x
+            """.trimMargin()
+        )
+        val resolved = reference.resolve()
+        assertInstanceOf<ValueGroupDeclaration>(resolved)
+        assertEquals("x", (resolved as ValueGroupDeclaration).name)
+    }
+
+    fun `test expression identifier reference resolve value declaration in imported file`() {
+        val reference = configureByText(
+            """
+                |module Foo where
+                |import Bar
+                |y = {-caret-}x
+                |---------------
+                |module Bar where
+                |x = 1
+            """.trimMargin()
+        )
+        val resolved = reference.resolve()
+        assertInstanceOf<ValueGroupDeclaration>(resolved)
+        assertEquals("x", (resolved as ValueGroupDeclaration).name)
+    }
+
+    fun `test expression identifier reference resolve value declaration in imported file using alias`() {
+        val reference = configureByText(
+            """
+                |module Foo where
+                |import Bar as B
+                |y = {-caret-}B.x
+                |---------------
+                |module Bar where
+                |x = 1
+            """.trimMargin()
+        )
+        val resolved = reference.resolve()
+        assertInstanceOf<ValueGroupDeclaration>(resolved)
+        assertEquals("x", (resolved as ValueGroupDeclaration).name)
+    }
 }
