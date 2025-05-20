@@ -5,6 +5,7 @@ import com.intellij.testFramework.TestDataPath
 import com.intellij.testFramework.assertInstanceOf
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
 import se.peopleandcode.purescriptpro.gen.psi.ModuleIdentifier
+import se.peopleandcode.purescriptpro.gen.psi.NamedBinder
 import se.peopleandcode.purescriptpro.gen.psi.ValueGroupDeclaration
 
 @TestDataPath("\$CONTENT_ROOT/testData/reference")
@@ -80,5 +81,18 @@ class ReferenceTest: BasePlatformTestCase() {
         val resolved = reference.resolve()
         assertInstanceOf<ValueGroupDeclaration>(resolved)
         assertEquals("x", (resolved as ValueGroupDeclaration).name)
+    }
+
+    fun `test expression identifier reference resolve named binder in parameter list`() {
+        val reference = configureByText(
+            """
+                |module Foo where
+                |a = 1
+                |x a = {-caret-}a
+            """.trimMargin()
+        )
+        val resolved = reference.resolve()
+        assertInstanceOf<NamedBinder>(resolved)
+        assertEquals("a", (resolved as NamedBinder).name)
     }
 }
