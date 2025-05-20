@@ -1,14 +1,39 @@
 package se.peopleandcode.purescriptpro
 
-import com.intellij.openapi.fileTypes.FileTypeManager
+import com.intellij.psi.PsiReference
 import com.intellij.testFramework.TestDataPath
+import com.intellij.testFramework.assertInstanceOf
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
-import se.peopleandcode.purescriptpro.file.PurescriptFileType
+import se.peopleandcode.purescriptpro.gen.psi.ModuleIdentifier
 
 @TestDataPath("\$CONTENT_ROOT/testData/reference")
 class ReferenceTest: BasePlatformTestCase() {
-    fun testReference() {
-        myFixture.getReferenceAtCaretPositionWithAssertion("Foo.purs", "Bar.purs")
+
+    fun configureByText(vararg fileContents: String): PsiReference {
+        val (first, second) = fileContents
+            .flatMap { it.split("^---+$".toRegex(RegexOption.MULTILINE)) }
+            .map { it.replace("{-caret-}", "<caret>") }
+            .partition { "<caret>" !in it }
+        for (fileContent in first + second) {
+            val moduleNameRegex = "module\\s+([\\w.]+)".toRegex()
+            val moduleName = moduleNameRegex.find(fileContent)?.groupValues?.get(1)
+                ?: error("Cant find module name")
+            myFixture.configureByText("$moduleName.purs", fileContent)
+        }
+        return myFixture.getReferenceAtCaretPosition()!!;
+    }
+
+    fun `test import module name reference resolve to module name`() {
+        val reference = configureByText(
+            """
+                |module Bar where
+                |----------------
+                |module Foo where
+                |import {-caret-}Bar
+            """.trimMargin()
+        )
+        val resolved = reference.resolve()
+        assertInstanceOf<ModuleIdentifier>(resolved)
     }
 
     override fun getTestDataPath() = "src/test/testData/reference/"
