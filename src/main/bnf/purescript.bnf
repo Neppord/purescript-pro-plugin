@@ -550,8 +550,8 @@ string_expression ::= string;
 char_expression ::= CHAR;
 boolean_expression ::= boolean;
 symbol_expression ::= qualified_symbol;
-qualified_proper_name_expression ::= qualified_proper_name;
-
+qualified_proper_name_expression ::= qualified_proper_name
+{ mixin="se.peopleandcode.purescriptpro.expressions.QualifiedProperNameExpressionMixin" };
 private record_label ::= label [("=" | ":") expression];
 
 
